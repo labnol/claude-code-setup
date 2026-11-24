@@ -29,27 +29,30 @@ A command like `/to-spec` must be at the **start** of your message. Claude Code 
 You don't type anything for these. `setup.sh` turned them on.
 
 - **After each edit**, Claude formats the file with the project's Prettier or Biome.
-- **Before Claude says "done"**, it must pass the project's type check, lint and tests for the files it edited. If a check fails, Claude keeps fixing. Subagents get the same check, so `/implement-spec` is covered.
+- **Before Claude says "done"**, it must pass the project's lint and tests for the files it edited. If a check fails, Claude keeps fixing. Subagents get the same check, so `/implement-spec` is covered.
 - **Claude can't read or edit `.env` files.** It can read `.env.example`. It must ask you before it edits `tsconfig`, ESLint, Prettier, Biome, Vitest, Jest or Playwright config.
 - **Claude must ask before it edits a one-way door:** `firestore.rules`, `storage.rules`, `appsscript.json` or a GitHub workflow.
-- **Type errors show up after each edit**, so Claude sees them at once.
 - **Security problems get flagged** while Claude writes code.
 
-Checks run only when the project has the tool installed. Run `npm install` in a repo first, or nothing gets checked. If the project has a `typecheck` script, the check uses it.
+Checks run only when the project has the tool installed. Run `npm install` in a repo first, or nothing gets checked. A project with a `typecheck` script gets a type check too.
 
 ## 1. First time in a repo
 
-Do this once per repo. Steps 2 and 4 matter most.
+Do this once per repo.
 
-1. `npm install` in each folder that has a `package.json`.
-2. Make sure each folder has a `test` and a `typecheck` script in `package.json`. If not, say "set up Vitest and a typecheck script". Claude can only be as good as the checks it can run.
-3. `/init`: Claude writes `CLAUDE.md`, its notes about the repo. Keep it short.
-4. `/pstack:create-verification-skill`: Claude builds a skill to open and click through your app, so it can prove a fix works. Ask it for:
-   - a small CLI to control the app, with commands like `doctor`, `snapshot`, `screenshot`, `console` and `trace`.
-   - a feature map: a list of every feature and how to reach it.
-5. `/setup-matt-pocock-skills`: pick "local markdown" if the repo has `issues.md`.
-6. Copy `~/dotfiles/claude-skills/templates/CODING_STANDARDS.md` into the repo and edit it. `code-review` checks every change against it.
-7. `/insecure-defaults:audit`: Claude looks for hardcoded secrets, default passwords and unsafe settings. It takes a while.
+1. Type `/setup-repo`. Claude looks at the repo, shows you a plan, then does the work. Answer its questions.
+
+What it sets up:
+
+- **Lint and format:** `@labnol/js-config`, plus our workflow rules as warnings in each `eslint.config.js`.
+- **Tests:** Vitest, where a folder has no test runner.
+- **Docs:** `CLAUDE.md`, `CODING_STANDARDS.md` and the settings for the mattpocock skills.
+- **Verification skill:** Claude can then open and click through your app, so it can prove a fix works.
+- **Security audit:** optional, because it takes a while. You can run `/insecure-defaults:audit` later.
+
+Claude can only be as good as the checks it can run. Don't skip lint and tests.
+
+The workflow rules start as warnings, so old code doesn't block you. When the old code has no warnings for a rule, change `'warn'` to `'error'` in `eslint.config.js`.
 
 Once a week: `/pstack:maintain-verification-skill`, so the skill stays in step with the app.
 
@@ -115,7 +118,7 @@ A React component has too many props? Say "use composition patterns".
 
 Many small files that all call each other? Ask for a **deep module**: one small interface with the logic inside it. Then test the module from the outside.
 
-Signs that the design is wrong: `any`, forced `as` casts, or the same workaround in two places. Fix the design, not each spot.
+Signs that the design is wrong: a lint rule turned off with a comment, or the same workaround in two places. Fix the design, not each spot.
 
 Too many comments? `/pstack:no-comments`: it finds comments that can go or that hide a workaround, and fixes the ones you accept.
 
@@ -143,7 +146,7 @@ Do this after a big feature, or after a session where Claude made many mistakes.
 1. Write your review comments on the PR first. They are retro's best input.
 2. `/retro`: Claude reads the session logs and your comments, and finds why things went wrong.
 3. Accept the fixes you like:
-   - A mistake that a tool can catch becomes a lint rule, a type or a test.
+   - A mistake that a tool can catch becomes a lint rule or a test.
    - A judgement call becomes a line in `CODING_STANDARDS.md`.
    - Missing knowledge becomes a doc that `CLAUDE.md` points to.
 4. Say "make each fix an issue". Small issues: just ask Claude to fix them.
@@ -157,7 +160,7 @@ Do this after a big feature, or after a session where Claude made many mistakes.
 Fix it as high in this list as you can. Higher is cheaper and more reliable:
 
 1. **Code:** change the API or the folder layout, so the mistake can't be written. Example: allow `useEffect` only inside a few hooks.
-2. **Checks:** a lint rule, a type or a test. Give the lint rule an error message that says how to fix the cause.
+2. **Checks:** a lint rule or a test. Give the lint rule an error message that says how to fix the cause.
 3. **Verification:** Claude runs the app and proves it works.
 4. **Words:** a line in `CODING_STANDARDS.md` or `CLAUDE.md`.
 5. **You:** reviewing by hand. This is the most expensive.
@@ -184,7 +187,7 @@ Order for a bad pattern: first a lint rule, so no new copies appear. Then clean 
 | `/pstack:how` | You don't understand some code. |
 | `/pstack:blast-radius` | You changed shared code. |
 | `/pstack:benchmark-checklist` | You measured a speedup. |
-| `/pstack:create-verification-skill` | Once per repo. |
+| `/pstack:create-verification-skill` | Once per repo. `/setup-repo` runs it. |
 | `/pstack:maintain-verification-skill` | Once a week, in each repo you work on. |
 | `/pstack:no-comments` | A folder has too many comments. |
 

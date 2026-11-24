@@ -53,6 +53,7 @@ The repository has these files:
 | `settings/hooks/check-on-stop.sh` | Before Claude or a subagent ends its turn, checks the files that it edited: the type check, ESLint and the related tests (Vitest or Jest). If a check fails, Claude must fix it. A commit does not skip the check. |
 | `START-HERE.md` | Access, setup and a first-week plan for new team members, safety rules and a glossary. |
 | `WORKFLOW.md` | Which skills to use for each kind of task. |
+| `templates/eslint/` | Starter `eslint.config.js` files for React, Apps Script and Node folders. Each extends `@labnol/js-config` and adds our workflow rules as warnings. `/setup-repo` copies them. |
 | `templates/CODING_STANDARDS.md` | A starter coding standards file. Copy it into a repository, then edit it. `code-review` checks changes against it. |
 | `AGENTS.md` | The rules that agents follow when they change this repository. `CLAUDE.md` loads it. |
 
@@ -231,6 +232,7 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 | `research` | [mattpocock/skills](https://github.com/mattpocock/skills) | Researches a question from primary sources and saves the findings as a Markdown file in the repository. It can run as a background agent. | You want a topic researched, or facts about docs or an API collected. |
 | `retro` | [mattpocock/skills](https://github.com/mattpocock/skills) | Reads the session logs and finds why the agent made mistakes. It suggests lint rules, checks, coding standards and docs for next time. | After a big feature, or a session with many mistakes. Only you can start it: type `/retro`. |
 | `review-issues` | Ours | Reviews code for logic bugs, security problems, slow code and edge cases. It writes the findings to `issues.md`. | You want a list of problems to fix later. Only you can start it: type `/review-issues`. |
+| `setup-repo` | Ours | Prepares a JavaScript repository for work with Claude Code: `@labnol/js-config` for lint and format, our workflow lint rules, Vitest, `CLAUDE.md`, `CODING_STANDARDS.md` and a verification skill. | Once per repository, before the first task. Only you can start it: type `/setup-repo`. |
 | `setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) | Configures a repository for the mattpocock engineering skills: the issue tracker, the triage labels and the domain docs. | Once per repository, before the first use of the other engineering skills. Only you can start it. |
 | `ste80-humanizer` | [Dodaios/ste80-humanizer](https://github.com/Dodaios/ste80-humanizer) | Removes 26 AI writing habits. Then it rewrites the text in a simplified form of ASD-STE100: short sentences, active voice, plain words. | You want text clearer, simpler or less robotic, or you ask for STE. |
 | `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) | Runs a red, green loop. It uses `codebase-design` when the shape of an interface is unclear. | You want to build a feature or fix a bug test-first, or you want integration tests. |

@@ -7,7 +7,7 @@ Read this first if you are new to the team. It assumes you already use Claude Co
 **This repository** gives everyone on the team the same Claude Code setup:
 
 - **Skills:** ready-made instructions for common jobs, such as "fix a bug the careful way" or "plan a feature". You start most of them by typing a `/command`.
-- **Checks that run on their own:** Claude must pass the type check, lint and tests before it can say "done".
+- **Checks that run on their own:** Claude must pass lint and tests before it can say "done".
 - **Safety rules:** Claude cannot read `.env` files, and it must ask before it changes lint or test config.
 - **A shared workflow:** [WORKFLOW.md](WORKFLOW.md) tells you which commands to use for each kind of task.
 
@@ -84,7 +84,7 @@ After that, use [WORKFLOW.md](WORKFLOW.md) for every task.
 | **`GLOSSARY.md`** | A project file that defines the words the project uses, so people and Claude use the same names. |
 | **`CLAUDE.md`** | A project file that Claude reads at the start of every session. Keep it short. |
 | **`CODING_STANDARDS.md`** | The project's code rules. The `code-review` skill checks changes against it. |
-| **Lint rule** | An automatic check on the code, for example "no `any` types". |
+| **Lint rule** | An automatic check on the code, for example "no `useEffect` in feature code". |
 | **Ratchet** | Start a new lint rule as a warning, then make it an error once the old code is fixed. |
 | **TDD** | Test-driven development: write a failing test first, then the code that makes it pass. |
 | **Verification** | Claude runs the app and shows proof, such as a screenshot, that a change works. |

@@ -37,6 +37,17 @@ If `~/.claude/skills` already has a folder with the same name as a skill, the sc
    git push
    ```
 
+## Update the skills
+
+To see which skills changed upstream, run:
+
+```sh
+cd ~/dotfiles/claude-skills
+./update.sh
+```
+
+The script changes nothing. To copy the changed skills, run `./update.sh --apply`. Then read the changes before you commit. An update can rename a skill or make it call a new skill.
+
 ## Get the changes on your other Macs
 
 On each of your other Macs, run these commands:
@@ -47,7 +58,7 @@ git pull
 ./link.sh
 ```
 
-The `./link.sh` step is necessary only when the pull adds a new skill.
+The `./link.sh` step is necessary only when the pull adds or removes a skill.
 
 ## Available skills
 
@@ -66,7 +77,6 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 | `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Runs a fixed loop for hard bugs and slowdowns: reproduce, minimize, form a theory, add logs, fix, add a regression test. | You say "diagnose" or "debug this", or something is broken, throws an error or got slower. |
 | `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) | Builds the project's domain model in `GLOSSARY.md` and in ADRs. Other skills call it. | You discuss project terms, or write or edit a glossary entry or an ADR. |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Searches for skills that you can install. | You ask "is there a skill for X?" or want to add a new ability. |
-| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Gives design rules for web pages and UI components that look finished and not generic. | You build a page, a component, a dashboard or a poster. |
 | `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan until each open decision has an answer. It runs `grilling`. | You want to test a plan or a design before you build it. Only you can start it: type `/grill-me`. |
 | `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Does the same as `grill-me` and also writes the ADRs and the glossary as you decide. It runs `grilling` and `domain-modeling`. | You want to test a plan and record the decisions. Only you can start it: type `/grill-with-docs`. |
 | `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan, a decision or an idea. `grill-me`, `grill-with-docs`, `triage` and `improve-codebase-architecture` call it. | You want to test your thinking, or you say "grill me". |
@@ -90,7 +100,7 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 | `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) | Gives rules for documents that agents read. | You create or edit a skill, `AGENTS.md` or `CLAUDE.md`. |
 | `zoom-out` | [mattpocock/skills](https://github.com/mattpocock/skills). Removed upstream, so this copy gets no updates. | Gives a higher-level view of a part of the code. | You do not know a part of the code and want to see how it fits. Only you can start it: type `/zoom-out`. |
 
-`skill-lock.json` records the exact source path and version of each skill that came from `npx skills`.
+`skill-lock.json` records the source path and version of each skill that came from a GitHub repository. `update.sh` uses it.
 
 ### Plugins
 
@@ -98,7 +108,10 @@ Plugins install from a marketplace, not from this repository. Install them on ea
 
 | Plugin | Source | What it does | When to use it |
 |---|---|---|---|
+| `frontend-design` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Gives design rules for web pages and UI components that look finished and not generic. | You build a page, a component, a dashboard or a poster. |
 | `pstack` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan (poteto) | Gives 59 skills for careful engineering work, with subagents and 23 principles. `poteto-mode` reads the task, picks a playbook and runs the other skills. | Start any task that needs rigor with `/pstack:poteto-mode`. Ask `/pstack:poteto-help` which skill fits. |
+
+To install `frontend-design`, run `/plugin install frontend-design@claude-plugins-official` in Claude Code.
 
 To install `pstack`, run these commands in Claude Code:
 

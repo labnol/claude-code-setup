@@ -11,12 +11,16 @@ This repository holds Claude Code skills. Each top-level folder with a `SKILL.md
    - **Source**: link to the upstream repository. If you do not know the source, write "Unknown".
    - **What it does**: one or two short sentences, based on the `description` in `SKILL.md`.
    - **When to use it**: the situations or phrases that start the skill. If the skill sets `disable-model-invocation: true`, say that only the user can start it.
-4. If the skill came from `npx skills`, copy `~/.agents/.skill-lock.json` to `skill-lock.json`.
+4. If the skill came from a GitHub repository, add or update its entry in `skill-lock.json`: `source`, `sourceUrl`, `skillPath`, `skillFolderHash` (the git tree hash of the skill folder) and `updatedAt`. `update.sh` reads these entries. Do not install with `npx skills`. It writes to `~/.agents/skills`, not to this repository.
 5. Commit the skill and the `README.md` change together. Then push.
 
 ## When you install or remove a plugin
 
 Plugins are not in this repository. Update the "Plugins" table in `README.md` and give the install commands below it. Commit and push the change.
+
+## When you update skills
+
+Run `./update.sh` to see which skills changed upstream. Run `./update.sh --apply` to copy them. Then read each changed `SKILL.md`. If a skill now calls another skill that is not installed, add that skill too. If a skill is gone upstream, look in the upstream changelog for a rename.
 
 ## When the account skills change
 

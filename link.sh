@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Link every skill in this repo into ~/.claude/skills.
 # Safe to re-run. An existing real folder with the same name is moved to a backup first.
+# Links into this repo whose skill was deleted are removed.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")" && pwd)"
 DEST="$HOME/.claude/skills"
@@ -18,4 +19,10 @@ for dir in "$REPO"/*/; do
   fi
   ln -s "$REPO/$name" "$target"
   echo "linked $name"
+done
+for link in "$DEST"/*; do
+  [ -L "$link" ] || continue
+  case "$(readlink "$link")" in
+    "$REPO"/*) [ -e "$link" ] || { rm "$link"; echo "removed stale link $(basename "$link")"; } ;;
+  esac
 done

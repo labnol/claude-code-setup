@@ -11,7 +11,6 @@ This repository holds our team's Claude Code skills and settings. It gives every
 | I want to | Do this |
 |---|---|
 | Set up a new Mac | Follow [START-HERE.md](START-HERE.md). In short: `gh repo clone labnol/claude-skills ~/dotfiles/claude-skills`, then `~/dotfiles/claude-skills/setup.sh`, then restart Claude Code. |
-| Move a Mac from the old setup | Tell Claude on that Mac: "Read ~/dotfiles/claude-skills/README.md and do the steps in 'Migrate a Mac that has the old setup'." Clone the repository first. |
 | Check that a Mac is correct | `./doctor.sh` |
 | Get the latest changes on a Mac | `cd ~/dotfiles/claude-skills && git pull && ./setup.sh` |
 | Add a skill | Tell Claude "install the X skill". Claude puts it in this repository, links it, updates the tables and pushes. |
@@ -57,103 +56,13 @@ The repository has these files:
 | `templates/CODING_STANDARDS.md` | A starter coding standards file. Copy it into a repository, then edit it. `code-review` checks changes against it. |
 | `AGENTS.md` | The rules that agents follow when they change this repository. `CLAUDE.md` loads it. |
 
-## Migrate a Mac that has the old setup
-
-**Most people can skip this section.** It is only for a Mac that used the old setup, from before 24 November 2026. New team members follow [START-HERE.md](START-HERE.md) instead.
-
-Use this section once on each such Mac. On those Macs, skills came from `npx skills` and lived in `~/.agents/skills`. `setup.sh` does not remove the old files, so do these steps first.
-
-<!--
-Agents: do these steps in order. Show the user what you will delete before you delete it.
-Never delete a skill, command or setting that is not in this repository: add it to
-the repository first (see AGENTS.md). Report what you did at the end.
--->
-
-### 1. Get the repository
-
-```sh
-gh repo clone labnol/claude-skills ~/dotfiles/claude-skills
-```
-
-If the folder already exists, run `git -C ~/dotfiles/claude-skills pull`.
-
-### 2. Keep anything that is only on this Mac
-
-1. List the skills in `~/.claude/skills` and `~/.agents/skills`. Do not include `~/.claude/skills/synced/`.
-2. For each skill that is not in this repository, ask the user if they want to keep it. These old skills were removed or renamed on purpose, so do not add them back:
-
-   | Old skill | What happened |
-   |---|---|
-   | `diagnose` | Renamed to `diagnosing-bugs`. |
-   | `to-prd` | Renamed to `to-spec`. |
-   | `to-issues` | Merged into `to-tickets`. |
-   | `write-a-skill` | Replaced by `writing-for-agents`. |
-   | `humanizer` | Removed. `ste80-humanizer` does the same job. |
-   | `find-skills` | Removed. It uses `npx skills`. |
-   | `frontend-design` | Moved to the `frontend-design` plugin. |
-   | `caveman` | Removed. The `i-have-adhd` plugin replaces it. |
-   | `zoom-out` | Removed. Upstream deleted it. Use `/pstack:how`. |
-   | `grill-me` | Removed. Use `/grill-with-docs`, or say "grill me" to start `grilling`. |
-
-3. List the files in `~/.claude/commands/`. `code-review.md` is now the `review-issues` skill, so it can go. For each other command, ask the user if they want to keep it. A command that they keep becomes a skill in this repository.
-4. Compare `~/.claude/statusline-command.sh` with `settings/statusline-command.sh`. If they differ, show the user the difference. The copy in this repository has two bug fixes.
-
-### 3. Remove the old files
-
-Run these commands. Each one is safe if the file is not there.
-
-```sh
-# Old links to ~/.agents/skills, then the old npx copies
-find ~/.claude/skills -maxdepth 1 -type l -lname '*/.agents/skills/*' -delete
-rm -rf ~/.agents/skills ~/.agents/.skill-lock.json
-rmdir ~/.agents 2>/dev/null || true
-
-# The old /code-review command (now the review-issues skill)
-rm -f ~/.claude/commands/code-review.md
-rmdir ~/.claude/commands 2>/dev/null || true
-
-# Leftovers from the GSD workflow
-rm -f ~/.claude/hooks/gsd-workflow-guard.js ~/.claude/gsd-file-manifest.json
-rmdir ~/.claude/hooks 2>/dev/null || true
-
-# Old react-doctor copies for other agents
-rm -rf ~/.cursor/skills/react-doctor ~/.gemini/skills/react-doctor ~/.codex/skills/react-doctor
-```
-
-Before you delete a GSD file, make sure that `~/.claude/settings.json` has no `hooks` entry that runs it.
-
-### 4. Run the setup script
-
-```sh
-~/dotfiles/claude-skills/setup.sh
-```
-
-The script moves each real skill folder that has the same name as a skill here, such as `ste80-humanizer` or `react-doctor`, to `~/.claude/skills.bak/`. Compare each moved folder with the copy here. If they are the same, delete `~/.claude/skills.bak/`.
-
-### 5. Remove the old plugins and marketplaces
-
-```sh
-claude plugin uninstall agent-skills@addy-agent-skills
-claude plugin marketplace remove addy-agent-skills
-claude plugin marketplace remove claude-code-plugins
-claude plugin uninstall code-simplifier@claude-plugins-official
-```
-
-A command fails if the plugin or the marketplace is not there. That is not a problem. If Claude cannot run these commands because of a permission check, ask the user to run them.
-
-### 6. Finish
-
-1. Restart Claude Code.
-2. Run `/pstack:setup-pstack` once to choose the models for pstack.
-3. Run `./doctor.sh`.
-
 ## Check a Mac
 
 ```sh
 cd ~/dotfiles/claude-skills && ./doctor.sh
 ```
 
-`doctor.sh` changes nothing. It prints `PASS` or `FAIL` for each check, and it tells you how to fix a failure. It checks the skill links, the files from the old setup, the status line, the hooks, the permission rules, the plugins, the MCP servers, and whether your copy is behind GitHub.
+`doctor.sh` changes nothing. It prints `PASS` or `FAIL` for each check, and it tells you how to fix a failure. It checks the skill links, leftover files from `npx skills`, the status line, the hooks, the permission rules, the plugins, the MCP servers, and whether your copy is behind GitHub.
 
 Then type `/skills` in Claude Code. Each skill in "Skills in this repository" is there.
 
@@ -164,15 +73,8 @@ Each rule has a reason. Read the reason before you break a rule.
 - **Put new skills in this repository, not in `~/.claude/skills`.** A skill that is only in `~/.claude/skills` is on one Mac only.
 - **Do not use `npx skills`.** It installs into `~/.agents/skills` and links from there, so the skill skips this repository. Ask Claude to install the skill, or copy the folder here yourself.
 - **Edit a skill in this repository.** `~/.claude/skills/<name>` is only a link to the folder here. An edit through the link changes the file here, but you must still commit and push it.
-- **Keep one skill for each job.** If two skills do the same job, Claude picks one of them at random. Each extra skill also uses context in every session. For this reason, we made these choices:
-  - We uninstalled `agent-skills@addy-agent-skills`. Its 21 skills duplicate the mattpocock skills. `settings/plugins-off.txt` turns it off on a Mac that still has it.
-  - We turned off the `mattpocock-skills` plugin. This repository already has those skills, so the plugin shows each one a second time. `settings/plugins-off.txt` turns it off.
-  - We removed `humanizer`. `ste80-humanizer` does the same job and more.
-  - We removed `find-skills`. It installs skills with `npx skills`.
-  - `frontend-design` comes from the official plugin, not from this repository. The plugin has the newer version.
-  - We removed `zoom-out` and `grill-me`. `/pstack:how` and `/grill-with-docs` do the same jobs.
-  - We uninstalled `code-simplifier`. The built-in `/simplify` does the same job and follows the conventions of the repository.
-- **Do not use a name that a skill already has.** A custom command in `~/.claude/commands/` hides a skill with the same name. For this reason, an old personal `/code-review` command is now the `review-issues` skill.
+- **Keep one skill for each job.** If two skills do the same job, Claude picks one of them at random. Each extra skill also uses context in every session. For this reason, `settings/plugins-off.txt` turns off three plugins. `agent-skills` and `mattpocock-skills` duplicate the mattpocock skills here. `code-simplifier` does the job of the built-in `/simplify`. `frontend-design` comes from the official plugin, not from this repository.
+- **Do not use a name that a skill already has.** A custom command in `~/.claude/commands/` hides a skill with the same name.
 - **Hooks enforce what skills only suggest.** A skill can tell Claude to run the tests. A hook makes sure that the tests pass before Claude stops. Keep the hooks few and fast.
 - **Claude cannot read or edit `.env` files, and it must ask before it edits lint, format, type or test config.** Agents sometimes turn off a rule instead of fixing the code. The rule covers `.env`, `.env.local`, `.env.development`, `.env.production`, `.env.staging` and `.env.test`. Claude can read `.env.example`.
 - **Claude must ask before it edits a one-way door:** `firestore.rules`, `storage.rules`, `appsscript.json` and GitHub workflow files. A mistake there is hard to undo.

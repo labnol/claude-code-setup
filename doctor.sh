@@ -31,7 +31,7 @@ old=""
 [ -e "$HOME/.agents/skills" ] && old="$old ~/.agents/skills"
 [ -e "$CLAUDE/commands/code-review.md" ] && old="$old ~/.claude/commands/code-review.md"
 [ -n "$(find "$CLAUDE/skills" -maxdepth 1 -type l -lname '*/.agents/*' 2>/dev/null)" ] && old="$old links-to-.agents"
-[ -z "$old" ] && pass "no files from the old setup" || fail "old setup files:$old" "see 'Migrate a Mac that has the old setup' in README.md"
+[ -z "$old" ] && pass "no leftover files from npx skills" || fail "leftover files:$old" "add each skill that you want to keep to this repository, then delete these files"
 
 # Status line, hooks and permission rules
 [ "$(readlink "$CLAUDE/statusline-command.sh" 2>/dev/null)" = "$REPO/settings/statusline-command.sh" ] \

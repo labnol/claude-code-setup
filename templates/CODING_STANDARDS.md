@@ -1,0 +1,30 @@
+# Coding standards
+
+`code-review` checks every change against this file. Keep it short. Each rule is a judgement call. If a tool can check a rule, make it a lint rule instead, and delete the rule here.
+
+## Types
+
+- No `as` casts, `any` or `@ts-ignore` outside `shared/` helpers. If you need one, the design is probably wrong. Fix the types instead.
+- Prefer `interface X extends Y` to intersections (`A & B`).
+
+## Data and APIs
+
+- All network calls go through one typed API client. No raw `fetch` in components.
+- Read URL and search params through one typed helper. No magic strings.
+- Put complex UI state in a reducer with tests, not in many `useState` calls.
+- Delete data softly: mark it as archived. Do not hard-delete user data.
+
+## Apps Script
+
+- No calls to `SpreadsheetApp`, `GmailApp`, `DriveApp` or other services inside loops. Read and write in batches.
+
+## Comments
+
+- Write few comments. The code and the test names explain what the code does.
+- A comment next to a workaround usually means the design is wrong. Fix the design instead of explaining it.
+- Record why a decision was made in an ADR, not in a comment.
+- No notes to a future session, such as "TODO for the next agent".
+
+## Workarounds
+
+- If the same workaround appears in two unrelated places, stop. Fix the cause in one place.

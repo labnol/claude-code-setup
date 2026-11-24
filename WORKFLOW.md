@@ -34,16 +34,17 @@ Checks run only when the project has the tool installed. Run `npm install` in a 
 
 ## 1. First time in a repo
 
-Do this once per repo. Step 3 matters most.
+Do this once per repo. Steps 2 and 4 matter most.
 
 1. `npm install` in each folder that has a `package.json`.
-2. `/init`: Claude writes `CLAUDE.md`, its notes about the repo. Keep it short.
-3. `/pstack:create-verification-skill`: Claude builds a skill to open and click through your app, so it can prove a fix works. Ask it for:
+2. Make sure each folder has a `test` and a `typecheck` script in `package.json`. If not, say "set up Vitest and a typecheck script". Claude can only be as good as the checks it can run.
+3. `/init`: Claude writes `CLAUDE.md`, its notes about the repo. Keep it short.
+4. `/pstack:create-verification-skill`: Claude builds a skill to open and click through your app, so it can prove a fix works. Ask it for:
    - a small CLI to control the app, with commands like `doctor`, `snapshot`, `screenshot`, `console` and `trace`.
    - a feature map: a list of every feature and how to reach it.
-4. `/setup-matt-pocock-skills`: pick "local markdown" if the repo has `issues.md`.
-5. Copy `~/dotfiles/claude-skills/templates/CODING_STANDARDS.md` into the repo and edit it. `code-review` checks every change against it.
-6. `/insecure-defaults:audit`: Claude looks for hardcoded secrets, default passwords and unsafe settings. It takes a while.
+5. `/setup-matt-pocock-skills`: pick "local markdown" if the repo has `issues.md`.
+6. Copy `~/dotfiles/claude-skills/templates/CODING_STANDARDS.md` into the repo and edit it. `code-review` checks every change against it.
+7. `/insecure-defaults:audit`: Claude looks for hardcoded secrets, default passwords and unsafe settings. It takes a while.
 
 Once a week: `/pstack:maintain-verification-skill`, so the skill stays in step with the app.
 
@@ -57,20 +58,23 @@ First, pick by size:
 | Feature: a few days of work | The steps below. |
 | Huge: many unknowns | `/wayfinder` first. |
 
-1. `/grill-with-docs`: tell Claude **why** you want the feature, not only what. Claude writes the terms in `GLOSSARY.md` and the decisions in ADRs, so later sessions don't undo them. While grilling:
+1. `/grill-with-docs`: tell Claude **why** you want the feature, not only what. Paste the client email or meeting notes if you have them. Claude writes the terms in `GLOSSARY.md` and the decisions in ADRs, so later sessions don't undo them. While grilling:
    - **You** lead. Stop when you notice you just say "yes" to everything.
    - Stuck on one hard question? Say "ask me one question at a time until I say otherwise". Say "widen out" when it's settled.
    - Not sure about a name? Say "scenario test these names". Claude tries each name in sample sentences.
    - You decide when an ADR gets written. Say no if Claude writes one without asking.
 2. Look or feel unclear? Say "build 3 prototypes behind a switcher, and show me screenshots". Pick one, then improve only that one.
-3. `/to-spec`: Claude writes the spec. Then ask "why this design and not another? What are the tradeoffs?"
+3. `/to-spec`: Claude writes the spec. Don't polish it. Check two things:
+   - the list of modules it will change. You design each module's interface. Claude fills in the inside.
+   - ask "why this design and not another? What are the tradeoffs?"
 4. `/compact`: the talk is now in the spec, so this is safe.
-5. `/to-tickets`: Claude splits the spec into small tickets.
-6. `/implement-spec`: Claude builds all tickets, many at once. It takes about an hour. Go do something else.
+5. `/to-tickets`: Claude splits the spec into small tickets. Check that the first ticket goes through every layer and shows something you can see, for example "award points and show them on the dashboard". Reject "build the database first".
+6. `/implement-spec`: Claude builds all tickets, many at once. It takes about an hour. Go do something else. First time in a repo? Run `/implement` on one ticket and watch it, before you trust `/implement-spec`.
 7. Claude runs `code-review` at the end. It checks `CODING_STANDARDS.md` and looks for work the spec didn't ask for.
 8. Review it: see [7. Review a big change](#7-review-a-big-change).
-9. Test it yourself. Write each problem down as an issue. Small issues: just ask Claude to fix them, no grilling.
+9. Test it yourself. Write each problem down as an issue. Small issues: just ask Claude to fix them, no grilling. You can test while Claude still builds.
 10. `/retro`: see [8. Look back with retro](#8-look-back-with-retro).
+11. Close or delete the spec when the work is done. An old spec misleads the next session.
 
 For a new add-on, start in a copy of `~/code/apps-script-starter`. For one small ticket, use `/implement` instead of `/implement-spec`.
 
@@ -103,6 +107,8 @@ Apps Script: ask Claude to find `SpreadsheetApp`, `GmailApp` and other service c
 Don't understand a part of the code? `/pstack:how`.
 
 A React component has too many props? Say "use composition patterns".
+
+Many small files that all call each other? Ask for a **deep module**: one small interface with the logic inside it. Then test the module from the outside.
 
 Signs that the design is wrong: `any`, forced `as` casts, or the same workaround in two places. Fix the design, not each spot.
 
@@ -157,10 +163,11 @@ Order for a bad pattern: first a lint rule, so no new copies appear. Then clean 
 
 - Measure or reproduce first. Fix second. Prove it third.
 - Tests passing is not proof. Ask for a screenshot or the output.
-- One task per session. For a new problem, start a fresh session or a fresh subagent. Claude gets worse and costs more in a very long session.
+- One task per session. For a new problem, start a fresh session or a fresh subagent. Claude gets worse and costs more after about 100K tokens. Watch the `ctx` bar in the status line.
+- Prefer `/clear` to `/compact`. Compact only right after the talk became a document, such as a spec.
 - Plan with prototypes, not long documents. Don't ask Claude to attack an abstract plan: it invents risks that will never happen.
 - If Claude makes the same mistake twice, run `/retro`. Prefer a lint rule over a line of text. Start a new lint rule as a warning, and make it an error once the old code is fixed.
-- Keep `CLAUDE.md` short. Rules for reviews go in `CODING_STANDARDS.md`.
+- Keep `CLAUDE.md` short. Everything in it costs tokens in every session. Rules for reviews go in `CODING_STANDARDS.md`: the reviewer reads them, the builder doesn't need them.
 - Don't let Claude write Markdown files you didn't ask for. Delete them in review.
 - A quick fix with a timer or a comment that explains a workaround is a warning sign. Ask for the real fix.
 - Don't use `/pstack:poteto-mode`. Matt Pocock's skills do the same jobs.

@@ -172,6 +172,7 @@ Each rule has a reason. Read the reason before you break a rule.
 | Problem | Cause and fix |
 |---|---|
 | A new skill does not appear in Claude Code. | Restart Claude Code, or run `/skills`. If it still does not appear, look in `~/.claude/commands/` for a command with the same name. |
+| The `ctx` bar turns amber or red. | It shows the tokens in the session. It turns amber at 100K and red at 150K, because Claude gets worse after about 100K tokens, whatever the window size. Start a fresh session or use `/clear`. |
 | The status line is empty. | Make sure that `jq` is installed. Then run `bash -n ~/dotfiles/claude-skills/settings/statusline-command.sh` to find syntax errors. |
 | `update.sh` says `GONE` for a skill. | The upstream repository renamed or removed the skill. Look in the upstream `CHANGELOG.md`. `zoom-out` is removed upstream. It still works, but it gets no updates. |
 | A skill says that it calls another skill that you do not have. | Install the other skill from the same upstream repository. |

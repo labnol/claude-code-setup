@@ -46,24 +46,45 @@ else
 fi
 
 # ── Context bar ────────────────────────────────────────────────────────────
+size=$(echo "$input" | jq -r '.context_window.context_window_size // empty')
 if [ -n "$used" ]; then
-  # Pick color based on usage level
   used_int=$(printf '%.0f' "$used")
-  if [ "$used_int" -ge 85 ]; then
-    bar_color="$C_CTX_HOT"
-  elif [ "$used_int" -ge 60 ]; then
-    bar_color="$C_CTX_WARN"
+  if [ -n "$size" ]; then
+    # Color by tokens, not percent: quality drops after ~100K tokens
+    # whatever the window size. A full bar means 150K tokens.
+    tokens=$(echo "$input" | jq -r '.context_window.total_input_tokens // 0')
+    if [ "$tokens" -le 0 ] 2>/dev/null; then
+      tokens=$(awk -v p="$used" -v s="$size" 'BEGIN { printf "%d", p * s / 100 }')
+    fi
+    if [ "$tokens" -ge 150000 ]; then
+      bar_color="$C_CTX_HOT"
+    elif [ "$tokens" -ge 100000 ]; then
+      bar_color="$C_CTX_WARN"
+    else
+      bar_color="$C_CTX_OK"
+    fi
+    fill_pct=$(( tokens * 100 / 150000 ))
+    [ "$fill_pct" -gt 100 ] && fill_pct=100
+    label="$(( tokens / 1000 ))K"
   else
-    bar_color="$C_CTX_OK"
+    if [ "$used_int" -ge 85 ]; then
+      bar_color="$C_CTX_HOT"
+    elif [ "$used_int" -ge 60 ]; then
+      bar_color="$C_CTX_WARN"
+    else
+      bar_color="$C_CTX_OK"
+    fi
+    fill_pct=$used_int
+    label="${used_int}%"
   fi
   # 8-segment block bar (▏▎▍▌▋▊▉█)
-  filled=$(( used_int * 8 / 100 ))
+  filled=$(( fill_pct * 8 / 100 ))
   empty=$(( 8 - filled ))
   bar=""
   i=0
   while [ $i -lt $filled ]; do bar="${bar}█"; i=$(( i + 1 )); done
   while [ $i -lt 8 ];       do bar="${bar}░"; i=$(( i + 1 )); done
-  ctx_part="$(printf "${C_SEP}ctx ${bar_color}${bar}${C_SEP} ${bar_color}${used_int}%%${RESET}")"
+  ctx_part="${C_SEP}ctx ${bar_color}${bar}${C_SEP} ${bar_color}${label}${RESET}"
 else
   ctx_part=""
 fi

@@ -15,7 +15,7 @@ This repository holds my Claude Code skills and settings. It keeps the same setu
 | Install the updates | `./update.sh --apply`, read the diff, then commit and push. |
 | Add or turn off a plugin | Edit `settings/plugins.txt` or `settings/plugins-off.txt`, then run `./setup.sh`. |
 | Update pstack | `claude plugin update pstack@cursor-plugins` |
-| Find the right skill | Look in the tables in "Available skills" below. |
+| Find the right skill for a task | Read [WORKFLOW.md](WORKFLOW.md), or look in the tables in "Available skills" below. |
 
 All commands run in `~/dotfiles/claude-skills`. You can run `setup.sh` and `link.sh` again at any time.
 
@@ -40,6 +40,7 @@ The repository has these files:
 | `settings/statusline-command.sh` | The status line script. `~/.claude/statusline-command.sh` links to it. |
 | `settings/plugins.txt` | The plugins to install on each Mac. |
 | `settings/plugins-off.txt` | The plugins to turn off on each Mac. |
+| `WORKFLOW.md` | Which skills to use for each kind of task. |
 | `AGENTS.md` | The rules that agents follow when they change this repository. `CLAUDE.md` loads it. |
 
 ## Migrate a Mac that has the old setup
@@ -169,15 +170,11 @@ Each rule has a reason. Read the reason before you break a rule.
 
 ## My usual workflow
 
-For a feature, I use the mattpocock skills in this order:
+[WORKFLOW.md](WORKFLOW.md) says which skills to use for each task. It covers new repositories, new add-ons, bugs, architecture, bottlenecks, reviews and handoffs. In short:
 
-1. `/grill-me` or `/grill-with-docs` to test the plan.
-2. `/to-spec` to write the spec.
-3. `/to-tickets` to break the spec into tickets.
-4. `/implement` to write the code. It runs `tdd` and `code-review`.
-5. `pr` writes the PR description.
-
-For a large piece of work with many open questions, I start with `/wayfinder`. For work that needs rigor, I start with `/pstack:poteto-mode`. To continue in a new session, I use `/handoff`.
+- Use the mattpocock skills to plan: `/grill-me`, `/to-spec`, `/to-tickets`, `/implement`.
+- Use pstack to do one task with rigor: `/pstack:poteto-mode`.
+- For bugs and slow code, first reproduce or measure. Then change the code. Then show that the change worked.
 
 ## Available skills
 

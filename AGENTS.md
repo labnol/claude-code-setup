@@ -16,7 +16,8 @@ If `~/.agents/skills` or `~/.claude/commands/code-review.md` exists, this Mac ha
    - **What it does**: one or two short sentences, based on the `description` in `SKILL.md`.
    - **When to use it**: the situations or phrases that start the skill. If the skill sets `disable-model-invocation: true`, say that only the user can start it.
 4. If the skill came from a GitHub repository, add or update its entry in `skill-lock.json`: `source`, `sourceUrl`, `skillPath`, `skillFolderHash` (the git tree hash of the skill folder) and `updatedAt`. `update.sh` reads these entries. Do not install with `npx skills`. It writes to `~/.agents/skills`, not to this repository.
-5. Commit the skill and the `README.md` change together. Then push.
+5. If the change affects a step in `WORKFLOW.md`, update that file too. For example, a renamed skill must be renamed there.
+6. Commit the skill and the `README.md` change together. Then push.
 
 ## When you install or remove a plugin
 

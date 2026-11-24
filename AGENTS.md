@@ -4,7 +4,7 @@ This repository holds Claude Code skills. Each top-level folder with a `SKILL.md
 
 ## On a Mac with the old setup
 
-If `~/.agents/skills` or `~/.claude/commands/code-review.md` exists, this Mac has the old setup. Follow "Migrate a Mac that has the old setup" in `README.md` before you change anything else. Then do the checks in "Check a Mac".
+If `~/.agents/skills` or `~/.claude/commands/code-review.md` exists, this Mac has the old setup. Follow "Migrate a Mac that has the old setup" in `README.md` before you change anything else. Then run `./doctor.sh`.
 
 ## When you add, update, rename or remove a skill
 
@@ -34,6 +34,10 @@ Run `./update.sh` to see which skills changed upstream. Run `./update.sh --apply
 ## When the account skills change
 
 `~/.claude/skills/synced/*/manifest.json` lists the skills from the claude.ai account. If that list differs from the "Skills from the claude.ai account" table in `README.md`, update the table. Do not copy those skills into this repository.
+
+## Before you commit
+
+Run `tests/check.sh`. It must pass. It checks the script syntax, the `README.md` tables against the folders and lists, and the hooks. If you change a hook, add a case to `tests/hooks-test.sh`.
 
 ## Writing style
 

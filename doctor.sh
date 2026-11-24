@@ -1,0 +1,99 @@
+#!/usr/bin/env bash
+# Check that this Mac has the correct setup. It changes nothing.
+# Each line is PASS, WARN or FAIL. The exit code is 1 if a check fails.
+REPO="$(cd "$(dirname "$0")" && pwd)"
+CLAUDE="$HOME/.claude"
+SETTINGS="$CLAUDE/settings.json"
+fails=0
+pass() { echo "PASS  $1"; }
+warn() { echo "WARN  $1"; }
+fail() { echo "FAIL  $1"; echo "      Fix: $2"; fails=$((fails + 1)); }
+lines() { grep -vE '^[[:space:]]*(#|$)' "$1"; }
+
+for tool in claude jq python3 git; do
+  command -v "$tool" >/dev/null || fail "$tool is not installed" "install $tool"
+done
+command -v jq >/dev/null || exit 1
+
+# Skills
+missing=""
+for dir in "$REPO"/*/; do
+  [ -f "$dir/SKILL.md" ] || continue
+  name="$(basename "$dir")"
+  [ "$(readlink "$CLAUDE/skills/$name" 2>/dev/null)" = "$REPO/$name" ] || missing="$missing $name"
+done
+[ -z "$missing" ] && pass "each skill in this repository is linked" || fail "skills not linked:$missing" "./setup.sh"
+
+broken="$(find "$CLAUDE/skills" -maxdepth 1 -type l ! -exec test -e {} \; -print 2>/dev/null)"
+[ -z "$broken" ] && pass "no broken skill links" || fail "broken links: $(echo "$broken" | tr '\n' ' ')" "delete them, then run ./setup.sh"
+
+old=""
+[ -e "$HOME/.agents/skills" ] && old="$old ~/.agents/skills"
+[ -e "$CLAUDE/commands/code-review.md" ] && old="$old ~/.claude/commands/code-review.md"
+[ -n "$(find "$CLAUDE/skills" -maxdepth 1 -type l -lname '*/.agents/*' 2>/dev/null)" ] && old="$old links-to-.agents"
+[ -z "$old" ] && pass "no files from the old setup" || fail "old setup files:$old" "see 'Migrate a Mac that has the old setup' in README.md"
+
+# Status line, hooks and permission rules
+[ "$(readlink "$CLAUDE/statusline-command.sh" 2>/dev/null)" = "$REPO/settings/statusline-command.sh" ] \
+  && pass "status line links to this repository" || fail "status line does not link to this repository" "./setup.sh"
+
+if [ -f "$SETTINGS" ]; then
+  want="$(jq -r '.hooks | to_entries[] | .key as $e | .value[].hooks[].command | "\($e)\t\(.)"' "$REPO/settings/claude-settings.json")"
+  have="$(jq -r '.hooks // {} | to_entries[] | .key as $e | .value[].hooks[].command | "\($e)\t\(.)"' "$SETTINGS")"
+  lost="$(comm -23 <(echo "$want" | sort -u) <(echo "$have" | sort -u))"
+  [ -z "$lost" ] && pass "hooks are set" || fail "hooks not set: $(echo "$lost" | tr '\t\n' ' ;')" "./setup.sh"
+
+  for key in deny ask; do
+    lost="$(comm -23 <(jq -r ".permissions.$key[]" "$REPO/settings/claude-settings.json" | sort -u) \
+                     <(jq -r ".permissions.$key // [] | .[]" "$SETTINGS" | sort -u))"
+    [ -z "$lost" ] && pass "permission rules are set ($key)" || fail "$key rules not set: $(echo "$lost" | tr '\n' ' ')" "./setup.sh"
+  done
+  stale="$(comm -12 <(jq -r '.retired.permissions // {} | .[] | .[]' "$REPO/settings/claude-settings.json" | sort -u) \
+                    <(jq -r '.permissions // {} | .[] | .[]' "$SETTINGS" | sort -u))"
+  [ -z "$stale" ] && pass "no retired permission rules" || fail "retired rules still set: $(echo "$stale" | tr '\n' ' ')" "./setup.sh"
+else
+  fail "$SETTINGS is missing" "./setup.sh"
+fi
+
+for script in "$REPO"/settings/hooks/*.sh; do
+  [ -x "$script" ] || fail "$(basename "$script") is not executable" "chmod +x $script"
+done
+case "$REPO" in
+  "$HOME/dotfiles/claude-skills") pass "repository is at ~/dotfiles/claude-skills" ;;
+  *) fail "repository is at $REPO" "move it to ~/dotfiles/claude-skills: the hooks look for their scripts there" ;;
+esac
+
+command -v typescript-language-server >/dev/null && pass "typescript-language-server is installed" \
+  || fail "typescript-language-server is not installed" "npm install -g typescript-language-server typescript"
+
+# Plugins and MCP servers
+if command -v claude >/dev/null; then
+  plugins="$(claude plugin list --json 2>/dev/null)"
+  if [ -n "$plugins" ]; then
+    while read -r plugin _; do
+      [ "$(echo "$plugins" | jq -r --arg id "$plugin" '[.[] | select(.id == $id and .enabled)] | length')" != "0" ] \
+        && pass "plugin on: $plugin" || fail "plugin missing or off: $plugin" "./setup.sh"
+    done < <(lines "$REPO/settings/plugins.txt")
+    while read -r plugin _; do
+      [ "$(echo "$plugins" | jq -r --arg id "$plugin" '[.[] | select(.id == $id and .enabled)] | length')" = "0" ] \
+        && pass "plugin not on: $plugin" || fail "plugin must be off: $plugin" "./setup.sh"
+    done < <(lines "$REPO/settings/plugins-off.txt")
+  else
+    warn "could not read the plugin list (claude plugin list --json)"
+  fi
+  while read -r name _; do
+    claude mcp get "$name" >/dev/null 2>&1 && pass "MCP server added: $name" || fail "MCP server missing: $name" "./setup.sh"
+  done < <(lines "$REPO/settings/mcp.txt")
+fi
+
+# Is this copy current?
+if git -C "$REPO" fetch -q origin 2>/dev/null; then
+  behind="$(git -C "$REPO" rev-list --count HEAD..origin/main 2>/dev/null || echo 0)"
+  [ "$behind" = "0" ] && pass "repository is up to date" || fail "repository is $behind commit(s) behind" "git pull && ./setup.sh"
+else
+  warn "could not reach GitHub to check for updates"
+fi
+[ -z "$(git -C "$REPO" status --porcelain)" ] || warn "this repository has changes that are not committed"
+
+echo
+if [ "$fails" = 0 ]; then echo "All checks passed."; else echo "$fails check(s) failed."; exit 1; fi

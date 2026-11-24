@@ -12,7 +12,7 @@ This repository holds our team's Claude Code skills and settings. It gives every
 |---|---|
 | Set up a new Mac | Follow [START-HERE.md](START-HERE.md). In short: `gh repo clone labnol/claude-skills ~/dotfiles/claude-skills`, then `~/dotfiles/claude-skills/setup.sh`, then restart Claude Code. |
 | Move a Mac from the old setup | Tell Claude on that Mac: "Read ~/dotfiles/claude-skills/README.md and do the steps in 'Migrate a Mac that has the old setup'." Clone the repository first. |
-| Check that a Mac is correct | Do the checks in "Check a Mac". |
+| Check that a Mac is correct | `./doctor.sh` |
 | Get the latest changes on a Mac | `cd ~/dotfiles/claude-skills && git pull && ./setup.sh` |
 | Add a skill | Tell Claude "install the X skill". Claude puts it in this repository, links it, updates the tables and pushes. |
 | See if skills have updates | `./update.sh`. It changes nothing. |
@@ -39,6 +39,8 @@ The repository has these files:
 |---|---|
 | `setup.sh` | Runs `link.sh`, links the status line script, adds the hooks and permission rules, installs the TypeScript language server, installs and turns off plugins, and adds the MCP servers. It changes no other setting. |
 | `link.sh` | Links each skill folder into `~/.claude/skills`. It removes links to skills that you deleted. It moves a real folder with the same name to `~/.claude/skills.bak/`. |
+| `doctor.sh` | Checks that a Mac has the correct setup. It changes nothing. |
+| `tests/check.sh` | Checks this repository: script syntax, the tables in this file against the folders and lists, and the hook tests. GitHub runs it on each push and pull request. |
 | `update.sh` | Compares each skill in `skill-lock.json` with its upstream repository. With `--apply`, it copies the changes. |
 | `skill-lock.json` | Records the upstream repository, path and version of each skill that came from GitHub. |
 | `settings/statusline-command.sh` | The status line script. `~/.claude/statusline-command.sh` links to it. |
@@ -142,21 +144,17 @@ A command fails if the plugin or the marketplace is not there. That is not a pro
 
 1. Restart Claude Code.
 2. Run `/pstack:setup-pstack` once to choose the models for pstack.
-3. Do the checks in "Check a Mac" below.
+3. Run `./doctor.sh`.
 
 ## Check a Mac
 
-These checks pass on a Mac with the correct setup:
+```sh
+cd ~/dotfiles/claude-skills && ./doctor.sh
+```
 
-| Check | Expected result |
-|---|---|
-| `find ~/.claude/skills -maxdepth 1 -type l ! -exec test -e {} \; -print` | No output. There are no broken links. |
-| `find ~/.claude/skills -maxdepth 1 -type l -lname '*/.agents/*'` | No output. |
-| `ls ~/.agents ~/.claude/commands/code-review.md` | Both paths are missing. |
-| `readlink ~/.claude/statusline-command.sh` | It points to `~/dotfiles/claude-skills/settings/statusline-command.sh`. |
-| `claude plugin list` | `frontend-design`, `claude-code-setup`, `pstack`, `typescript-lsp`, `security-guidance`, `chrome-devtools-mcp`, `i-have-adhd` and `insecure-defaults` are on. `agent-skills` and `code-simplifier` are not there. |
-| `cd ~/dotfiles/claude-skills && ./update.sh` | Each skill is `same`. |
-| `/skills` in Claude Code | Each skill in "Skills in this repository" is there. `diagnose`, `to-prd`, `humanizer`, `find-skills`, `caveman`, `zoom-out` and `grill-me` are not there. |
+`doctor.sh` changes nothing. It prints `PASS` or `FAIL` for each check, and it tells you how to fix a failure. It checks the skill links, the files from the old setup, the status line, the hooks, the permission rules, the plugins, the MCP servers, and whether your copy is behind GitHub.
+
+Then type `/skills` in Claude Code. Each skill in "Skills in this repository" is there.
 
 ## Rules
 
@@ -176,7 +174,7 @@ Each rule has a reason. Read the reason before you break a rule.
 - **Hooks enforce what skills only suggest.** A skill can tell Claude to run the tests. A hook makes sure that the tests pass before Claude stops. Keep the hooks few and fast.
 - **Claude cannot read or edit `.env` files, and it must ask before it edits lint, format, type or test config.** Agents sometimes turn off a rule instead of fixing the code. The rule covers `.env`, `.env.local`, `.env.development`, `.env.production`, `.env.staging` and `.env.test`. Claude can read `.env.example`.
 - **Claude must ask before it edits a one-way door:** `firestore.rules`, `storage.rules`, `appsscript.json` and GitHub workflow files. A mistake there is hard to undo.
-- **Change the shared setup through a pull request.** Everyone gets what is in this repository. Ask a teammate to review a change to a hook, a rule or a plugin list before you merge it.
+- **Change the shared setup through a pull request.** Everyone gets what is in this repository. GitHub runs `tests/check.sh` on each pull request. Ask a teammate to review a change to a hook, a rule or a plugin list before you merge it.
 - **Do not copy all of `~/.claude/settings.json` here.** It holds paths and choices for one Mac. `setup.sh` sets only the status line, the hooks, the permission rules, the plugins and the MCP servers.
 - **Read an update before you commit it.** Upstream repositories rename skills and make skills call other skills. For example, `grill-with-docs` now calls `grilling` and `domain-modeling`. If a skill calls a skill that is not installed, install that skill too.
 

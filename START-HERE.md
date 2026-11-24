@@ -28,8 +28,9 @@ The script prints what it does. It is safe to run again at any time.
 
 Then:
 
-1. Quit Claude Code if it is open, and start it again.
-2. Type `/pstack:setup-pstack` once, and accept the suggested choices.
+1. Run `~/dotfiles/claude-skills/doctor.sh`. Each line must say `PASS`.
+2. Quit Claude Code if it is open, and start it again.
+3. Type `/pstack:setup-pstack` once, and accept the suggested choices.
 
 To get updates later, run this every week or so:
 

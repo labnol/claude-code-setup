@@ -1,0 +1,4 @@
+# MCP servers to add on each Mac, at user scope. setup.sh reads this file.
+# Format: name   transport   url
+# Socket: checks an npm package for malware and risk before Claude installs it.
+socket-mcp   http   https://mcp.socket.dev/

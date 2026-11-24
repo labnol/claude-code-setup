@@ -1,102 +1,100 @@
 # How I work with Claude Code
 
-I do two kinds of work: I change existing codebases, and I build new add-ons. Most of my code is JavaScript, TypeScript and React. This file says which skills to use for each task.
+Find what you want to do. Type the commands in order. That's it.
 
-## The rule of thumb
-
-- The mattpocock skills are my only workflow. I use them to plan, build, debug and review.
-- pstack is a toolbox. I use four of its tools when a task needs them, and I do not use `poteto-mode`. See "The pstack toolbox" below.
-- For bugs and slow code, first reproduce or measure. Then change the code. Then show that the change worked.
-
-## Once per repository
-
-Do these steps before the first real task in a repository.
-
-| Step | Why |
+| I want to | Go to |
 |---|---|
-| `/init` | It writes a `CLAUDE.md` with the build, deploy and test commands. Each new session then starts with this knowledge. Tell it to read `DEVELOPER_GUIDE.md` if the repository has one. |
-| `/setup-matt-pocock-skills` | It tells the planning skills where tickets go. If the repository keeps `issues.md`, choose the local Markdown tracker. |
-| `/pstack:create-verification-skill` | This step is the most important. It makes a skill that drives the app the way a user does. Claude can then show that a fix works, not only say so. For an add-on, start with the React UI on the Vite dev server. |
-| `/grill-with-docs` on the domain | It starts a `GLOSSARY.md` with the terms of the project, for example merge, campaign, pixel and quota. Claude then uses the same words that I use. |
+| Start working in a repo for the first time | [1. First time in a repo](#1-first-time-in-a-repo) |
+| Build something new | [2. Build something new](#2-build-something-new) |
+| Fix a bug | [3. Fix a bug](#3-fix-a-bug) |
+| Make slow code fast | [4. Make slow code fast](#4-make-slow-code-fast) |
+| Clean up messy code | [5. Clean up messy code](#5-clean-up-messy-code) |
+| Find bugs I don't know about | [6. Find hidden bugs](#6-find-hidden-bugs) |
+| Stop for the day | [7. Stop for the day](#7-stop-for-the-day) |
 
-Also delete old tool folders that I no longer use, for example `.planning/` from the GSD workflow.
+## What happens on its own
 
-## Build a new add-on
+You don't type anything for these. `setup.sh` turned them on.
 
-1. Start from `~/code/apps-script-starter`.
-2. `/grill-me`: decide the scopes, quotas, triggers and UI before any code.
-3. `/to-spec`: write the spec.
-4. `/to-tickets`: break the spec into tickets.
-5. `/implement`: do one ticket at a time. It runs `tdd`, then `code-review`.
-6. `pr`: Claude writes the PR description.
+- **After each edit**, Claude formats the file with the project's Prettier or Biome.
+- **Before Claude says "done"**, it must pass the project's type check, lint and tests for the files it changed. If a check fails, Claude keeps fixing.
+- **Claude can't read or edit `.env` files.** It must ask you before it edits `tsconfig`, ESLint, Prettier, Biome or Vitest config.
+- **Type errors show up after each edit**, so Claude sees them at once.
+- **Security problems get flagged** while Claude writes code.
 
-For the core modules, tell `/implement` to sketch the types and function signatures first and to wait for my review before it writes the code. Mistakes there cost the most to fix later.
+Checks run only when the project has the tool installed. Run `npm install` in a repo first, or nothing gets checked.
 
-## Find and fix bugs
+## 1. First time in a repo
 
-1. If I do not know that part of the code, start with `/pstack:how`.
-2. `diagnosing-bugs`: describe the bug. It reproduces the bug, finds the root cause, fixes it and adds a regression test.
-3. If the fix changes `shared/` or code that many parts use, run `/pstack:blast-radius` before I merge.
+Do this once per repo.
 
-For a bug in code that I did not write, or for a flaky test, raise the effort first: `/effort high`.
+1. `npm install` in each folder that has a `package.json`.
+2. `/init`: Claude writes `CLAUDE.md`, its notes about the repo.
+3. `/setup-matt-pocock-skills`: pick "local markdown" if the repo has `issues.md`.
+4. `/pstack:create-verification-skill`: Claude learns to open and click through your app, so it can prove a fix works.
 
-To find bugs that I do not know about yet, run `/review-issues` on a folder. It writes the findings to `issues.md`. Then fix each finding with step 2.
+## 2. Build something new
 
-## Improve the codebase
+1. `/grill-me`: Claude asks questions until the idea is clear.
+2. `/to-spec`: Claude writes the plan.
+3. `/to-tickets`: Claude splits the plan into small tasks.
+4. `/implement`: Claude builds one task at a time, with tests and a review.
+5. Say "write the PR": Claude writes the PR description.
 
-1. `/improve-codebase-architecture`: it writes an HTML report of the places to improve. I pick one, and it asks me questions about it.
-2. `/to-tickets`, then `/implement`: make the change in small steps.
-3. Before I merge a change to shared code, run `/pstack:blast-radius`.
+For a new add-on, start in a copy of `~/code/apps-script-starter`.
 
-When Claude makes the same mistake again and again in a repository, add a permanent fix: a lint rule, a type, a test or a line in `CLAUDE.md`.
+## 3. Fix a bug
 
-## Fix bottlenecks
+1. Describe the bug: what you did, what happened, what should happen.
+2. `diagnosing-bugs` starts on its own. It reproduces the bug, fixes it and adds a test.
+3. If the fix touched shared code: `/pstack:blast-radius`: what else could break.
 
-1. Measure first. Tell Claude what is slow and how slow. Then ask it to measure before it changes code. For the UI, use a browser performance trace. For Node code, use `node --cpu-prof`.
-2. `diagnosing-bugs`: treat the slow path like a bug. Find the cause, fix it, then measure again.
-3. `/pstack:benchmark-checklist`: check the before and after numbers before I trust a speedup.
-4. For the React UI, run `react-doctor` and follow `vercel-react-best-practices`.
-5. For Apps Script, look first for calls to `SpreadsheetApp`, `GmailApp` and other services inside loops, and for quota limits. Ask Claude to find those calls and batch them.
+Stuck, or code you didn't write? Type `/effort high` first.
 
-If the repository has a list of performance findings, such as `PERFORMANCE_REVIEW_FINDINGS.md`, fix the findings one at a time.
+## 4. Make slow code fast
 
-## Before I merge an important change
+1. Say what is slow and how slow. Ask Claude to **measure first**.
+   - Web page or UI: "record a performance trace in Chrome".
+   - Node code: "profile it with `node --cpu-prof`".
+   - React: `react-doctor`.
+2. Claude fixes the slowest part.
+3. `/pstack:benchmark-checklist`: check that the speedup is real.
 
-- `code-review`: it checks the change against the coding standards and against the spec.
-- `/pstack:blast-radius`: use it when the change touches code that other parts depend on.
+Apps Script: ask Claude to find `SpreadsheetApp`, `GmailApp` and other service calls inside loops, and batch them.
 
-## At the end of a session
+## 5. Clean up messy code
 
-- `/handoff`: use it when the work continues in a new session.
+1. `/improve-codebase-architecture`: Claude shows a report of what to improve. Pick one.
+2. `/to-tickets`, then `/implement`: change it in small steps.
+3. `/pstack:blast-radius`: before you merge.
 
-## The pstack toolbox
+Don't understand a part of the code? `/pstack:how`.
 
-I keep pstack installed for these four tools only. They do things that the mattpocock skills do not do.
+## 6. Find hidden bugs
 
-| Tool | Use it when |
+1. `/review-issues` on a folder: Claude lists problems in `issues.md`.
+2. Fix them one at a time with [3. Fix a bug](#3-fix-a-bug).
+
+Before you merge something important: "run code-review".
+
+## 7. Stop for the day
+
+- Work not finished? `/handoff`: Claude writes notes, so the next session can continue.
+
+## Rules of thumb
+
+- Measure or reproduce first. Fix second. Prove it third.
+- One task per session. Start a new session for a new task.
+- If Claude makes the same mistake twice, add a line to `CLAUDE.md` or a lint rule.
+- Don't use `/pstack:poteto-mode`. Matt Pocock's skills do the same jobs.
+
+## pstack: only these four
+
+| Command | When |
 |---|---|
-| `/pstack:how` | I must understand unfamiliar code before I change it. |
-| `/pstack:blast-radius` | A change touches shared code, and I must know what else it can break. |
-| `/pstack:benchmark-checklist` | I measured a speedup or a slowdown, and I must know if the number is real. |
-| `/pstack:create-verification-skill` | A repository has no way for Claude to drive the app and prove that a change works. |
+| `/pstack:how` | You don't understand some code. |
+| `/pstack:blast-radius` | You changed shared code. |
+| `/pstack:benchmark-checklist` | You measured a speedup. |
+| `/pstack:create-verification-skill` | Once per repo. |
 
-I do not use `/pstack:poteto-mode`. Lauren Tan made it for Cursor, and its multi-model steps use only one model in Claude Code. It also competes with `/implement` and `diagnosing-bugs` for the same jobs.
-
-If I do not use a pstack tool for a month, I uninstall pstack: I remove its line from `settings/plugins.txt` and run `claude plugin uninstall pstack@cursor-plugins`.
-
-## Quick reference
-
-| I want to | Use |
-|---|---|
-| Plan a feature or an add-on | `/grill-me`, `/to-spec`, `/to-tickets` |
-| Write the code for tickets | `/implement` |
-| Understand code | `/pstack:how` |
-| Fix a bug | `diagnosing-bugs` |
-| Find unknown bugs | `/review-issues` |
-| See what a change can break | `/pstack:blast-radius` |
-| Improve the architecture | `/improve-codebase-architecture` |
-| Fix slow code | Measure, `diagnosing-bugs`, `/pstack:benchmark-checklist`, `react-doctor` |
-| Let Claude prove that a change works | `/pstack:create-verification-skill` |
-| Review before a merge | `code-review` |
-| Continue in a new session | `/handoff` |
-| Plan a very large piece of work | `/wayfinder` |
+If you haven't used any of these for a month, uninstall pstack: remove its line from `settings/plugins.txt` and run `claude plugin uninstall pstack@cursor-plugins`.

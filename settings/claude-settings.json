@@ -1,0 +1,38 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "bash ~/dotfiles/claude-skills/settings/hooks/format-on-edit.sh", "timeout": 30 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash ~/dotfiles/claude-skills/settings/hooks/check-on-stop.sh", "timeout": 300 }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)"
+    ],
+    "ask": [
+      "Edit(**/tsconfig*.json)",
+      "Edit(**/jsconfig*.json)",
+      "Edit(**/eslint.config.*)",
+      "Edit(**/.eslintrc*)",
+      "Edit(**/biome.json)",
+      "Edit(**/biome.jsonc)",
+      "Edit(**/.prettierrc*)",
+      "Edit(**/prettier.config.*)",
+      "Edit(**/vitest.config.*)"
+    ]
+  }
+}

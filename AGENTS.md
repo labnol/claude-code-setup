@@ -21,11 +21,11 @@ If `~/.agents/skills` or `~/.claude/commands/code-review.md` exists, this Mac ha
 
 ## When you install or remove a plugin
 
-Plugins are not in this repository. Add the plugin to `settings/plugins.txt`, or move it to `settings/plugins-off.txt` to turn it off. Update the "Plugins" table in `README.md`. Commit and push the change.
+Plugins are not in this repository. Add the plugin to `settings/plugins.txt`, or move it to `settings/plugins-off.txt` to turn it off. Add MCP servers to `settings/mcp.txt`. Update the "Plugins" table in `README.md`. Commit and push the change.
 
 ## Settings
 
-`setup.sh` links `settings/statusline-command.sh` and sets the status line. It changes no other setting. Do not copy all of `~/.claude/settings.json` into this repository: it holds paths and choices for one Mac.
+`setup.sh` links `settings/statusline-command.sh`, sets the status line, and adds the hooks and permission rules in `settings/claude-settings.json`. It changes no other setting. To change a hook or a rule, edit `settings/claude-settings.json` or the scripts in `settings/hooks/`, then run `./setup.sh`. Test a hook script with sample JSON on stdin before you commit it. Do not copy all of `~/.claude/settings.json` into this repository: it holds paths and choices for one Mac.
 
 ## When you update skills
 

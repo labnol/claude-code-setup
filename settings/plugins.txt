@@ -5,3 +5,9 @@ frontend-design@claude-plugins-official
 claude-code-setup@claude-plugins-official
 code-simplifier@claude-plugins-official
 pstack@cursor-plugins   cursor/plugins
+# Type errors after each edit, and symbol lookup. Needs typescript-language-server (setup.sh installs it).
+typescript-lsp@claude-plugins-official
+# Security warnings on edits, and a security review of each diff.
+security-guidance@claude-plugins-official
+# Chrome DevTools: performance traces, LCP, memory leaks, network and console.
+chrome-devtools-mcp@chrome-devtools-plugins   ChromeDevTools/chrome-devtools-mcp

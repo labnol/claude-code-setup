@@ -33,13 +33,17 @@ The repository has these files:
 
 | File | What it does |
 |---|---|
-| `setup.sh` | Runs `link.sh`, links the status line script, sets the status line in `~/.claude/settings.json`, installs the plugins and turns off the unwanted plugins. It changes no other setting. |
+| `setup.sh` | Runs `link.sh`, links the status line script, adds the hooks and permission rules, installs the TypeScript language server, installs and turns off plugins, and adds the MCP servers. It changes no other setting. |
 | `link.sh` | Links each skill folder into `~/.claude/skills`. It removes links to skills that you deleted. It moves a real folder with the same name to `~/.claude/skills.bak/`. |
 | `update.sh` | Compares each skill in `skill-lock.json` with its upstream repository. With `--apply`, it copies the changes. |
 | `skill-lock.json` | Records the upstream repository, path and version of each skill that came from GitHub. |
 | `settings/statusline-command.sh` | The status line script. `~/.claude/statusline-command.sh` links to it. |
 | `settings/plugins.txt` | The plugins to install on each Mac. |
 | `settings/plugins-off.txt` | The plugins to turn off on each Mac. |
+| `settings/mcp.txt` | The MCP servers to add on each Mac. |
+| `settings/claude-settings.json` | The hooks and permission rules that `setup.sh` adds to `~/.claude/settings.json`. |
+| `settings/hooks/format-on-edit.sh` | Formats each edited file with the project's Prettier or Biome. |
+| `settings/hooks/check-on-stop.sh` | Before Claude ends its turn, runs `tsc`, ESLint and `vitest related` on the changed files. If a check fails, Claude must fix it. |
 | `WORKFLOW.md` | Which skills to use for each kind of task. |
 | `AGENTS.md` | The rules that agents follow when they change this repository. `CLAUDE.md` loads it. |
 
@@ -154,6 +158,8 @@ Each rule has a reason. Read the reason before you break a rule.
   - I removed `find-skills`. It installs skills with `npx skills`.
   - `frontend-design` comes from the official plugin, not from this repository. The plugin has the newer version.
 - **Do not use a name that a skill already has.** A custom command in `~/.claude/commands/` hides a skill with the same name. For this reason, my old `/code-review` command is now the `review-issues` skill.
+- **Hooks enforce what skills only suggest.** A skill can tell Claude to run the tests. A hook makes sure that the tests pass before Claude stops. Keep the hooks few and fast.
+- **Claude cannot read or edit `.env` files, and it must ask before it edits lint, format, type or test config.** Agents sometimes turn off a rule instead of fixing the code.
 - **Do not copy all of `~/.claude/settings.json` here.** It holds paths and choices for one Mac. `setup.sh` sets only the status line and the plugins.
 - **Read an update before you commit it.** Upstream repositories rename skills and make skills call other skills. For example, `grill-with-docs` now calls `grilling` and `domain-modeling`. If a skill calls a skill that is not installed, install that skill too.
 
@@ -167,6 +173,9 @@ Each rule has a reason. Read the reason before you break a rule.
 | A skill says that it calls another skill that you do not have. | Install the other skill from the same upstream repository. |
 | Claude cannot install a plugin. | The auto mode permission check can block `claude plugin` commands. Run `./setup.sh` yourself, or type `! ./setup.sh` in Claude Code. |
 | `setup.sh` prints `already installed or failed` for a plugin. | Run `claude plugin list` to see its state. |
+| Claude keeps failing the check before it stops. | Read the errors in the session. Claude Code stops the hook after 8 blocks in a row. To turn the check off for a while, remove the `Stop` entry from `~/.claude/settings.json`. `./setup.sh` adds it again. |
+| The checks do nothing in a repository. | The hook uses only tools from `node_modules/.bin`. Run `npm install` in each package folder. |
+| Claude needs a value from a `.env` file. | Claude cannot read `.env` files. Give it the value, or use a `.env.example` file with fake values. |
 
 ## My usual workflow
 
@@ -225,11 +234,22 @@ Plugins install from a marketplace, not from this repository. `setup.sh` install
 | `claude-code-setup` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Looks at a codebase and recommends Claude Code hooks, subagents, skills, plugins and MCP servers. | You want to know which Claude Code features fit a project. |
 | `code-simplifier` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Makes recently changed code simpler and clearer, with the same behavior. | You finish a change and want it cleaned up. |
 | `frontend-design` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Gives design rules for web pages and UI components that look finished and not generic. | You build a page, a component, a dashboard or a poster. |
+| `security-guidance` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Warns about security problems in each edit, and reviews each diff for security issues. | It runs on its own. The diff review uses extra Opus calls. |
+| `typescript-lsp` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Shows type errors to Claude after each edit, and lets it find real references to a symbol. Works for JavaScript too. | It runs on its own. It needs `typescript-language-server`, which `setup.sh` installs. |
+| `chrome-devtools-mcp` | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Lets Claude record performance traces, debug LCP and memory leaks, and read the console and network in Chrome. | You need to measure a slow page or debug the browser. By default, its performance tools send the trace URL to Google's CrUX API. |
 | `pstack` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan (poteto) | Gives 59 skills for careful engineering work. I use it only as a toolbox for four of them. | `/pstack:how` for unfamiliar code, `/pstack:blast-radius` before a change to shared code, `/pstack:benchmark-checklist` for speed numbers, `/pstack:create-verification-skill` once per repository. See [WORKFLOW.md](WORKFLOW.md). |
 
 Claude Code does not update `pstack` on its own. To update it, run `claude plugin update pstack@cursor-plugins` in a terminal.
 
 After you install pstack on a Mac, run `/pstack:setup-pstack` once to choose its models.
+
+### MCP servers
+
+`setup.sh` adds the servers in `settings/mcp.txt` at user scope.
+
+| Server | Source | What it does | When to use it |
+|---|---|---|---|
+| `socket-mcp` | [Socket](https://socket.dev) | Checks an npm package for malware and supply-chain risk. | Before Claude installs a new package. Tell Claude "check it with Socket first". |
 
 ### Skills from the claude.ai account
 

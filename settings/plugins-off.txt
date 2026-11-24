@@ -1,5 +1,7 @@
 # Plugins to turn off if they are installed. setup.sh reads this file.
 # agent-skills duplicates the mattpocock skills in this repository.
 agent-skills@addy-agent-skills
+# mattpocock-skills is the plugin form of the mattpocock skills in this repository.
+mattpocock-skills@claude-plugins-official
 # code-simplifier overlaps the built-in /simplify and brings its own style rules.
 code-simplifier@claude-plugins-official

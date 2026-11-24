@@ -166,6 +166,7 @@ Each rule has a reason. Read the reason before you break a rule.
 - **Edit a skill in this repository.** `~/.claude/skills/<name>` is only a link to the folder here. An edit through the link changes the file here, but you must still commit and push it.
 - **Keep one skill for each job.** If two skills do the same job, Claude picks one of them at random. Each extra skill also uses context in every session. For this reason, we made these choices:
   - We uninstalled `agent-skills@addy-agent-skills`. Its 21 skills duplicate the mattpocock skills. `settings/plugins-off.txt` turns it off on a Mac that still has it.
+  - We turned off the `mattpocock-skills` plugin. This repository already has those skills, so the plugin shows each one a second time. `settings/plugins-off.txt` turns it off.
   - We removed `humanizer`. `ste80-humanizer` does the same job and more.
   - We removed `find-skills`. It installs skills with `npx skills`.
   - `frontend-design` comes from the official plugin, not from this repository. The plugin has the newer version.

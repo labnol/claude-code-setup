@@ -36,6 +36,7 @@ Do this once per repo.
 2. `/init`: Claude writes `CLAUDE.md`, its notes about the repo.
 3. `/setup-matt-pocock-skills`: pick "local markdown" if the repo has `issues.md`.
 4. `/pstack:create-verification-skill`: Claude learns to open and click through your app, so it can prove a fix works.
+5. `/insecure-defaults:audit`: Claude looks for hardcoded secrets, default passwords and unsafe settings. It takes a while.
 
 ## 2. Build something new
 
@@ -74,12 +75,16 @@ Apps Script: ask Claude to find `SpreadsheetApp`, `GmailApp` and other service c
 
 Don't understand a part of the code? `/pstack:how`.
 
+A React component has too many props? Say "use composition patterns".
+
 ## 6. Find hidden bugs
 
 1. `/review-issues` on a folder: Claude lists problems in `issues.md`.
 2. Fix them one at a time with [3. Fix a bug](#3-fix-a-bug).
 
 Before you merge something important: "run code-review".
+
+Changed `firestore.rules` or `storage.rules`? Say "audit the Firebase rules".
 
 ## 7. Stop for the day
 

@@ -12,3 +12,5 @@ security-guidance@claude-plugins-official
 chrome-devtools-mcp@chrome-devtools-plugins   ChromeDevTools/chrome-devtools-mcp
 # ADHD-friendly replies: next action first, numbered steps, no tangents. Start with /i-have-adhd.
 i-have-adhd@i-have-adhd   ayghri/i-have-adhd
+# Audit for insecure defaults: fallback secrets, default credentials, fail-open, weak crypto. Run /insecure-defaults:audit once per repo.
+insecure-defaults@trailofbits   trailofbits/skills

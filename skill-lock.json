@@ -21,6 +21,15 @@
       "installedAt": "2026-11-24T05:47:36.000Z",
       "updatedAt": "2026-11-24T05:47:36.000Z"
     },
+    "composition-patterns": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "skillFolderHash": "bf90d0a4b83ea054653350f9c67f6de235d3a368",
+      "installedAt": "2026-11-24T07:12:07.000Z",
+      "updatedAt": "2026-11-24T07:12:07.000Z"
+    },
     "diagnosing-bugs": {
       "source": "mattpocock/skills",
       "sourceType": "github",
@@ -40,6 +49,15 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-24T05:47:36.000Z",
       "updatedAt": "2026-11-24T05:47:36.000Z"
+    },
+    "firebase-security-rules-auditor": {
+      "source": "firebase/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/firebase/agent-skills.git",
+      "skillPath": "skills/firebase-security-rules-auditor/SKILL.md",
+      "skillFolderHash": "88cb827c95d7266070b6dbc45afd8935a3770113",
+      "installedAt": "2026-11-24T07:12:07.000Z",
+      "updatedAt": "2026-11-24T07:12:07.000Z"
     },
     "grill-me": {
       "source": "mattpocock/skills",
@@ -208,6 +226,15 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-24T05:52:51.000Z",
       "updatedAt": "2026-11-24T05:52:51.000Z"
+    },
+    "webapp-testing": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "skillFolderHash": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
+      "installedAt": "2026-11-24T07:12:07.000Z",
+      "updatedAt": "2026-11-24T07:12:07.000Z"
     },
     "writing-for-agents": {
       "source": "mattpocock/skills",

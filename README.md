@@ -186,7 +186,7 @@ Each rule has a reason. Read the reason before you break a rule.
 [WORKFLOW.md](WORKFLOW.md) says which skills to use for each task. It covers new repositories, new add-ons, bugs, architecture, bottlenecks, reviews and handoffs. In short:
 
 - The mattpocock skills are the only workflow: `/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement-spec`, `code-review`, `/retro`, and `diagnosing-bugs` for bugs.
-- Use five pstack tools when a task needs them: `/pstack:how`, `/pstack:blast-radius`, `/pstack:benchmark-checklist`, `/pstack:create-verification-skill` and `/pstack:maintain-verification-skill`. Do not use `poteto-mode`.
+- Use six pstack tools when a task needs them: `/pstack:how`, `/pstack:blast-radius`, `/pstack:benchmark-checklist`, `/pstack:create-verification-skill`, `/pstack:maintain-verification-skill` and `/pstack:no-comments`. Do not use `poteto-mode`.
 - For bugs and slow code, first reproduce or measure. Then change the code. Then show that the change worked.
 
 ## Available skills
@@ -246,7 +246,7 @@ Plugins install from a marketplace, not from this repository. `setup.sh` install
 | `typescript-lsp` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Shows type errors to Claude after each edit, and lets it find real references to a symbol. Works for JavaScript too. | It runs on its own. It needs `typescript-language-server`, which `setup.sh` installs. |
 | `chrome-devtools-mcp` | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | Lets Claude record performance traces, debug LCP and memory leaks, and read the console and network in Chrome. | You need to measure a slow page or debug the browser. By default, its performance tools send the trace URL to Google's CrUX API. |
 | `insecure-defaults` | [trailofbits/skills](https://github.com/trailofbits/skills) | Audits a repository for insecure defaults: fallback secrets, default credentials, fail-open switches, weak crypto, permissive access and debug leakage. Each finding is checked by a second agent before it is reported. | Once per repository, and before a release. Type `/insecure-defaults:audit`. It runs many agents, so it uses a lot of tokens. |
-| `pstack` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan (poteto) | Gives 59 skills for careful engineering work. I use it only as a toolbox for five of them. | `/pstack:how` for unfamiliar code, `/pstack:blast-radius` before a change to shared code, `/pstack:benchmark-checklist` for speed numbers, `/pstack:create-verification-skill` once per repository, `/pstack:maintain-verification-skill` once a week. See [WORKFLOW.md](WORKFLOW.md). |
+| `pstack` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan (poteto) | Gives 59 skills for careful engineering work. I use it only as a toolbox for six of them. | `/pstack:how` for unfamiliar code, `/pstack:blast-radius` before a change to shared code, `/pstack:benchmark-checklist` for speed numbers, `/pstack:create-verification-skill` once per repository, `/pstack:maintain-verification-skill` once a week, `/pstack:no-comments` for comment cleanup. See [WORKFLOW.md](WORKFLOW.md). |
 
 Claude Code does not update `pstack` on its own. To update it, run `claude plugin update pstack@cursor-plugins` in a terminal.
 

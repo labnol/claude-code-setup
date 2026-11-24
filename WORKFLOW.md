@@ -106,7 +106,7 @@ A React component has too many props? Say "use composition patterns".
 
 Signs that the design is wrong: `any`, forced `as` casts, or the same workaround in two places. Fix the design, not each spot.
 
-Too many comments? Say "audit the comments in this folder: which can go, which hide a workaround we should fix, and which belong in an ADR".
+Too many comments? `/pstack:no-comments`: it finds comments that can go or that hide a workaround, and fixes the ones you accept.
 
 ## 6. Find hidden bugs
 
@@ -121,8 +121,9 @@ You don't need to read every line. Automated review already checked the code aga
 
 1. Say "split this into stacked PRs: two-way doors first, the one-way door last". Optional: "put it behind a feature flag".
 2. Read the **one-way doors** carefully: changes that are hard to undo, such as `firestore.rules`, Apps Script scopes or data migrations.
-3. Skim the rest. When you see a pattern you don't like, write a PR comment like "find a lint rule we can ratchet for this".
-4. Merge. Then run [8. Look back with retro](#8-look-back-with-retro). It turns your comments into fixes.
+3. Skim the rest. Look at the proof first: screenshots and videos. Now and then, say "walk me through this code". Code you keep is what the next agent copies.
+4. When you see a pattern you don't like, write a PR comment like "find a lint rule we can ratchet for this".
+5. Merge. Then run [8. Look back with retro](#8-look-back-with-retro). It turns your comments into fixes.
 
 ## 8. Look back with retro
 
@@ -140,6 +141,18 @@ Do this after a big feature, or after a session where Claude made many mistakes.
 
 - Work not finished? `/handoff`: Claude writes notes, so the next session can continue.
 
+## When you correct Claude
+
+Fix it as high in this list as you can. Higher is cheaper and more reliable:
+
+1. **Code:** change the API or the folder layout, so the mistake can't be written. Example: allow `useEffect` only inside a few hooks.
+2. **Checks:** a lint rule, a type or a test. Give the lint rule an error message that says how to fix the cause.
+3. **Verification:** Claude runs the app and proves it works.
+4. **Words:** a line in `CODING_STANDARDS.md` or `CLAUDE.md`.
+5. **You:** reviewing by hand. This is the most expensive.
+
+Order for a bad pattern: first a lint rule, so no new copies appear. Then clean up the old copies, because Claude copies what it sees in the repo.
+
 ## Rules of thumb
 
 - Measure or reproduce first. Fix second. Prove it third.
@@ -148,9 +161,11 @@ Do this after a big feature, or after a session where Claude made many mistakes.
 - Plan with prototypes, not long documents. Don't ask Claude to attack an abstract plan: it invents risks that will never happen.
 - If Claude makes the same mistake twice, run `/retro`. Prefer a lint rule over a line of text. Start a new lint rule as a warning, and make it an error once the old code is fixed.
 - Keep `CLAUDE.md` short. Rules for reviews go in `CODING_STANDARDS.md`.
+- Don't let Claude write Markdown files you didn't ask for. Delete them in review.
+- A quick fix with a timer or a comment that explains a workaround is a warning sign. Ask for the real fix.
 - Don't use `/pstack:poteto-mode`. Matt Pocock's skills do the same jobs.
 
-## pstack: only these five
+## pstack: only these six
 
 | Command | When |
 |---|---|
@@ -159,5 +174,6 @@ Do this after a big feature, or after a session where Claude made many mistakes.
 | `/pstack:benchmark-checklist` | You measured a speedup. |
 | `/pstack:create-verification-skill` | Once per repo. |
 | `/pstack:maintain-verification-skill` | Once a week, in each repo you work on. |
+| `/pstack:no-comments` | A folder has too many comments. |
 
 If you haven't used any of these for a month, uninstall pstack: remove its line from `settings/plugins.txt` and run `claude plugin uninstall pstack@cursor-plugins`.

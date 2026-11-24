@@ -19,9 +19,9 @@ C_MODEL='\033[38;5;246m'   # medium gray       — model name
 
 # ── Directory ──────────────────────────────────────────────────────────────
 home="$HOME"
+# shellcheck disable=SC2088
 case "$cwd" in
   "$home") pretty_cwd="~" ;;
-  # shellcheck disable=SC2088
   "$home"/*) pretty_cwd="~/$(echo "$cwd" | sed "s|^$home/||")" ;;
   *) pretty_cwd="$cwd" ;;
 esac

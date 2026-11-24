@@ -1,0 +1,3 @@
+# Plugins to turn off if they are installed. setup.sh reads this file.
+# agent-skills duplicates the mattpocock skills in this repository.
+agent-skills@addy-agent-skills

@@ -51,15 +51,6 @@
       "installedAt": "2026-11-24T05:47:36.000Z",
       "updatedAt": "2026-11-24T05:47:36.000Z"
     },
-    "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vercel-labs/skills.git",
-      "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d",
-      "installedAt": "2026-04-05T07:38:15.651Z",
-      "updatedAt": "2026-04-05T07:38:15.651Z"
-    },
     "grill-me": {
       "source": "mattpocock/skills",
       "sourceType": "github",
@@ -205,9 +196,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
       "skillPath": "skills/react-best-practices/SKILL.md",
-      "skillFolderHash": "a203aee7243640ceb56ce2c6c4ab286573df5e69",
+      "skillFolderHash": "343db72180d05814949fef7d46be96b5c6ee86b3",
       "installedAt": "2026-04-05T07:38:11.004Z",
-      "updatedAt": "2026-04-05T07:38:11.004Z"
+      "updatedAt": "2026-11-24T06:00:33.000Z"
     },
     "wayfinder": {
       "source": "mattpocock/skills",

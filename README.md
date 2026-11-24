@@ -1,14 +1,18 @@
 # claude-skills
 
-This repository holds my Claude Code skills. It keeps the same skills on each of my Macs.
+This repository holds my Claude Code skills and settings. It keeps the same setup on each of my Macs.
 
 Each skill is a folder with a `SKILL.md` file in it. Claude Code reads skills from `~/.claude/skills`. The `link.sh` script makes a link there for each skill folder in this repository.
 
 ## Before you start
 
-You must have the GitHub CLI (`gh`). You must sign in to a GitHub account that can read this private repository.
+You must have these tools:
 
-## Install the skills on a new Mac
+- Claude Code (`claude`).
+- The GitHub CLI (`gh`). You must sign in to a GitHub account that can read this private repository.
+- `jq`. The status line script uses it.
+
+## Install on a new Mac
 
 1. Clone the repository:
 
@@ -16,13 +20,23 @@ You must have the GitHub CLI (`gh`). You must sign in to a GitHub account that c
    gh repo clone labnol/claude-skills ~/dotfiles/claude-skills
    ```
 
-2. Link the skills:
+2. Run the setup script:
 
    ```sh
-   ~/dotfiles/claude-skills/link.sh
+   ~/dotfiles/claude-skills/setup.sh
    ```
 
-If `~/.claude/skills` already has a folder with the same name as a skill, the script moves that folder to `~/.claude/skills.bak/`. You can run the script again at any time.
+3. Restart Claude Code.
+4. Run `/pstack:setup-pstack` once to choose the models for pstack.
+
+The setup script does these things:
+
+1. It links each skill into `~/.claude/skills`.
+2. It links `settings/statusline-command.sh` to `~/.claude/statusline-command.sh` and sets the status line in `~/.claude/settings.json`.
+3. It installs the plugins in `settings/plugins.txt`.
+4. It turns off the plugins in `settings/plugins-off.txt`.
+
+The script does not change your other settings. If `~/.claude/skills` already has a folder with the same name as a skill, the script moves that folder to `~/.claude/skills.bak/`. You can run the script again at any time.
 
 ## Add or update a skill
 
@@ -55,10 +69,10 @@ On each of your other Macs, run these commands:
 ```sh
 cd ~/dotfiles/claude-skills
 git pull
-./link.sh
+./setup.sh
 ```
 
-The `./link.sh` step is necessary only when the pull adds or removes a skill.
+The `./setup.sh` step is necessary only when the pull adds or removes a skill or a plugin.
 
 ## Available skills
 
@@ -76,12 +90,10 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 | `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) | Gives a shared vocabulary for deep modules: module, interface, depth, seam, adapter. Other skills call it. | You design a module's interface, decide where a seam goes, or want code that is easier to test. |
 | `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Runs a fixed loop for hard bugs and slowdowns: reproduce, minimize, form a theory, add logs, fix, add a regression test. | You say "diagnose" or "debug this", or something is broken, throws an error or got slower. |
 | `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) | Builds the project's domain model in `GLOSSARY.md` and in ADRs. Other skills call it. | You discuss project terms, or write or edit a glossary entry or an ADR. |
-| `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Searches for skills that you can install. | You ask "is there a skill for X?" or want to add a new ability. |
 | `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan until each open decision has an answer. It runs `grilling`. | You want to test a plan or a design before you build it. Only you can start it: type `/grill-me`. |
 | `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Does the same as `grill-me` and also writes the ADRs and the glossary as you decide. It runs `grilling` and `domain-modeling`. | You want to test a plan and record the decisions. Only you can start it: type `/grill-with-docs`. |
 | `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan, a decision or an idea. `grill-me`, `grill-with-docs`, `triage` and `improve-codebase-architecture` call it. | You want to test your thinking, or you say "grill me". |
 | `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) | Writes the conversation into a short document that another agent can continue from. | You want to continue the work in a new session. Only you can start it: type `/handoff`. |
-| `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | Removes signs of AI writing, based on the Wikipedia guide "Signs of AI writing". | You want text to sound less like a machine wrote it. |
 | `implement` | [mattpocock/skills](https://github.com/mattpocock/skills) | Writes the code for a spec or a set of tickets. It uses `tdd` where it can and runs `code-review` at the end. | You have a spec or tickets and want the code. Only you can start it: type `/implement`. |
 | `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) | Finds places where modules can become deeper, shows them in an HTML report, then asks you questions about the one you pick. | You want to improve the architecture. Only you can start it: type `/improve-codebase-architecture`. |
 | `pr` | [mattpocock/skills](https://github.com/mattpocock/skills) | Writes the description of a pull request. | You open a PR or write a PR description. |
@@ -104,23 +116,18 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 
 ### Plugins
 
-Plugins install from a marketplace, not from this repository. Install them on each Mac. Claude Code adds the plugin name before each skill, for example `/pstack:poteto-mode`.
+Plugins install from a marketplace, not from this repository. `setup.sh` installs the plugins in `settings/plugins.txt` and turns off the plugins in `settings/plugins-off.txt`. Claude Code adds the plugin name before each skill, for example `/pstack:poteto-mode`.
 
 | Plugin | Source | What it does | When to use it |
 |---|---|---|---|
 | `frontend-design` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Gives design rules for web pages and UI components that look finished and not generic. | You build a page, a component, a dashboard or a poster. |
+| `claude-code-setup` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Looks at a codebase and recommends Claude Code hooks, subagents, skills, plugins and MCP servers. | You want to know which Claude Code features fit a project. |
+| `code-simplifier` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Makes recently changed code simpler and clearer, with the same behavior. | You finish a change and want it cleaned up. |
 | `pstack` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan (poteto) | Gives 59 skills for careful engineering work, with subagents and 23 principles. `poteto-mode` reads the task, picks a playbook and runs the other skills. | Start any task that needs rigor with `/pstack:poteto-mode`. Ask `/pstack:poteto-help` which skill fits. |
 
-To install `frontend-design`, run `/plugin install frontend-design@claude-plugins-official` in Claude Code.
+Claude Code does not update `pstack` on its own. To update it, run `claude plugin update pstack@cursor-plugins` in a terminal.
 
-To install `pstack`, run these commands in Claude Code:
-
-```
-/plugin marketplace add cursor/plugins
-/plugin install pstack@cursor-plugins
-```
-
-Then run `/pstack:setup-pstack` once to choose the models. Claude Code does not update this plugin on its own. To update it, run `claude plugin update pstack@cursor-plugins` in a terminal.
+`settings/plugins-off.txt` turns off `agent-skills@addy-agent-skills`, because its skills duplicate the mattpocock skills in this repository.
 
 ### Skills from the claude.ai account
 

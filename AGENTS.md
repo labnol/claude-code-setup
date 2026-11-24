@@ -16,7 +16,11 @@ This repository holds Claude Code skills. Each top-level folder with a `SKILL.md
 
 ## When you install or remove a plugin
 
-Plugins are not in this repository. Update the "Plugins" table in `README.md` and give the install commands below it. Commit and push the change.
+Plugins are not in this repository. Add the plugin to `settings/plugins.txt`, or move it to `settings/plugins-off.txt` to turn it off. Update the "Plugins" table in `README.md`. Commit and push the change.
+
+## Settings
+
+`setup.sh` links `settings/statusline-command.sh` and sets the status line. It changes no other setting. Do not copy all of `~/.claude/settings.json` into this repository: it holds paths and choices for one Mac.
 
 ## When you update skills
 

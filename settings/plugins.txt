@@ -1,0 +1,7 @@
+# Claude Code plugins to install on each Mac. setup.sh reads this file.
+# Format: plugin@marketplace   marketplace-source
+# The marketplace source is a GitHub owner/repo. Leave it out for claude-plugins-official.
+frontend-design@claude-plugins-official
+claude-code-setup@claude-plugins-official
+code-simplifier@claude-plugins-official
+pstack@cursor-plugins   cursor/plugins

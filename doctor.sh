@@ -49,7 +49,7 @@ if [ -f "$SETTINGS" ]; then
     [ -z "$lost" ] && pass "permission rules are set ($key)" || fail "$key rules not set: $(echo "$lost" | tr '\n' ' ')" "./setup.sh"
   done
   stale="$(comm -12 <(jq -r '.retired.permissions // {} | .[] | .[]' "$REPO/settings/claude-settings.json" | sort -u) \
-                    <(jq -r '.permissions // {} | .[] | .[]' "$SETTINGS" | sort -u))"
+                    <(jq -r '.permissions // {} | .[] | arrays | .[]' "$SETTINGS" | sort -u))"
   [ -z "$stale" ] && pass "no retired permission rules" || fail "retired rules still set: $(echo "$stale" | tr '\n' ' ')" "./setup.sh"
 else
   fail "$SETTINGS is missing" "./setup.sh"

@@ -109,6 +109,16 @@
       "installedAt": "2026-11-24T05:52:51.000Z",
       "updatedAt": "2026-11-24T05:52:51.000Z"
     },
+    "implement-spec": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/engineering/implement-spec/SKILL.md",
+      "skillFolderHash": "407c196f5c88af53c71efc8f31ee37c02dbb12e7",
+      "pluginName": "mattpocock-skills",
+      "installedAt": "2026-11-24T07:15:28.000Z",
+      "updatedAt": "2026-11-24T07:15:28.000Z"
+    },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
       "sourceType": "github",
@@ -157,6 +167,16 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-24T05:52:51.000Z",
       "updatedAt": "2026-11-24T05:52:51.000Z"
+    },
+    "retro": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/engineering/retro/SKILL.md",
+      "skillFolderHash": "335c1862a43da9d629abafdb79ca0c0de118be08",
+      "pluginName": "mattpocock-skills",
+      "installedAt": "2026-11-24T07:15:28.000Z",
+      "updatedAt": "2026-11-24T07:15:28.000Z"
     },
     "setup-matt-pocock-skills": {
       "source": "mattpocock/skills",

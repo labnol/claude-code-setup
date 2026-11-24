@@ -11,6 +11,7 @@ Find what you want to do. Type the commands in order. That's it.
 | Clean up messy code | [5. Clean up messy code](#5-clean-up-messy-code) |
 | Find bugs I don't know about | [6. Find hidden bugs](#6-find-hidden-bugs) |
 | Stop for the day | [7. Stop for the day](#7-stop-for-the-day) |
+| Learn from a big piece of work | [8. Look back with retro](#8-look-back-with-retro) |
 
 ## Start each session
 
@@ -37,16 +38,30 @@ Do this once per repo.
 3. `/setup-matt-pocock-skills`: pick "local markdown" if the repo has `issues.md`.
 4. `/pstack:create-verification-skill`: Claude learns to open and click through your app, so it can prove a fix works.
 5. `/insecure-defaults:audit`: Claude looks for hardcoded secrets, default passwords and unsafe settings. It takes a while.
+6. Write `CODING_STANDARDS.md`: a short list of rules you care about, for example "no `as` casts" or "use the shared `fetchJson` helper". `code-review` checks every change against it. Start with 5 rules and add more after each review.
 
 ## 2. Build something new
 
-1. `/grill-me`: Claude asks questions until the idea is clear.
-2. `/to-spec`: Claude writes the plan.
-3. `/to-tickets`: Claude splits the plan into small tasks.
-4. `/implement`: Claude builds one task at a time, with tests and a review.
-5. Say "write the PR": Claude writes the PR description.
+First, pick by size:
 
-For a new add-on, start in a copy of `~/code/apps-script-starter`.
+| Size | Do this |
+|---|---|
+| Small: one file, clear change | Just ask. No skills needed. |
+| Feature: a few days of work | The steps below. |
+| Huge: many unknowns | `/wayfinder` first. |
+
+1. `/grill-with-docs`: tell Claude **why** you want the feature, not only what. Add "ask me one question at a time". Claude writes down the terms in `GLOSSARY.md` and the decisions in ADRs, so later sessions don't undo them.
+2. Look or feel unclear? Say "build 3 prototypes". Pick one. A bad one teaches you a lot too.
+3. `/to-spec`: Claude writes the spec.
+4. `/compact`: the talk is now in the spec, so this is safe.
+5. `/to-tickets`: Claude splits the spec into small tickets.
+6. `/implement-spec`: Claude builds all tickets, many at once, each in its own worktree. Go do something else.
+7. Claude runs `code-review` at the end. It checks `CODING_STANDARDS.md` and looks for work the spec didn't ask for.
+8. You review only the **one-way doors**: changes that are hard to undo. For example `firestore.rules`, Apps Script scopes, data migrations. Skim the rest.
+9. Test it yourself. Then `/retro`: see [8. Look back with retro](#8-look-back-with-retro).
+10. Say "write the PR".
+
+For a new add-on, start in a copy of `~/code/apps-script-starter`. For one small ticket, use `/implement` instead of `/implement-spec`.
 
 ## 3. Fix a bug
 
@@ -90,11 +105,26 @@ Changed `firestore.rules` or `storage.rules`? Say "audit the Firebase rules".
 
 - Work not finished? `/handoff`: Claude writes notes, so the next session can continue.
 
+## 8. Look back with retro
+
+Do this after a big feature, or after a session where Claude made many mistakes.
+
+1. `/retro`: Claude reads the session logs and finds why things went wrong.
+2. It suggests fixes for next time. Accept the ones you like:
+   - A mistake that a tool can catch becomes a lint rule, a type or a test.
+   - A judgement call becomes a line in `CODING_STANDARDS.md`.
+   - Missing knowledge becomes a doc that `CLAUDE.md` points to.
+
+Your review comments are the best input. Write them on the PR first, then run `/retro`.
+
 ## Rules of thumb
 
 - Measure or reproduce first. Fix second. Prove it third.
 - One task per session. Start a new session for a new task.
-- If Claude makes the same mistake twice, add a line to `CLAUDE.md` or a lint rule.
+- If Claude makes the same mistake twice, run `/retro`. Prefer a lint rule over a line of text. Start a new lint rule as a warning, and make it an error once the old code is fixed.
+- Keep `CLAUDE.md` short. Rules for reviews go in `CODING_STANDARDS.md`.
+- Start a fresh session after a big step. Claude gets worse and costs more in a very long session.
+- Too many code comments? A comment next to a workaround often hides a bad fix. Ask Claude to fix the code instead.
 - Don't use `/pstack:poteto-mode`. Matt Pocock's skills do the same jobs.
 
 ## pstack: only these four

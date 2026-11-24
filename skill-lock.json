@@ -59,16 +59,6 @@
       "installedAt": "2026-11-24T07:12:07.000Z",
       "updatedAt": "2026-11-24T07:12:07.000Z"
     },
-    "grill-me": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-04-29T08:14:18.282Z",
-      "updatedAt": "2026-11-24T05:46:57.000Z"
-    },
     "grill-with-docs": {
       "source": "mattpocock/skills",
       "sourceType": "github",
@@ -265,16 +255,6 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-24T05:46:57.000Z",
       "updatedAt": "2026-11-24T05:46:57.000Z"
-    },
-    "zoom-out": {
-      "source": "mattpocock/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/mattpocock/skills.git",
-      "skillPath": "skills/engineering/zoom-out/SKILL.md",
-      "skillFolderHash": "6ecebabdea814d12888f56a611da7bf182b5fb26",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-04-29T08:14:18.290Z",
-      "updatedAt": "2026-04-29T08:14:18.290Z"
     }
   },
   "dismissed": {

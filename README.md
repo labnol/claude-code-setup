@@ -89,6 +89,8 @@ If the folder already exists, run `git -C ~/dotfiles/claude-skills pull`.
    | `find-skills` | Removed. It uses `npx skills`. |
    | `frontend-design` | Moved to the `frontend-design` plugin. |
    | `caveman` | Removed. The `i-have-adhd` plugin replaces it. |
+   | `zoom-out` | Removed. Upstream deleted it. Use `/pstack:how`. |
+   | `grill-me` | Removed. Use `/grill-with-docs`, or say "grill me" to start `grilling`. |
 
 3. List the files in `~/.claude/commands/`. `code-review.md` is now the `review-issues` skill, so it can go. For each other command, ask the user if they want to keep it. A command that they keep becomes a skill in this repository.
 4. Compare `~/.claude/statusline-command.sh` with `settings/statusline-command.sh`. If they differ, show the user the difference. The copy in this repository has two bug fixes.
@@ -153,8 +155,8 @@ These checks pass on a Mac with the correct setup:
 | `ls ~/.agents ~/.claude/commands/code-review.md` | Both paths are missing. |
 | `readlink ~/.claude/statusline-command.sh` | It points to `~/dotfiles/claude-skills/settings/statusline-command.sh`. |
 | `claude plugin list` | `frontend-design`, `claude-code-setup`, `pstack`, `typescript-lsp`, `security-guidance`, `chrome-devtools-mcp`, `i-have-adhd` and `insecure-defaults` are on. `agent-skills` and `code-simplifier` are not there. |
-| `cd ~/dotfiles/claude-skills && ./update.sh` | Each skill is `same`, except `zoom-out`, which is `GONE` on purpose. |
-| `/skills` in Claude Code | Each skill in "Skills in this repository" is there. `diagnose`, `to-prd`, `humanizer`, `find-skills` and `caveman` are not there. |
+| `cd ~/dotfiles/claude-skills && ./update.sh` | Each skill is `same`. |
+| `/skills` in Claude Code | Each skill in "Skills in this repository" is there. `diagnose`, `to-prd`, `humanizer`, `find-skills`, `caveman`, `zoom-out` and `grill-me` are not there. |
 
 ## Rules
 
@@ -168,6 +170,7 @@ Each rule has a reason. Read the reason before you break a rule.
   - We removed `humanizer`. `ste80-humanizer` does the same job and more.
   - We removed `find-skills`. It installs skills with `npx skills`.
   - `frontend-design` comes from the official plugin, not from this repository. The plugin has the newer version.
+  - We removed `zoom-out` and `grill-me`. `/pstack:how` and `/grill-with-docs` do the same jobs.
   - We uninstalled `code-simplifier`. The built-in `/simplify` does the same job and follows the conventions of the repository.
 - **Do not use a name that a skill already has.** A custom command in `~/.claude/commands/` hides a skill with the same name. For this reason, an old personal `/code-review` command is now the `review-issues` skill.
 - **Hooks enforce what skills only suggest.** A skill can tell Claude to run the tests. A hook makes sure that the tests pass before Claude stops. Keep the hooks few and fast.
@@ -184,7 +187,7 @@ Each rule has a reason. Read the reason before you break a rule.
 | A new skill does not appear in Claude Code. | Restart Claude Code, or run `/skills`. If it still does not appear, look in `~/.claude/commands/` for a command with the same name. |
 | The `ctx` bar turns amber or red. | It shows the tokens in the session. It turns amber at 100K and red at 150K, because Claude gets worse after about 100K tokens, whatever the window size. Start a fresh session or use `/clear`. |
 | The status line is empty. | Make sure that `jq` is installed. Then run `bash -n ~/dotfiles/claude-skills/settings/statusline-command.sh` to find syntax errors. |
-| `update.sh` says `GONE` for a skill. | The upstream repository renamed or removed the skill. Look in the upstream `CHANGELOG.md`. `zoom-out` is removed upstream. It still works, but it gets no updates. |
+| `update.sh` says `GONE` for a skill. | The upstream repository renamed or removed the skill. Look in the upstream `CHANGELOG.md`. |
 | A skill says that it calls another skill that you do not have. | Install the other skill from the same upstream repository. |
 | Claude cannot install a plugin. | The auto mode permission check can block `claude plugin` commands. Run `./setup.sh` yourself, or type `! ./setup.sh` in Claude Code. |
 | `setup.sh` prints `already installed or failed` for a plugin. | Run `claude plugin list` to see its state. |
@@ -218,9 +221,8 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 | `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Runs a fixed loop for hard bugs and slowdowns: reproduce, minimize, form a theory, add logs, fix, add a regression test. | You say "diagnose" or "debug this", or something is broken, throws an error or got slower. |
 | `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) | Builds the project's domain model in `GLOSSARY.md` and in ADRs. Other skills call it. | You discuss project terms, or write or edit a glossary entry or an ADR. |
 | `firebase-security-rules-auditor` | [firebase/agent-skills](https://github.com/firebase/agent-skills) | Audits Firestore and Cloud Storage security rules for privilege escalation, role bypasses, create and update gaps, missing type and size checks, and ownership checks. | You change `firestore.rules` or `storage.rules`, or you want to review them. Say "audit the Firebase rules". |
-| `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan until each open decision has an answer. It runs `grilling`. | You want to test a plan or a design before you build it. Only you can start it: type `/grill-me`. |
-| `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Does the same as `grill-me` and also writes the ADRs and the glossary as you decide. It runs `grilling` and `domain-modeling`. | You want to test a plan and record the decisions. Only you can start it: type `/grill-with-docs`. |
-| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan, a decision or an idea. `grill-me`, `grill-with-docs`, `triage` and `improve-codebase-architecture` call it. | You want to test your thinking, or you say "grill me". |
+| `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan until each open decision has an answer, and writes the ADRs and the glossary as you decide. It runs `grilling` and `domain-modeling`. | You want to test a plan and record the decisions. Only you can start it: type `/grill-with-docs`. |
+| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan, a decision or an idea. `grill-with-docs`, `triage` and `improve-codebase-architecture` call it. | You want to test your thinking, or you say "grill me". |
 | `handoff` | [mattpocock/skills](https://github.com/mattpocock/skills) | Writes the conversation into a short document that another agent can continue from. | You want to continue the work in a new session. Only you can start it: type `/handoff`. |
 | `implement` | [mattpocock/skills](https://github.com/mattpocock/skills) | Writes the code for a spec or a set of tickets. It uses `tdd` where it can and runs `code-review` at the end. | You have a spec or tickets and want the code. Only you can start it: type `/implement`. |
 | `implement-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) | Builds a whole spec: it runs one fresh subagent for each ticket, each in its own worktree, merges them onto one integration branch, then runs `code-review`. | You have a spec and tickets from `/to-spec` and `/to-tickets`. Only you can start it: type `/implement-spec`. |
@@ -241,7 +243,6 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 | `wayfinder` | [mattpocock/skills](https://github.com/mattpocock/skills) | Plans work that is too large for one session as a map of decision tickets in the issue tracker. Then it settles the tickets one at a time. | You start a large piece of work with many open questions. Only you can start it: type `/wayfinder`. |
 | `webapp-testing` | [anthropics/skills](https://github.com/anthropics/skills) | Tests a local web app with Python Playwright: it starts the dev server, clicks through the UI, takes screenshots and reads the browser console. | You want Claude to check the UI in a real browser. It needs Python Playwright: `python3 -m pip install playwright` and `python3 -m playwright install chromium`. |
 | `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) | Gives rules for documents that agents read. | You create or edit a skill, `AGENTS.md` or `CLAUDE.md`. |
-| `zoom-out` | [mattpocock/skills](https://github.com/mattpocock/skills). Removed upstream, so this copy gets no updates. | Gives a higher-level view of a part of the code. | You do not know a part of the code and want to see how it fits. Only you can start it: type `/zoom-out`. |
 
 `skill-lock.json` records the source path and version of each skill that came from a GitHub repository. `update.sh` uses it.
 

@@ -12,6 +12,10 @@ Find what you want to do. Type the commands in order. That's it.
 | Find bugs I don't know about | [6. Find hidden bugs](#6-find-hidden-bugs) |
 | Stop for the day | [7. Stop for the day](#7-stop-for-the-day) |
 
+## Start each session
+
+Type `/i-have-adhd`. Claude then answers with the next action first, in numbered steps, and tells you which step you are on. Say "stop adhd mode" to turn it off.
+
 ## What happens on its own
 
 You don't type anything for these. `setup.sh` turned them on.

@@ -79,6 +79,7 @@ If the folder already exists, run `git -C ~/dotfiles/claude-skills pull`.
    | `humanizer` | Removed. `ste80-humanizer` does the same job. |
    | `find-skills` | Removed. It uses `npx skills`. |
    | `frontend-design` | Moved to the `frontend-design` plugin. |
+   | `caveman` | Removed. The `i-have-adhd` plugin replaces it. |
 
 3. List the files in `~/.claude/commands/`. `code-review.md` is now the `review-issues` skill, so it can go. For each other command, ask me if I want to keep it. A command that I keep becomes a skill in this repository.
 4. Compare `~/.claude/statusline-command.sh` with `settings/statusline-command.sh`. If they differ, show me the difference. The copy in this repository has two bug fixes.
@@ -142,8 +143,8 @@ These checks pass on a Mac with the correct setup:
 | `ls ~/.agents ~/.claude/commands/code-review.md` | Both paths are missing. |
 | `readlink ~/.claude/statusline-command.sh` | It points to `~/dotfiles/claude-skills/settings/statusline-command.sh`. |
 | `claude plugin list` | `frontend-design`, `claude-code-setup`, `code-simplifier` and `pstack` are on. `agent-skills` is not there. |
-| `cd ~/dotfiles/claude-skills && ./update.sh` | Each skill is `same`, except `caveman` and `zoom-out`, which are `GONE` on purpose. |
-| `/skills` in Claude Code | Each skill in "Skills in this repository" is there. `diagnose`, `to-prd`, `humanizer` and `find-skills` are not there. |
+| `cd ~/dotfiles/claude-skills && ./update.sh` | Each skill is `same`, except `zoom-out`, which is `GONE` on purpose. |
+| `/skills` in Claude Code | Each skill in "Skills in this repository" is there. `diagnose`, `to-prd`, `humanizer`, `find-skills` and `caveman` are not there. |
 
 ## Rules
 
@@ -169,7 +170,7 @@ Each rule has a reason. Read the reason before you break a rule.
 |---|---|
 | A new skill does not appear in Claude Code. | Restart Claude Code, or run `/skills`. If it still does not appear, look in `~/.claude/commands/` for a command with the same name. |
 | The status line is empty. | Make sure that `jq` is installed. Then run `bash -n ~/dotfiles/claude-skills/settings/statusline-command.sh` to find syntax errors. |
-| `update.sh` says `GONE` for a skill. | The upstream repository renamed or removed the skill. Look in the upstream `CHANGELOG.md`. `caveman` and `zoom-out` are removed upstream on purpose. They still work, but they get no updates. |
+| `update.sh` says `GONE` for a skill. | The upstream repository renamed or removed the skill. Look in the upstream `CHANGELOG.md`. `zoom-out` is removed upstream. It still works, but it gets no updates. |
 | A skill says that it calls another skill that you do not have. | Install the other skill from the same upstream repository. |
 | Claude cannot install a plugin. | The auto mode permission check can block `claude plugin` commands. Run `./setup.sh` yourself, or type `! ./setup.sh` in Claude Code. |
 | `setup.sh` prints `already installed or failed` for a plugin. | Run `claude plugin list` to see its state. |
@@ -196,7 +197,6 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 
 | Skill | Source | What it does | When to use it |
 |---|---|---|---|
-| `caveman` | [mattpocock/skills](https://github.com/mattpocock/skills). Removed upstream, so this copy gets no updates. | Makes replies very short. It drops filler words but keeps the technical facts. | You want fewer tokens, or you say "caveman mode" or "be brief". |
 | `code-review` | [mattpocock/skills](https://github.com/mattpocock/skills) | Reviews the changes since a commit, branch or tag. One subagent checks the coding standards of the repository. Another checks the code against the issue or spec. | You want a review of a branch, a PR or your current changes, or you say "review since X". |
 | `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) | Gives a shared vocabulary for deep modules: module, interface, depth, seam, adapter. Other skills call it. | You design a module's interface, decide where a seam goes, or want code that is easier to test. |
 | `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Runs a fixed loop for hard bugs and slowdowns: reproduce, minimize, form a theory, add logs, fix, add a regression test. | You say "diagnose" or "debug this", or something is broken, throws an error or got slower. |
@@ -233,6 +233,7 @@ Plugins install from a marketplace, not from this repository. `setup.sh` install
 |---|---|---|---|
 | `claude-code-setup` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Looks at a codebase and recommends Claude Code hooks, subagents, skills, plugins and MCP servers. | You want to know which Claude Code features fit a project. |
 | `code-simplifier` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Makes recently changed code simpler and clearer, with the same behavior. | You finish a change and want it cleaned up. |
+| `i-have-adhd` | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | Shapes Claude's replies for easy reading: the next action first, numbered steps, the current step restated, no tangents, real time estimates. It stays on until you say "stop adhd mode". | Type `/i-have-adhd` at the start of a session. |
 | `frontend-design` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Gives design rules for web pages and UI components that look finished and not generic. | You build a page, a component, a dashboard or a poster. |
 | `security-guidance` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Warns about security problems in each edit, and reviews each diff for security issues. | It runs on its own. The diff review uses extra Opus calls. |
 | `typescript-lsp` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Shows type errors to Claude after each edit, and lets it find real references to a symbol. Works for JavaScript too. | It runs on its own. It needs `typescript-language-server`, which `setup.sh` installs. |

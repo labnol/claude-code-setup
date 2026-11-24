@@ -1,6 +1,8 @@
-# How I work with Claude Code
+# How we work with Claude Code
 
 Find what you want to do. Type the commands in order. That's it.
+
+**New here?** Do the setup in [START-HERE.md](START-HERE.md) first. If a word below is new to you, look it up in its [glossary](START-HERE.md#words-you-will-see).
 
 | I want to | Go to |
 |---|---|
@@ -9,14 +11,16 @@ Find what you want to do. Type the commands in order. That's it.
 | Fix a bug | [3. Fix a bug](#3-fix-a-bug) |
 | Make slow code fast | [4. Make slow code fast](#4-make-slow-code-fast) |
 | Clean up messy code | [5. Clean up messy code](#5-clean-up-messy-code) |
-| Find bugs I don't know about | [6. Find hidden bugs](#6-find-hidden-bugs) |
+| Find bugs nobody knows about yet | [6. Find hidden bugs](#6-find-hidden-bugs) |
 | Review a big change | [7. Review a big change](#7-review-a-big-change) |
 | Learn from a big piece of work | [8. Look back with retro](#8-look-back-with-retro) |
 | Stop for the day | [9. Stop for the day](#9-stop-for-the-day) |
 
 ## Start each session
 
-Type `/i-have-adhd`. Claude then answers with the next action first, in numbered steps, and tells you which step you are on. Say "stop adhd mode" to turn it off.
+Start each task in a fresh session: open a new terminal, or type `/clear`.
+
+Optional: type `/i-have-adhd` if you like short, step-by-step answers. Claude then answers with the next action first, in numbered steps, and tells you which step you are on. Say "stop adhd mode" to turn it off.
 
 A command like `/to-spec` must be at the **start** of your message. Claude Code ignores it in the middle.
 
@@ -76,7 +80,7 @@ First, pick by size:
 10. `/retro`: see [8. Look back with retro](#8-look-back-with-retro).
 11. Close or delete the spec when the work is done. An old spec misleads the next session.
 
-For a new add-on, start in a copy of `~/code/apps-script-starter`. For one small ticket, use `/implement` instead of `/implement-spec`.
+For a new add-on, start from the team's starter template, `apps-script-starter`. Ask a teammate where it is. For one small ticket, use `/implement` instead of `/implement-spec`.
 
 ## 3. Fix a bug
 
@@ -85,7 +89,7 @@ For a new add-on, start in a copy of `~/code/apps-script-starter`. For one small
 3. Say "show me proof: a screenshot or the output". Passing tests alone are not proof.
 4. If the fix touched shared code: `/pstack:blast-radius` shows what else could break.
 
-Stuck, or code you didn't write? Type `/effort high` first.
+Stuck, or code you didn't write? Type `/effort high` first. Still stuck after three tries? Press `Esc`, type `/clear`, and describe the bug again with what you learned. Or ask a teammate.
 
 ## 4. Make slow code fast
 

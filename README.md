@@ -172,8 +172,8 @@ Each rule has a reason. Read the reason before you break a rule.
 
 [WORKFLOW.md](WORKFLOW.md) says which skills to use for each task. It covers new repositories, new add-ons, bugs, architecture, bottlenecks, reviews and handoffs. In short:
 
-- Use the mattpocock skills to plan: `/grill-me`, `/to-spec`, `/to-tickets`, `/implement`.
-- Use pstack to do one task with rigor: `/pstack:poteto-mode`.
+- The mattpocock skills are the only workflow: `/grill-me`, `/to-spec`, `/to-tickets`, `/implement`, `diagnosing-bugs`, `code-review`.
+- Use four pstack tools when a task needs them: `/pstack:how`, `/pstack:blast-radius`, `/pstack:benchmark-checklist` and `/pstack:create-verification-skill`. Do not use `poteto-mode`.
 - For bugs and slow code, first reproduce or measure. Then change the code. Then show that the change worked.
 
 ## Available skills
@@ -218,14 +218,14 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 
 ### Plugins
 
-Plugins install from a marketplace, not from this repository. `setup.sh` installs the plugins in `settings/plugins.txt` and turns off the plugins in `settings/plugins-off.txt`. Claude Code adds the plugin name before each skill, for example `/pstack:poteto-mode`.
+Plugins install from a marketplace, not from this repository. `setup.sh` installs the plugins in `settings/plugins.txt` and turns off the plugins in `settings/plugins-off.txt`. Claude Code adds the plugin name before each skill, for example `/pstack:how`.
 
 | Plugin | Source | What it does | When to use it |
 |---|---|---|---|
 | `claude-code-setup` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Looks at a codebase and recommends Claude Code hooks, subagents, skills, plugins and MCP servers. | You want to know which Claude Code features fit a project. |
 | `code-simplifier` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Makes recently changed code simpler and clearer, with the same behavior. | You finish a change and want it cleaned up. |
 | `frontend-design` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Gives design rules for web pages and UI components that look finished and not generic. | You build a page, a component, a dashboard or a poster. |
-| `pstack` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan (poteto) | Gives 59 skills for careful engineering work, with subagents and 23 principles. `poteto-mode` reads the task, picks a playbook and runs the other skills. | Start any task that needs rigor with `/pstack:poteto-mode`. Ask `/pstack:poteto-help` which skill fits. |
+| `pstack` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan (poteto) | Gives 59 skills for careful engineering work. I use it only as a toolbox for four of them. | `/pstack:how` for unfamiliar code, `/pstack:blast-radius` before a change to shared code, `/pstack:benchmark-checklist` for speed numbers, `/pstack:create-verification-skill` once per repository. See [WORKFLOW.md](WORKFLOW.md). |
 
 Claude Code does not update `pstack` on its own. To update it, run `claude plugin update pstack@cursor-plugins` in a terminal.
 

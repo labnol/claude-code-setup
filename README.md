@@ -122,6 +122,7 @@ The script moves each real skill folder that has the same name as a skill here, 
 claude plugin uninstall agent-skills@addy-agent-skills
 claude plugin marketplace remove addy-agent-skills
 claude plugin marketplace remove claude-code-plugins
+claude plugin uninstall code-simplifier@claude-plugins-official
 ```
 
 A command fails if the plugin or the marketplace is not there. That is not a problem. If Claude cannot run these commands because of a permission check, ask me to run them.
@@ -142,7 +143,7 @@ These checks pass on a Mac with the correct setup:
 | `find ~/.claude/skills -maxdepth 1 -type l -lname '*/.agents/*'` | No output. |
 | `ls ~/.agents ~/.claude/commands/code-review.md` | Both paths are missing. |
 | `readlink ~/.claude/statusline-command.sh` | It points to `~/dotfiles/claude-skills/settings/statusline-command.sh`. |
-| `claude plugin list` | `frontend-design`, `claude-code-setup`, `code-simplifier` and `pstack` are on. `agent-skills` is not there. |
+| `claude plugin list` | `frontend-design`, `claude-code-setup`, `pstack`, `typescript-lsp`, `security-guidance`, `chrome-devtools-mcp` and `i-have-adhd` are on. `agent-skills` and `code-simplifier` are not there. |
 | `cd ~/dotfiles/claude-skills && ./update.sh` | Each skill is `same`, except `zoom-out`, which is `GONE` on purpose. |
 | `/skills` in Claude Code | Each skill in "Skills in this repository" is there. `diagnose`, `to-prd`, `humanizer`, `find-skills` and `caveman` are not there. |
 
@@ -158,6 +159,7 @@ Each rule has a reason. Read the reason before you break a rule.
   - I removed `humanizer`. `ste80-humanizer` does the same job and more.
   - I removed `find-skills`. It installs skills with `npx skills`.
   - `frontend-design` comes from the official plugin, not from this repository. The plugin has the newer version.
+  - I uninstalled `code-simplifier`. The built-in `/simplify` does the same job and follows the conventions of the repository.
 - **Do not use a name that a skill already has.** A custom command in `~/.claude/commands/` hides a skill with the same name. For this reason, my old `/code-review` command is now the `review-issues` skill.
 - **Hooks enforce what skills only suggest.** A skill can tell Claude to run the tests. A hook makes sure that the tests pass before Claude stops. Keep the hooks few and fast.
 - **Claude cannot read or edit `.env` files, and it must ask before it edits lint, format, type or test config.** Agents sometimes turn off a rule instead of fixing the code.
@@ -232,7 +234,6 @@ Plugins install from a marketplace, not from this repository. `setup.sh` install
 | Plugin | Source | What it does | When to use it |
 |---|---|---|---|
 | `claude-code-setup` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Looks at a codebase and recommends Claude Code hooks, subagents, skills, plugins and MCP servers. | You want to know which Claude Code features fit a project. |
-| `code-simplifier` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Makes recently changed code simpler and clearer, with the same behavior. | You finish a change and want it cleaned up. |
 | `i-have-adhd` | [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd) | Shapes Claude's replies for easy reading: the next action first, numbered steps, the current step restated, no tangents, real time estimates. It stays on until you say "stop adhd mode". | Type `/i-have-adhd` at the start of a session. |
 | `frontend-design` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Gives design rules for web pages and UI components that look finished and not generic. | You build a page, a component, a dashboard or a poster. |
 | `security-guidance` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Warns about security problems in each edit, and reviews each diff for security issues. | It runs on its own. The diff review uses extra Opus calls. |

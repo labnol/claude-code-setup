@@ -44,7 +44,7 @@ if [ -f "$SETTINGS" ]; then
   [ -z "$lost" ] && pass "hooks are set" || fail "hooks not set: $(echo "$lost" | tr '\t\n' ' ;')" "./setup.sh"
 
   for key in deny ask; do
-    lost="$(comm -23 <(jq -r ".permissions.$key[]" "$REPO/settings/claude-settings.json" | sort -u) \
+    lost="$(comm -23 <(jq -r ".permissions.${key}[]" "$REPO/settings/claude-settings.json" | sort -u) \
                      <(jq -r ".permissions.$key // [] | .[]" "$SETTINGS" | sort -u))"
     [ -z "$lost" ] && pass "permission rules are set ($key)" || fail "$key rules not set: $(echo "$lost" | tr '\n' ' ')" "./setup.sh"
   done

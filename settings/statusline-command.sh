@@ -6,8 +6,6 @@ used=$(echo "$input" | jq -r '.context_window.used_percentage // empty')
 
 # ── Colors ─────────────────────────────────────────────────────────────────
 RESET='\033[0m'
-BOLD='\033[1m'
-DIM='\033[2m'
 # Palette: muted slate tones with accent pops
 C_PATH='\033[38;5;110m'    # soft steel blue  — directory
 C_SEP='\033[38;5;240m'     # dark gray         — separators / punctuation
@@ -23,6 +21,7 @@ C_MODEL='\033[38;5;246m'   # medium gray       — model name
 home="$HOME"
 case "$cwd" in
   "$home") pretty_cwd="~" ;;
+  # shellcheck disable=SC2088
   "$home"/*) pretty_cwd="~/$(echo "$cwd" | sed "s|^$home/||")" ;;
   *) pretty_cwd="$cwd" ;;
 esac
@@ -31,8 +30,6 @@ esac
 branch=$(git -C "$cwd" -c gc.auto=0 symbolic-ref --short HEAD 2>/dev/null)
 if [ -n "$branch" ]; then
   porcelain=$(git -C "$cwd" -c gc.auto=0 status --porcelain 2>/dev/null)
-  staged=$(echo "$porcelain" | grep -c '^[MADRC]')
-  unstaged=$(echo "$porcelain" | grep -c '^.[MDAU?]')
   if [ -n "$porcelain" ]; then
     dot_color="$C_DIRTY"
     dot="●"
@@ -79,7 +76,6 @@ if [ -n "$used" ]; then
   fi
   # 8-segment block bar (▏▎▍▌▋▊▉█)
   filled=$(( fill_pct * 8 / 100 ))
-  empty=$(( 8 - filled ))
   bar=""
   i=0
   while [ $i -lt $filled ]; do bar="${bar}█"; i=$(( i + 1 )); done

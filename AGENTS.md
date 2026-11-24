@@ -14,6 +14,10 @@ This repository holds Claude Code skills. Each top-level folder with a `SKILL.md
 4. If the skill came from `npx skills`, copy `~/.agents/.skill-lock.json` to `skill-lock.json`.
 5. Commit the skill and the `README.md` change together. Then push.
 
+## When you install or remove a plugin
+
+Plugins are not in this repository. Update the "Plugins" table in `README.md` and give the install commands below it. Commit and push the change.
+
 ## When the account skills change
 
 `~/.claude/skills/synced/*/manifest.json` lists the skills from the claude.ai account. If that list differs from the "Skills from the claude.ai account" table in `README.md`, update the table. Do not copy those skills into this repository.

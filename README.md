@@ -60,26 +60,46 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 
 | Skill | Source | What it does | When to use it |
 |---|---|---|---|
-| `caveman` | [mattpocock/skills](https://github.com/mattpocock/skills) | Makes replies very short. It drops filler words but keeps the technical facts. | You want fewer tokens, or you say "caveman mode" or "be brief". |
-| `diagnose` | [mattpocock/skills](https://github.com/mattpocock/skills) | Runs a fixed loop for hard bugs: reproduce, minimize, form a theory, add logs, fix, add a regression test. | Something is broken, throws an error or got slower. |
+| `caveman` | [mattpocock/skills](https://github.com/mattpocock/skills). Removed upstream, so this copy gets no updates. | Makes replies very short. It drops filler words but keeps the technical facts. | You want fewer tokens, or you say "caveman mode" or "be brief". |
+| `codebase-design` | [mattpocock/skills](https://github.com/mattpocock/skills) | Gives a shared vocabulary for deep modules: module, interface, depth, seam, adapter. Other skills call it. | You design a module's interface, decide where a seam goes, or want code that is easier to test. |
+| `diagnosing-bugs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Runs a fixed loop for hard bugs and slowdowns: reproduce, minimize, form a theory, add logs, fix, add a regression test. | You say "diagnose" or "debug this", or something is broken, throws an error or got slower. |
+| `domain-modeling` | [mattpocock/skills](https://github.com/mattpocock/skills) | Builds the project's domain model in `GLOSSARY.md` and in ADRs. Other skills call it. | You discuss project terms, or write or edit a glossary entry or an ADR. |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | Searches for skills that you can install. | You ask "is there a skill for X?" or want to add a new ability. |
 | `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Gives design rules for web pages and UI components that look finished and not generic. | You build a page, a component, a dashboard or a poster. |
-| `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan until each open decision has an answer. | You want to test a plan or a design before you build it. |
-| `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Tests a plan against the project's domain terms. It updates `CONTEXT.md` and the ADRs as decisions are made. | You want to test a plan against the project's language and docs. |
+| `grill-me` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan until each open decision has an answer. It runs `grilling`. | You want to test a plan or a design before you build it. Only you can start it: type `/grill-me`. |
+| `grill-with-docs` | [mattpocock/skills](https://github.com/mattpocock/skills) | Does the same as `grill-me` and also writes the ADRs and the glossary as you decide. It runs `grilling` and `domain-modeling`. | You want to test a plan and record the decisions. Only you can start it: type `/grill-with-docs`. |
+| `grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) | Asks you hard questions about a plan, a decision or an idea. `grill-me`, `grill-with-docs`, `triage` and `improve-codebase-architecture` call it. | You want to test your thinking, or you say "grill me". |
 | `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) | Removes signs of AI writing, based on the Wikipedia guide "Signs of AI writing". | You want text to sound less like a machine wrote it. |
-| `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) | Finds refactoring opportunities. It uses `CONTEXT.md` and the decisions in `docs/adr/`. | You want to improve the architecture or make the code easier to test. |
+| `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) | Finds places where modules can become deeper, shows them in an HTML report, then asks you questions about the one you pick. | You want to improve the architecture. Only you can start it: type `/improve-codebase-architecture`. |
 | `react-doctor` | Unknown. It runs the `react-doctor` npm package. | Scans React code for problems. | You finish a change, a review or a bug fix in a React project. |
-| `setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) | Adds an "Agent skills" block to `AGENTS.md` or `CLAUDE.md` and creates `docs/agents/`. | Before the first use of `to-issues`, `to-prd` or `triage` in a repository. |
+| `setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) | Configures a repository for the mattpocock engineering skills: the issue tracker, the triage labels and the domain docs. | Once per repository, before the first use of the other engineering skills. Only you can start it. |
 | `ste80-humanizer` | [Dodaios/ste80-humanizer](https://github.com/Dodaios/ste80-humanizer) | Removes 26 AI writing habits. Then it rewrites the text in a simplified form of ASD-STE100: short sentences, active voice, plain words. | You want text clearer, simpler or less robotic, or you ask for STE. |
-| `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) | Runs a red, green, refactor loop. | You want to build a feature or fix a bug test-first. |
-| `to-issues` | [mattpocock/skills](https://github.com/mattpocock/skills) | Breaks a plan, spec or PRD into small issues in the project's issue tracker. | You want implementation tickets from a plan. |
-| `to-prd` | [mattpocock/skills](https://github.com/mattpocock/skills) | Turns the current conversation into a PRD and publishes it to the issue tracker. | You want a PRD from what you discussed. |
-| `triage` | [mattpocock/skills](https://github.com/mattpocock/skills) | Moves issues through a set of triage states. | You create, review or prepare issues, or you manage the issue workflow. |
+| `tdd` | [mattpocock/skills](https://github.com/mattpocock/skills) | Runs a red, green loop. It uses `codebase-design` when the shape of an interface is unclear. | You want to build a feature or fix a bug test-first, or you want integration tests. |
+| `to-spec` | [mattpocock/skills](https://github.com/mattpocock/skills) | Turns the current conversation into a spec (also called a PRD) and publishes it to the issue tracker. It asks no questions. | You want a spec from what you discussed. Only you can start it: type `/to-spec`. |
+| `to-tickets` | [mattpocock/skills](https://github.com/mattpocock/skills) | Breaks a plan, a spec or the conversation into small tickets. Each ticket lists the tickets that block it. | You want implementation tickets from a plan. Only you can start it: type `/to-tickets`. |
+| `triage` | [mattpocock/skills](https://github.com/mattpocock/skills) | Moves issues and outside PRs through a set of triage states. It verifies each claim and writes briefs that an agent can act on. | You review incoming issues or PRs. Only you can start it: type `/triage`. |
 | `vercel-react-best-practices` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Gives the React and Next.js performance rules from Vercel Engineering. | You write, review or refactor React or Next.js code. |
-| `write-a-skill` | [mattpocock/skills](https://github.com/mattpocock/skills) | Creates a new skill with the correct structure and bundled files. | You want to write a new skill. |
-| `zoom-out` | [mattpocock/skills](https://github.com/mattpocock/skills) | Gives a higher-level view of a part of the code. Only you can start it. Claude does not start it on its own. | You do not know a part of the code and want to see how it fits. Type `/zoom-out`. |
+| `writing-for-agents` | [mattpocock/skills](https://github.com/mattpocock/skills) | Gives rules for documents that agents read. | You create or edit a skill, `AGENTS.md` or `CLAUDE.md`. |
+| `zoom-out` | [mattpocock/skills](https://github.com/mattpocock/skills). Removed upstream, so this copy gets no updates. | Gives a higher-level view of a part of the code. | You do not know a part of the code and want to see how it fits. Only you can start it: type `/zoom-out`. |
 
 `skill-lock.json` records the exact source path and version of each skill that came from `npx skills`.
+
+### Plugins
+
+Plugins install from a marketplace, not from this repository. Install them on each Mac. Claude Code adds the plugin name before each skill, for example `/pstack:poteto-mode`.
+
+| Plugin | Source | What it does | When to use it |
+|---|---|---|---|
+| `pstack` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan (poteto) | Gives 59 skills for careful engineering work, with subagents and 23 principles. `poteto-mode` reads the task, picks a playbook and runs the other skills. | Start any task that needs rigor with `/pstack:poteto-mode`. Ask `/pstack:poteto-help` which skill fits. |
+
+To install `pstack`, run these commands in Claude Code:
+
+```
+/plugin marketplace add cursor/plugins
+/plugin install pstack@cursor-plugins
+```
+
+Then run `/pstack:setup-pstack` once to choose the models. Claude Code does not update this plugin on its own. To update it, run `claude plugin update pstack@cursor-plugins` in a terminal.
 
 ### Skills from the claude.ai account
 

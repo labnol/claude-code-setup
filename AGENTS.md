@@ -1,0 +1,23 @@
+# Agent instructions
+
+This repository holds Claude Code skills. Each top-level folder with a `SKILL.md` file is one skill. `link.sh` links each skill into `~/.claude/skills`.
+
+## When you add, update, rename or remove a skill
+
+1. Put the skill folder at the top level of this repository. Do not put it in `~/.claude/skills` or `~/.agents/skills`.
+2. Run `./link.sh`. A removed skill leaves a broken link in `~/.claude/skills`. Delete that link.
+3. Update the "Skills in this repository" table in `README.md`:
+   - Keep one row for each skill folder. Keep the rows in alphabetical order.
+   - **Source**: link to the upstream repository. If you do not know the source, write "Unknown".
+   - **What it does**: one or two short sentences, based on the `description` in `SKILL.md`.
+   - **When to use it**: the situations or phrases that start the skill. If the skill sets `disable-model-invocation: true`, say that only the user can start it.
+4. If the skill came from `npx skills`, copy `~/.agents/.skill-lock.json` to `skill-lock.json`.
+5. Commit the skill and the `README.md` change together. Then push.
+
+## When the account skills change
+
+`~/.claude/skills/synced/*/manifest.json` lists the skills from the claude.ai account. If that list differs from the "Skills from the claude.ai account" table in `README.md`, update the table. Do not copy those skills into this repository.
+
+## Writing style
+
+Write `README.md` in plain English: short sentences, active voice, no semicolons and no dashes. The `ste80-humanizer` skill describes this style.

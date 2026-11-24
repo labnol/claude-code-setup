@@ -47,7 +47,8 @@ The repository has these files:
 | `settings/mcp.txt` | The MCP servers to add on each Mac. |
 | `settings/claude-settings.json` | The hooks and permission rules that `setup.sh` adds to `~/.claude/settings.json`. |
 | `settings/hooks/format-on-edit.sh` | Formats each edited file with the project's Prettier or Biome. |
-| `settings/hooks/check-on-stop.sh` | Before Claude ends its turn, runs `tsc`, ESLint and `vitest related` on the changed files. If a check fails, Claude must fix it. |
+| `settings/hooks/track-edit.sh` | Records each JavaScript or TypeScript file that Claude or a subagent edits. |
+| `settings/hooks/check-on-stop.sh` | Before Claude or a subagent ends its turn, checks the files that it edited: the type check, ESLint and the related tests (Vitest or Jest). If a check fails, Claude must fix it. A commit does not skip the check. |
 | `START-HERE.md` | Access, setup and a first-week plan for new team members, safety rules and a glossary. |
 | `WORKFLOW.md` | Which skills to use for each kind of task. |
 | `templates/CODING_STANDARDS.md` | A starter coding standards file. Copy it into a repository, then edit it. `code-review` checks changes against it. |
@@ -151,7 +152,7 @@ These checks pass on a Mac with the correct setup:
 | `find ~/.claude/skills -maxdepth 1 -type l -lname '*/.agents/*'` | No output. |
 | `ls ~/.agents ~/.claude/commands/code-review.md` | Both paths are missing. |
 | `readlink ~/.claude/statusline-command.sh` | It points to `~/dotfiles/claude-skills/settings/statusline-command.sh`. |
-| `claude plugin list` | `frontend-design`, `claude-code-setup`, `pstack`, `typescript-lsp`, `security-guidance`, `chrome-devtools-mcp` and `i-have-adhd` are on. `agent-skills` and `code-simplifier` are not there. |
+| `claude plugin list` | `frontend-design`, `claude-code-setup`, `pstack`, `typescript-lsp`, `security-guidance`, `chrome-devtools-mcp`, `i-have-adhd` and `insecure-defaults` are on. `agent-skills` and `code-simplifier` are not there. |
 | `cd ~/dotfiles/claude-skills && ./update.sh` | Each skill is `same`, except `zoom-out`, which is `GONE` on purpose. |
 | `/skills` in Claude Code | Each skill in "Skills in this repository" is there. `diagnose`, `to-prd`, `humanizer`, `find-skills` and `caveman` are not there. |
 
@@ -170,9 +171,10 @@ Each rule has a reason. Read the reason before you break a rule.
   - We uninstalled `code-simplifier`. The built-in `/simplify` does the same job and follows the conventions of the repository.
 - **Do not use a name that a skill already has.** A custom command in `~/.claude/commands/` hides a skill with the same name. For this reason, an old personal `/code-review` command is now the `review-issues` skill.
 - **Hooks enforce what skills only suggest.** A skill can tell Claude to run the tests. A hook makes sure that the tests pass before Claude stops. Keep the hooks few and fast.
-- **Claude cannot read or edit `.env` files, and it must ask before it edits lint, format, type or test config.** Agents sometimes turn off a rule instead of fixing the code.
+- **Claude cannot read or edit `.env` files, and it must ask before it edits lint, format, type or test config.** Agents sometimes turn off a rule instead of fixing the code. The rule covers `.env`, `.env.local`, `.env.development`, `.env.production`, `.env.staging` and `.env.test`. Claude can read `.env.example`.
+- **Claude must ask before it edits a one-way door:** `firestore.rules`, `storage.rules`, `appsscript.json` and GitHub workflow files. A mistake there is hard to undo.
 - **Change the shared setup through a pull request.** Everyone gets what is in this repository. Ask a teammate to review a change to a hook, a rule or a plugin list before you merge it.
-- **Do not copy all of `~/.claude/settings.json` here.** It holds paths and choices for one Mac. `setup.sh` sets only the status line and the plugins.
+- **Do not copy all of `~/.claude/settings.json` here.** It holds paths and choices for one Mac. `setup.sh` sets only the status line, the hooks, the permission rules, the plugins and the MCP servers.
 - **Read an update before you commit it.** Upstream repositories rename skills and make skills call other skills. For example, `grill-with-docs` now calls `grilling` and `domain-modeling`. If a skill calls a skill that is not installed, install that skill too.
 
 ## Troubleshooting
@@ -187,7 +189,8 @@ Each rule has a reason. Read the reason before you break a rule.
 | Claude cannot install a plugin. | The auto mode permission check can block `claude plugin` commands. Run `./setup.sh` yourself, or type `! ./setup.sh` in Claude Code. |
 | `setup.sh` prints `already installed or failed` for a plugin. | Run `claude plugin list` to see its state. |
 | Claude keeps failing the check before it stops. | Read the errors in the session. Claude Code stops the hook after 8 blocks in a row. To turn the check off for a while, remove the `Stop` entry from `~/.claude/settings.json`. `./setup.sh` adds it again. |
-| The checks do nothing in a repository. | The hook uses only tools from `node_modules/.bin`. Run `npm install` in each package folder. |
+| The checks do nothing in a repository. | The hook skips a package that has no `node_modules`. Run `npm install` in each package folder, and in each new worktree. The hook checks only files that Claude edited with its edit tools, not files changed with shell commands. |
+| The type check is wrong for a project. | Add a `typecheck` script to `package.json`. The hook runs it instead of `tsc --noEmit`. |
 | Claude needs a value from a `.env` file. | Claude cannot read `.env` files. Give it the value, or use a `.env.example` file with fake values. |
 
 ## Our workflow

@@ -54,6 +54,10 @@ for event, groups in ours.get("hooks", {}).items():
     hooks[event] = kept + groups
 # Permissions: add our rules to each list, keep the rules that are already there.
 perms = settings.setdefault("permissions", {})
+# Remove the rules that this repository used before and has since replaced.
+for key, rules in ours.get("retired", {}).get("permissions", {}).items():
+    if key in perms:
+        perms[key] = [r for r in perms[key] if r not in rules]
 for key, rules in ours.get("permissions", {}).items():
     current = perms.setdefault(key, [])
     current.extend(r for r in rules if r not in current)

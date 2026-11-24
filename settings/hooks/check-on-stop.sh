@@ -1,61 +1,75 @@
 #!/usr/bin/env bash
-# Stop hook. Before Claude ends its turn, check the JavaScript and TypeScript
-# files that changed in this git repository. For each package that holds a
-# changed file, it runs the tools that the package has installed:
-#   tsc --noEmit        if the package has typescript and a tsconfig.json
-#   eslint <files>      if the package has eslint
-#   vitest related      if the package has vitest
+# Stop and SubagentStop hook. Before Claude or a subagent ends its turn, check
+# the JavaScript and TypeScript files that it edited since the last check that
+# passed. track-edit.sh records those files. Files that you changed yourself,
+# and files changed with shell commands, are not checked.
+# For each package that holds an edited file, it runs what the package has:
+#   types   `npm run typecheck` if package.json has that script,
+#           else `tsc --noEmit` if there is typescript and a tsconfig.json
+#   lint    eslint on the edited files
+#   tests   `vitest related`, else `jest --findRelatedTests`
 # If a check fails, it exits 2. Claude Code then shows the errors to Claude,
-# and Claude must fix them before it can stop. Missing tools are skipped.
+# and Claude must fix them before it can stop. A package without node_modules
+# is skipped. Commits do not matter: a committed file is still checked.
 input="$(cat)"
-cwd="$(printf '%s' "$input" | jq -r '.cwd // empty')"
-[ -n "$cwd" ] && cd "$cwd" 2>/dev/null || exit 0
-root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
-cd "$root" || exit 0
+session="$(printf '%s' "$input" | jq -r '.session_id // empty' | tr -cd 'A-Za-z0-9_-')"
+agent="$(printf '%s' "$input" | jq -r '.agent_id // empty' | tr -cd 'A-Za-z0-9_-')"
+[ -n "$session" ] || exit 0
+state="${TMPDIR:-/tmp}/claude-skills-edits"
+list="$state/$session.${agent:-main}"
+find "$state" -type f -mtime +7 -delete 2>/dev/null
+[ -s "$list" ] || exit 0
 
-# Changed and new files, relative to the repository root.
-changed="$( { git diff --name-only HEAD 2>/dev/null; git ls-files --others --exclude-standard; } \
-  | grep -E '\.(js|jsx|ts|tsx|mjs|cjs|mts|cts)$' | grep -vE '(^|/)(node_modules|dist|build)/' | sort -u)"
-[ -n "$changed" ] || exit 0
+# Edited files that still exist, without duplicates.
+files="$(sort -u "$list" | while IFS= read -r f; do [ -f "$f" ] && printf '%s\n' "$f"; done)"
+[ -n "$files" ] || { rm -f "$list"; exit 0; }
+
+pkg_of() {
+  local d
+  d="$(dirname "$1")"
+  while [ "$d" != "/" ] && [ ! -f "$d/package.json" ]; do d="$(dirname "$d")"; done
+  [ -f "$d/package.json" ] && printf '%s\n' "$d"
+}
+
+pkgs="$(printf '%s\n' "$files" | while IFS= read -r f; do pkg_of "$f"; done | sort -u)"
 
 fail=0
 report=""
-# Group changed files by their nearest package.json folder.
-pkgs="$(while read -r f; do
-  [ -f "$f" ] || continue
-  d="$(dirname "$f")"
-  while [ "$d" != "." ] && [ ! -f "$d/package.json" ]; do d="$(dirname "$d")"; done
-  [ -f "$d/package.json" ] && printf '%s\n' "$d"
-done <<< "$changed" | sort -u)"
+add() { fail=1; report+=$'\n'"== $1 in $2"$'\n'"$3"; }
 
-for pkg in $pkgs; do
-  bin="$root/$pkg/node_modules/.bin"
-  files="$(printf '%s\n' "$changed" | while read -r f; do
-    [ -f "$f" ] || continue
-    if [ "$pkg" = "." ]; then
-      printf '%s\n' "$f"
-    elif [ "${f#"$pkg"/}" != "$f" ]; then
-      printf '%s\n' "${f#"$pkg"/}"
-    fi
-  done)"
-  [ -n "$files" ] || continue
-  cd "$root/$pkg" || continue
+while IFS= read -r pkg; do
+  [ -n "$pkg" ] && [ -d "$pkg/node_modules" ] || continue
+  bin="$pkg/node_modules/.bin"
+  mine=()
+  while IFS= read -r f; do
+    [ "$(pkg_of "$f")" = "$pkg" ] && mine+=("$f")
+  done <<< "$files"
+  [ "${#mine[@]}" -gt 0 ] || continue
+  cd "$pkg" || continue
 
-  if [ -x "$bin/tsc" ] && [ -f tsconfig.json ]; then
-    out="$("$bin/tsc" --noEmit -p tsconfig.json 2>&1)" || { fail=1; report+=$'\n'"== tsc --noEmit in $pkg"$'\n'"$(printf '%s' "$out" | head -40)"; }
+  if jq -e '.scripts.typecheck' package.json >/dev/null 2>&1; then
+    out="$(npm run --silent typecheck 2>&1)" || add "npm run typecheck" "$pkg" "$(printf '%s' "$out" | head -40)"
+  elif [ -x "$bin/tsc" ] && [ -f tsconfig.json ]; then
+    out="$("$bin/tsc" --noEmit -p tsconfig.json 2>&1)" || add "tsc --noEmit" "$pkg" "$(printf '%s' "$out" | head -40)"
   fi
+
   if [ -x "$bin/eslint" ]; then
-    # shellcheck disable=SC2086
-    out="$(printf '%s\n' "$files" | xargs "$bin/eslint" --no-warn-ignored 2>&1)" || { fail=1; report+=$'\n'"== eslint in $pkg"$'\n'"$(printf '%s' "$out" | head -40)"; }
+    flags=()
+    # --no-warn-ignored exists only for the flat config (eslint.config.*).
+    compgen -G "eslint.config.*" >/dev/null && flags+=(--no-warn-ignored)
+    out="$("$bin/eslint" "${flags[@]}" "${mine[@]}" 2>&1)" || add "eslint" "$pkg" "$(printf '%s' "$out" | head -40)"
   fi
+
   if [ -x "$bin/vitest" ]; then
-    out="$(printf '%s\n' "$files" | xargs "$bin/vitest" related --run --passWithNoTests 2>&1)" || { fail=1; report+=$'\n'"== vitest related in $pkg"$'\n'"$(printf '%s' "$out" | tail -40)"; }
+    out="$("$bin/vitest" related --run --passWithNoTests "${mine[@]}" 2>&1)" || add "vitest related" "$pkg" "$(printf '%s' "$out" | tail -40)"
+  elif [ -x "$bin/jest" ]; then
+    out="$("$bin/jest" --findRelatedTests --passWithNoTests "${mine[@]}" 2>&1)" || add "jest --findRelatedTests" "$pkg" "$(printf '%s' "$out" | tail -40)"
   fi
-  cd "$root" || exit 0
-done
+done <<< "$pkgs"
 
 if [ "$fail" = 1 ]; then
-  printf 'Checks failed for the files you changed. Fix the code, not the check config, then finish.%s\n' "$report" >&2
+  printf 'Checks failed for the files you edited. Fix the code, not the check config, then finish.%s\n' "$report" >&2
   exit 2
 fi
+rm -f "$list"
 exit 0

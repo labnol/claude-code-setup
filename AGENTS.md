@@ -25,7 +25,7 @@ Plugins are not in this repository. Add the plugin to `settings/plugins.txt`, or
 
 ## Settings
 
-`setup.sh` links `settings/statusline-command.sh`, sets the status line, and adds the hooks and permission rules in `settings/claude-settings.json`. It changes no other setting. To change a hook or a rule, edit `settings/claude-settings.json` or the scripts in `settings/hooks/`, then run `./setup.sh`. Test a hook script with sample JSON on stdin before you commit it. Do not copy all of `~/.claude/settings.json` into this repository: it holds paths and choices for one Mac.
+`setup.sh` links `settings/statusline-command.sh`, sets the status line, and adds the hooks and permission rules in `settings/claude-settings.json`. It changes no other setting. To change a hook or a rule, edit `settings/claude-settings.json` or the scripts in `settings/hooks/`, then run `./setup.sh`. Test a hook script with sample JSON on stdin before you commit it. To remove a permission rule from every Mac, delete it from the list and add it to `retired` in `settings/claude-settings.json`. Do not copy all of `~/.claude/settings.json` into this repository: it holds paths and choices for one Mac.
 
 ## When you update skills
 

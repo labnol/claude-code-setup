@@ -48,7 +48,7 @@ Each rule has a reason. Read the reason before you break a rule.
 - **Do not use `npx skills`.** It installs into `~/.agents/skills` and links from there, so the skill skips this repository. Ask Claude to install the skill, or copy the folder here yourself.
 - **Edit a skill in this repository.** `~/.claude/skills/<name>` is only a link to the folder here. An edit through the link changes the file here, but you must still commit and push it.
 - **Keep one skill for each job.** If two skills do the same job, Claude picks one of them at random. Each extra skill also uses context in every session. For this reason, I made these choices:
-  - `agent-skills@addy-agent-skills` is off. Its 21 skills duplicate the mattpocock skills.
+  - I uninstalled `agent-skills@addy-agent-skills`. Its 21 skills duplicate the mattpocock skills. `settings/plugins-off.txt` turns it off on a Mac that still has it.
   - I removed `humanizer`. `ste80-humanizer` does the same job and more.
   - I removed `find-skills`. It installs skills with `npx skills`.
   - `frontend-design` comes from the official plugin, not from this repository. The plugin has the newer version.
@@ -103,7 +103,7 @@ change its row in the same commit. Follow the rules in AGENTS.md.
 | `improve-codebase-architecture` | [mattpocock/skills](https://github.com/mattpocock/skills) | Finds places where modules can become deeper, shows them in an HTML report, then asks you questions about the one you pick. | You want to improve the architecture. Only you can start it: type `/improve-codebase-architecture`. |
 | `pr` | [mattpocock/skills](https://github.com/mattpocock/skills) | Writes the description of a pull request. | You open a PR or write a PR description. |
 | `prototype` | [mattpocock/skills](https://github.com/mattpocock/skills) | Builds a throwaway prototype to answer a design question. `wayfinder` calls it. | You want to test whether some logic or a UI feels right before you build it. |
-| `react-doctor` | Unknown. It runs the `react-doctor` npm package. | Scans React code for problems. | You finish a change, a review or a bug fix in a React project. |
+| `react-doctor` | [millionco/react-doctor](https://github.com/millionco/react-doctor) | Scans React code for lint, accessibility, bundle size and architecture problems. It runs the `react-doctor` npm package and includes a regression check. | You finish a feature or a bug fix in React code, or you type `/doctor`. |
 | `research` | [mattpocock/skills](https://github.com/mattpocock/skills) | Researches a question from primary sources and saves the findings as a Markdown file in the repository. It can run as a background agent. | You want a topic researched, or facts about docs or an API collected. |
 | `review-issues` | Mine | Reviews code for logic bugs, security problems, slow code and edge cases. It writes the findings to `issues.md`. | You want a list of problems to fix later. Only you can start it: type `/review-issues`. |
 | `setup-matt-pocock-skills` | [mattpocock/skills](https://github.com/mattpocock/skills) | Configures a repository for the mattpocock engineering skills: the issue tracker, the triage labels and the domain docs. | Once per repository, before the first use of the other engineering skills. Only you can start it. |

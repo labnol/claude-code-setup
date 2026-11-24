@@ -131,6 +131,15 @@
       "installedAt": "2026-11-24T05:52:51.000Z",
       "updatedAt": "2026-11-24T05:52:51.000Z"
     },
+    "react-doctor": {
+      "source": "millionco/react-doctor",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/millionco/react-doctor.git",
+      "skillPath": "skills/react-doctor/SKILL.md",
+      "skillFolderHash": "d2ed1b4c78cc32c17b161b9a29281ed0c658a1f9",
+      "installedAt": "2026-11-24T06:21:44.000Z",
+      "updatedAt": "2026-11-24T06:21:44.000Z"
+    },
     "research": {
       "source": "mattpocock/skills",
       "sourceType": "github",

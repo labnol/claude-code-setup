@@ -2,77 +2,82 @@
 
 This repository holds my Claude Code skills and settings. It keeps the same setup on each of my Macs.
 
-Each skill is a folder with a `SKILL.md` file in it. Claude Code reads skills from `~/.claude/skills`. The `link.sh` script makes a link there for each skill folder in this repository.
+## Cheat sheet
 
-## Before you start
+| I want to | Do this |
+|---|---|
+| Set up a new Mac | `gh repo clone labnol/claude-skills ~/dotfiles/claude-skills`, then `~/dotfiles/claude-skills/setup.sh`. Restart Claude Code. |
+| Get the latest changes on a Mac | `cd ~/dotfiles/claude-skills && git pull && ./setup.sh` |
+| Add a skill | Tell Claude "install the X skill". Claude puts it in this repository, links it, updates the tables and pushes. |
+| See if skills have updates | `./update.sh`. It changes nothing. |
+| Install the updates | `./update.sh --apply`, read the diff, then commit and push. |
+| Add or turn off a plugin | Edit `settings/plugins.txt` or `settings/plugins-off.txt`, then run `./setup.sh`. |
+| Update pstack | `claude plugin update pstack@cursor-plugins` |
+| Find the right skill | Look in the tables in "Available skills" below. |
 
-You must have these tools:
+All commands run in `~/dotfiles/claude-skills`. You can run `setup.sh` and `link.sh` again at any time.
 
-- Claude Code (`claude`).
-- The GitHub CLI (`gh`). You must sign in to a GitHub account that can read this private repository.
-- `jq`. The status line script uses it.
+## How it works
 
-## Install on a new Mac
+There are three kinds of skills. Each kind comes from a different place.
 
-1. Clone the repository:
+| Kind | Where it lives | How it gets to each Mac |
+|---|---|---|
+| Skills in this repository | `~/dotfiles/claude-skills/<name>/`, linked into `~/.claude/skills/<name>` | `git pull`, then `./setup.sh` |
+| Plugins | `~/.claude/plugins/`, installed from a marketplace | `./setup.sh` installs the plugins in `settings/plugins.txt` |
+| Account skills | `~/.claude/skills/synced/` | Claude Code downloads them from the claude.ai account when you sign in |
 
-   ```sh
-   gh repo clone labnol/claude-skills ~/dotfiles/claude-skills
-   ```
+The repository has these files:
 
-2. Run the setup script:
+| File | What it does |
+|---|---|
+| `setup.sh` | Runs `link.sh`, links the status line script, sets the status line in `~/.claude/settings.json`, installs the plugins and turns off the unwanted plugins. It changes no other setting. |
+| `link.sh` | Links each skill folder into `~/.claude/skills`. It removes links to skills that you deleted. It moves a real folder with the same name to `~/.claude/skills.bak/`. |
+| `update.sh` | Compares each skill in `skill-lock.json` with its upstream repository. With `--apply`, it copies the changes. |
+| `skill-lock.json` | Records the upstream repository, path and version of each skill that came from GitHub. |
+| `settings/statusline-command.sh` | The status line script. `~/.claude/statusline-command.sh` links to it. |
+| `settings/plugins.txt` | The plugins to install on each Mac. |
+| `settings/plugins-off.txt` | The plugins to turn off on each Mac. |
+| `AGENTS.md` | The rules that agents follow when they change this repository. `CLAUDE.md` loads it. |
 
-   ```sh
-   ~/dotfiles/claude-skills/setup.sh
-   ```
+## Rules
 
-3. Restart Claude Code.
-4. Run `/pstack:setup-pstack` once to choose the models for pstack.
+Each rule has a reason. Read the reason before you break a rule.
 
-The setup script does these things:
+- **Put new skills in this repository, not in `~/.claude/skills`.** A skill that is only in `~/.claude/skills` is on one Mac only.
+- **Do not use `npx skills`.** It installs into `~/.agents/skills` and links from there, so the skill skips this repository. Ask Claude to install the skill, or copy the folder here yourself.
+- **Edit a skill in this repository.** `~/.claude/skills/<name>` is only a link to the folder here. An edit through the link changes the file here, but you must still commit and push it.
+- **Keep one skill for each job.** If two skills do the same job, Claude picks one of them at random. Each extra skill also uses context in every session. For this reason, I made these choices:
+  - `agent-skills@addy-agent-skills` is off. Its 21 skills duplicate the mattpocock skills.
+  - I removed `humanizer`. `ste80-humanizer` does the same job and more.
+  - I removed `find-skills`. It installs skills with `npx skills`.
+  - `frontend-design` comes from the official plugin, not from this repository. The plugin has the newer version.
+- **Do not use a name that a skill already has.** A custom command in `~/.claude/commands/` hides a skill with the same name. For this reason, my old `/code-review` command is now the `review-issues` skill.
+- **Do not copy all of `~/.claude/settings.json` here.** It holds paths and choices for one Mac. `setup.sh` sets only the status line and the plugins.
+- **Read an update before you commit it.** Upstream repositories rename skills and make skills call other skills. For example, `grill-with-docs` now calls `grilling` and `domain-modeling`. If a skill calls a skill that is not installed, install that skill too.
 
-1. It links each skill into `~/.claude/skills`.
-2. It links `settings/statusline-command.sh` to `~/.claude/statusline-command.sh` and sets the status line in `~/.claude/settings.json`.
-3. It installs the plugins in `settings/plugins.txt`.
-4. It turns off the plugins in `settings/plugins-off.txt`.
+## Troubleshooting
 
-The script does not change your other settings. If `~/.claude/skills` already has a folder with the same name as a skill, the script moves that folder to `~/.claude/skills.bak/`. You can run the script again at any time.
+| Problem | Cause and fix |
+|---|---|
+| A new skill does not appear in Claude Code. | Restart Claude Code, or run `/skills`. If it still does not appear, look in `~/.claude/commands/` for a command with the same name. |
+| The status line is empty. | Make sure that `jq` is installed. Then run `bash -n ~/dotfiles/claude-skills/settings/statusline-command.sh` to find syntax errors. |
+| `update.sh` says `GONE` for a skill. | The upstream repository renamed or removed the skill. Look in the upstream `CHANGELOG.md`. `caveman` and `zoom-out` are removed upstream on purpose. They still work, but they get no updates. |
+| A skill says that it calls another skill that you do not have. | Install the other skill from the same upstream repository. |
+| Claude cannot install a plugin. | The auto mode permission check can block `claude plugin` commands. Run `./setup.sh` yourself, or type `! ./setup.sh` in Claude Code. |
+| `setup.sh` prints `already installed or failed` for a plugin. | Run `claude plugin list` to see its state. |
 
-## Add or update a skill
+## My usual workflow
 
-1. Put the skill folder in `~/dotfiles/claude-skills`. The folder must contain a `SKILL.md` file.
-2. Link the skill, then commit and push the change:
+For a feature, I use the mattpocock skills in this order:
 
-   ```sh
-   cd ~/dotfiles/claude-skills
-   ./link.sh
-   git add -A
-   git commit -m "Add my-skill"
-   git push
-   ```
+1. `/grill-me` or `/grill-with-docs` to test the plan.
+2. `/to-spec` to write the spec.
+3. `/to-tickets` to break the spec into tickets.
+4. `/implement` to write the code. It runs `tdd` and `code-review`.
+5. `pr` writes the PR description.
 
-## Update the skills
-
-To see which skills changed upstream, run:
-
-```sh
-cd ~/dotfiles/claude-skills
-./update.sh
-```
-
-The script changes nothing. To copy the changed skills, run `./update.sh --apply`. Then read the changes before you commit. An update can rename a skill or make it call a new skill.
-
-## Get the changes on your other Macs
-
-On each of your other Macs, run these commands:
-
-```sh
-cd ~/dotfiles/claude-skills
-git pull
-./setup.sh
-```
-
-The `./setup.sh` step is necessary only when the pull adds or removes a skill or a plugin.
+For a large piece of work with many open questions, I start with `/wayfinder`. For work that needs rigor, I start with `/pstack:poteto-mode`. To continue in a new session, I use `/handoff`.
 
 ## Available skills
 
@@ -120,18 +125,20 @@ Plugins install from a marketplace, not from this repository. `setup.sh` install
 
 | Plugin | Source | What it does | When to use it |
 |---|---|---|---|
-| `frontend-design` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Gives design rules for web pages and UI components that look finished and not generic. | You build a page, a component, a dashboard or a poster. |
 | `claude-code-setup` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Looks at a codebase and recommends Claude Code hooks, subagents, skills, plugins and MCP servers. | You want to know which Claude Code features fit a project. |
 | `code-simplifier` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Makes recently changed code simpler and clearer, with the same behavior. | You finish a change and want it cleaned up. |
+| `frontend-design` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Gives design rules for web pages and UI components that look finished and not generic. | You build a page, a component, a dashboard or a poster. |
 | `pstack` | [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack), by Lauren Tan (poteto) | Gives 59 skills for careful engineering work, with subagents and 23 principles. `poteto-mode` reads the task, picks a playbook and runs the other skills. | Start any task that needs rigor with `/pstack:poteto-mode`. Ask `/pstack:poteto-help` which skill fits. |
 
 Claude Code does not update `pstack` on its own. To update it, run `claude plugin update pstack@cursor-plugins` in a terminal.
 
-`settings/plugins-off.txt` turns off `agent-skills@addy-agent-skills`, because its skills duplicate the mattpocock skills in this repository.
+After you install pstack on a Mac, run `/pstack:setup-pstack` once to choose its models.
 
 ### Skills from the claude.ai account
 
 These skills are in `~/.claude/skills/synced/`. Claude Code syncs them from the account on its own. They are not in this repository, so do not edit them here. In Claude Code, their names start with `anthropic-skills:`.
+
+The account also adds plugin skills such as `engineering:code-review`, `engineering:debug` and `design:ux-copy`. They overlap with some skills here, but you cannot turn them off from this Mac.
 
 | Skill | Source | What it does | When to use it |
 |---|---|---|---|

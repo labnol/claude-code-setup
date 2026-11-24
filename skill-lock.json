@@ -119,6 +119,15 @@
       "installedAt": "2026-04-29T08:14:18.285Z",
       "updatedAt": "2026-11-24T05:46:57.000Z"
     },
+    "modern-web-guidance": {
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/GoogleChrome/modern-web-guidance.git",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "skillFolderHash": "2bafd62db079eae1a4b6c34d0af4f9c3490266a2",
+      "installedAt": "2026-11-15T14:17:17.924Z",
+      "updatedAt": "2026-11-15T14:17:17.924Z"
+    },
     "pr": {
       "source": "mattpocock/skills",
       "sourceType": "github",

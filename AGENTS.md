@@ -2,6 +2,10 @@
 
 This repository holds Claude Code skills. Each top-level folder with a `SKILL.md` file is one skill. `link.sh` links each skill into `~/.claude/skills`.
 
+## On a Mac with the old setup
+
+If `~/.agents/skills` or `~/.claude/commands/code-review.md` exists, this Mac has the old setup. Follow "Migrate a Mac that has the old setup" in `README.md` before you change anything else. Then do the checks in "Check a Mac".
+
 ## When you add, update, rename or remove a skill
 
 1. Put the skill folder at the top level of this repository. Do not put it in `~/.claude/skills` or `~/.agents/skills`.

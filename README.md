@@ -7,6 +7,8 @@ This repository holds my Claude Code skills and settings. It keeps the same setu
 | I want to | Do this |
 |---|---|
 | Set up a new Mac | `gh repo clone labnol/claude-skills ~/dotfiles/claude-skills`, then `~/dotfiles/claude-skills/setup.sh`. Restart Claude Code. |
+| Move a Mac from the old setup | Tell Claude on that Mac: "Read ~/dotfiles/claude-skills/README.md and do the steps in 'Migrate a Mac that has the old setup'." Clone the repository first. |
+| Check that a Mac is correct | Do the checks in "Check a Mac". |
 | Get the latest changes on a Mac | `cd ~/dotfiles/claude-skills && git pull && ./setup.sh` |
 | Add a skill | Tell Claude "install the X skill". Claude puts it in this repository, links it, updates the tables and pushes. |
 | See if skills have updates | `./update.sh`. It changes nothing. |
@@ -39,6 +41,104 @@ The repository has these files:
 | `settings/plugins.txt` | The plugins to install on each Mac. |
 | `settings/plugins-off.txt` | The plugins to turn off on each Mac. |
 | `AGENTS.md` | The rules that agents follow when they change this repository. `CLAUDE.md` loads it. |
+
+## Migrate a Mac that has the old setup
+
+Use this section once on each Mac that used the old setup, from before 24 November 2026. On those Macs, skills came from `npx skills` and lived in `~/.agents/skills`. `setup.sh` does not remove the old files, so do these steps first.
+
+<!--
+Agents: do these steps in order. Show me what you will delete before you delete it.
+Never delete a skill, command or setting that is not in this repository: add it to
+the repository first (see AGENTS.md). Report what you did at the end.
+-->
+
+### 1. Get the repository
+
+```sh
+gh repo clone labnol/claude-skills ~/dotfiles/claude-skills
+```
+
+If the folder already exists, run `git -C ~/dotfiles/claude-skills pull`.
+
+### 2. Keep anything that is only on this Mac
+
+1. List the skills in `~/.claude/skills` and `~/.agents/skills`. Do not include `~/.claude/skills/synced/`.
+2. For each skill that is not in this repository, ask me if I want to keep it. I removed or renamed these old skills on purpose, so do not add them back:
+
+   | Old skill | What happened |
+   |---|---|
+   | `diagnose` | Renamed to `diagnosing-bugs`. |
+   | `to-prd` | Renamed to `to-spec`. |
+   | `to-issues` | Merged into `to-tickets`. |
+   | `write-a-skill` | Replaced by `writing-for-agents`. |
+   | `humanizer` | Removed. `ste80-humanizer` does the same job. |
+   | `find-skills` | Removed. It uses `npx skills`. |
+   | `frontend-design` | Moved to the `frontend-design` plugin. |
+
+3. List the files in `~/.claude/commands/`. `code-review.md` is now the `review-issues` skill, so it can go. For each other command, ask me if I want to keep it. A command that I keep becomes a skill in this repository.
+4. Compare `~/.claude/statusline-command.sh` with `settings/statusline-command.sh`. If they differ, show me the difference. The copy in this repository has two bug fixes.
+
+### 3. Remove the old files
+
+Run these commands. Each one is safe if the file is not there.
+
+```sh
+# Old links to ~/.agents/skills, then the old npx copies
+find ~/.claude/skills -maxdepth 1 -type l -lname '*/.agents/skills/*' -delete
+rm -rf ~/.agents/skills ~/.agents/.skill-lock.json
+rmdir ~/.agents 2>/dev/null || true
+
+# The old /code-review command (now the review-issues skill)
+rm -f ~/.claude/commands/code-review.md
+rmdir ~/.claude/commands 2>/dev/null || true
+
+# Leftovers from the GSD workflow
+rm -f ~/.claude/hooks/gsd-workflow-guard.js ~/.claude/gsd-file-manifest.json
+rmdir ~/.claude/hooks 2>/dev/null || true
+
+# Old react-doctor copies for other agents
+rm -rf ~/.cursor/skills/react-doctor ~/.gemini/skills/react-doctor ~/.codex/skills/react-doctor
+```
+
+Before you delete a GSD file, make sure that `~/.claude/settings.json` has no `hooks` entry that runs it.
+
+### 4. Run the setup script
+
+```sh
+~/dotfiles/claude-skills/setup.sh
+```
+
+The script moves each real skill folder that has the same name as a skill here, such as `ste80-humanizer` or `react-doctor`, to `~/.claude/skills.bak/`. Compare each moved folder with the copy here. If they are the same, delete `~/.claude/skills.bak/`.
+
+### 5. Remove the old plugins and marketplaces
+
+```sh
+claude plugin uninstall agent-skills@addy-agent-skills
+claude plugin marketplace remove addy-agent-skills
+claude plugin marketplace remove claude-code-plugins
+```
+
+A command fails if the plugin or the marketplace is not there. That is not a problem. If Claude cannot run these commands because of a permission check, ask me to run them.
+
+### 6. Finish
+
+1. Restart Claude Code.
+2. Run `/pstack:setup-pstack` once to choose the models for pstack.
+3. Do the checks in "Check a Mac" below.
+
+## Check a Mac
+
+These checks pass on a Mac with the correct setup:
+
+| Check | Expected result |
+|---|---|
+| `find ~/.claude/skills -maxdepth 1 -type l ! -exec test -e {} \; -print` | No output. There are no broken links. |
+| `find ~/.claude/skills -maxdepth 1 -type l -lname '*/.agents/*'` | No output. |
+| `ls ~/.agents ~/.claude/commands/code-review.md` | Both paths are missing. |
+| `readlink ~/.claude/statusline-command.sh` | It points to `~/dotfiles/claude-skills/settings/statusline-command.sh`. |
+| `claude plugin list` | `frontend-design`, `claude-code-setup`, `code-simplifier` and `pstack` are on. `agent-skills` is not there. |
+| `cd ~/dotfiles/claude-skills && ./update.sh` | Each skill is `same`, except `caveman` and `zoom-out`, which are `GONE` on purpose. |
+| `/skills` in Claude Code | Each skill in "Skills in this repository" is there. `diagnose`, `to-prd`, `humanizer` and `find-skills` are not there. |
 
 ## Rules
 

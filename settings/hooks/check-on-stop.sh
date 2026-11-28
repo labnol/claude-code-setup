@@ -63,7 +63,8 @@ while IFS= read -r pkg; do
   if [ -x "$bin/vitest" ]; then
     out="$("$bin/vitest" related --run --passWithNoTests "${mine[@]}" 2>&1)" || add "vitest related" "$pkg" "$(printf '%s' "$out" | tail -40)"
   elif [ -x "$bin/jest" ]; then
-    out="$("$bin/jest" --findRelatedTests --passWithNoTests "${mine[@]}" 2>&1)" || add "jest --findRelatedTests" "$pkg" "$(printf '%s' "$out" | tail -40)"
+    # Jest loads ES module tests only with this flag, as `npm test` passes it in those packages
+    out="$(NODE_OPTIONS="$NODE_OPTIONS --experimental-vm-modules" "$bin/jest" --findRelatedTests --passWithNoTests "${mine[@]}" 2>&1)" || add "jest --findRelatedTests" "$pkg" "$(printf '%s' "$out" | tail -40)"
   fi
 done <<< "$pkgs"
 

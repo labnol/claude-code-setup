@@ -42,7 +42,7 @@ import json, os, sys
 path, ours_path = sys.argv[1], sys.argv[2]
 settings = json.load(open(path)) if os.path.exists(path) else {}
 ours = json.load(open(ours_path))
-MARK = "dotfiles/claude-skills/settings/hooks/"
+MARK = "claude-skills/settings/hooks/"
 # Hooks: drop the old copies of our hooks, keep any other hooks, then add ours.
 hooks = settings.setdefault("hooks", {})
 for event, groups in ours.get("hooks", {}).items():

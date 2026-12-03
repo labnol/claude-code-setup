@@ -10,9 +10,9 @@ This repository holds our team's Claude Code skills and settings. It gives every
 
 | I want to | Do this |
 |---|---|
-| Set up a new Mac | Follow [START-HERE.md](START-HERE.md). In short: `gh repo clone labnol/claude-skills ~/dotfiles/claude-skills`, then `~/dotfiles/claude-skills/setup.sh`, then restart Claude Code. |
+| Set up a new Mac | Follow [START-HERE.md](START-HERE.md). In short: `gh repo clone labnol/claude-skills ~/code/oss/claude-skills`, then `~/code/oss/claude-skills/setup.sh`, then restart Claude Code. |
 | Check that a Mac is correct | `./doctor.sh` |
-| Get the latest changes on a Mac | `cd ~/dotfiles/claude-skills && git pull && ./setup.sh` |
+| Get the latest changes on a Mac | `cd ~/code/oss/claude-skills && git pull && ./setup.sh` |
 | Add a skill | Tell Claude "install the X skill". Claude puts it in this repository, links it, updates the tables and pushes. |
 | See if skills have updates | `./update.sh`. It changes nothing. |
 | Install the updates | `./update.sh --apply`, read the diff, then commit and push. |
@@ -20,7 +20,7 @@ This repository holds our team's Claude Code skills and settings. It gives every
 | Update pstack | `claude plugin update pstack@cursor-plugins` |
 | Find the right skill for a task | Read [WORKFLOW.md](WORKFLOW.md), or look in the tables in "Available skills" below. |
 
-All commands run in `~/dotfiles/claude-skills`. Clone to exactly this path: the hooks look for their scripts there. You can run `setup.sh` and `link.sh` again at any time.
+All commands run in `~/code/oss/claude-skills`. Clone to exactly this path: the hooks look for their scripts there. You can run `setup.sh` and `link.sh` again at any time.
 
 ## How it works
 
@@ -28,7 +28,7 @@ There are three kinds of skills. Each kind comes from a different place.
 
 | Kind | Where it lives | How it gets to each Mac |
 |---|---|---|
-| Skills in this repository | `~/dotfiles/claude-skills/<name>/`, linked into `~/.claude/skills/<name>` | `git pull`, then `./setup.sh` |
+| Skills in this repository | `~/code/oss/claude-skills/<name>/`, linked into `~/.claude/skills/<name>` | `git pull`, then `./setup.sh` |
 | Plugins | `~/.claude/plugins/`, installed from a marketplace | `./setup.sh` installs the plugins in `settings/plugins.txt` |
 | Account skills | `~/.claude/skills/synced/` | Claude Code downloads them from your claude.ai account when you sign in. They can differ between people. |
 
@@ -59,7 +59,7 @@ The repository has these files:
 ## Check a Mac
 
 ```sh
-cd ~/dotfiles/claude-skills && ./doctor.sh
+cd ~/code/oss/claude-skills && ./doctor.sh
 ```
 
 `doctor.sh` changes nothing. It prints `PASS` or `FAIL` for each check, and it tells you how to fix a failure. It checks the skill links, leftover files from `npx skills`, the status line, the hooks, the permission rules, the plugins, the MCP servers, and whether your copy is behind GitHub.
@@ -88,7 +88,7 @@ Each rule has a reason. Read the reason before you break a rule.
 |---|---|
 | A new skill does not appear in Claude Code. | Restart Claude Code, or run `/skills`. If it still does not appear, look in `~/.claude/commands/` for a command with the same name. |
 | The `ctx` bar turns amber or red. | It shows the tokens in the session. It turns amber at 100K and red at 150K, because Claude gets worse after about 100K tokens, whatever the window size. Start a fresh session or use `/clear`. |
-| The status line is empty. | Make sure that `jq` is installed. Then run `bash -n ~/dotfiles/claude-skills/settings/statusline-command.sh` to find syntax errors. |
+| The status line is empty. | Make sure that `jq` is installed. Then run `bash -n ~/code/oss/claude-skills/settings/statusline-command.sh` to find syntax errors. |
 | `update.sh` says `GONE` for a skill. | The upstream repository renamed or removed the skill. Look in the upstream `CHANGELOG.md`. |
 | A skill says that it calls another skill that you do not have. | Install the other skill from the same upstream repository. |
 | Claude cannot install a plugin. | The auto mode permission check can block `claude plugin` commands. Run `./setup.sh` yourself, or type `! ./setup.sh` in Claude Code. |

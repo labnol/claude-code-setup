@@ -59,8 +59,8 @@ for script in "$REPO"/settings/hooks/*.sh; do
   [ -x "$script" ] || fail "$(basename "$script") is not executable" "chmod +x $script"
 done
 case "$REPO" in
-  "$HOME/dotfiles/claude-skills") pass "repository is at ~/dotfiles/claude-skills" ;;
-  *) fail "repository is at $REPO" "move it to ~/dotfiles/claude-skills: the hooks look for their scripts there" ;;
+  "$HOME/code/oss/claude-skills") pass "repository is at ~/code/oss/claude-skills" ;;
+  *) fail "repository is at $REPO" "move it to ~/code/oss/claude-skills: the hooks look for their scripts there" ;;
 esac
 
 command -v typescript-language-server >/dev/null && pass "typescript-language-server is installed" \

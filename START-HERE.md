@@ -17,25 +17,25 @@ The skills repository is private. Ask the repository owner to add your GitHub ac
 
 ## 2. Set up your Mac
 
-Copy these commands exactly. The folder must be `~/dotfiles/claude-skills`, because the checks look for it there.
+Copy these commands exactly. The folder must be `~/code/oss/claude-skills`, because the checks look for it there.
 
 ```sh
-gh repo clone labnol/claude-skills ~/dotfiles/claude-skills
-~/dotfiles/claude-skills/setup.sh
+gh repo clone labnol/claude-skills ~/code/oss/claude-skills
+~/code/oss/claude-skills/setup.sh
 ```
 
 The script prints what it does. It is safe to run again at any time.
 
 Then:
 
-1. Run `~/dotfiles/claude-skills/doctor.sh`. Each line must say `PASS`.
+1. Run `~/code/oss/claude-skills/doctor.sh`. Each line must say `PASS`.
 2. Quit Claude Code if it is open, and start it again.
 3. Type `/pstack:setup-pstack` once, and accept the suggested choices.
 
 To get updates later, run this every week or so:
 
 ```sh
-cd ~/dotfiles/claude-skills && git pull && ./setup.sh
+cd ~/code/oss/claude-skills && git pull && ./setup.sh
 ```
 
 ## 3. Our conventions

@@ -78,10 +78,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/code-review/SKILL.md",
-      "skillFolderHash": "a8ef561571acbb611de8ff19ba6da75b197c63a8",
+      "skillFolderHash": "6d6cf9478ad19b95ad74071570d8298edc748fcc",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-24T05:52:51.000Z",
-      "updatedAt": "2026-11-24T05:52:51.000Z"
+      "updatedAt": "2026-12-03T17:49:52.000Z"
     },
     "codebase-design": {
       "source": "mattpocock/skills",
@@ -344,10 +344,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "skillFolderHash": "edea9f8e67fbcf585ec0f84af6bc9b9f2eadd83f",
+      "skillFolderHash": "8e84dff43af9700ba6a73989d1e23b56a69eedc2",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-04-29T08:14:18.285Z",
-      "updatedAt": "2026-12-03T11:20:24.000Z"
+      "updatedAt": "2026-12-03T17:49:52.000Z"
     },
     "simplified-technical-english": {
       "source": "0xpili/simplified-technical-english",

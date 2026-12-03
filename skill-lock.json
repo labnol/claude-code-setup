@@ -46,6 +46,15 @@
       "installedAt": "2026-11-27T10:03:08.000Z",
       "updatedAt": "2026-11-27T10:03:08.000Z"
     },
+    "be-delusional": {
+      "source": "DannyMac180/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DannyMac180/skills.git",
+      "skillPath": "be-delusional/SKILL.md",
+      "skillFolderHash": "e63f70f3521bafb2c2c8b2778c451fa99d2950da",
+      "installedAt": "2026-12-03T11:33:25.000Z",
+      "updatedAt": "2026-12-03T11:33:25.000Z"
+    },
     "break-ui": {
       "source": "emilkowalski/skills",
       "sourceType": "github",
@@ -339,6 +348,15 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-04-29T08:14:18.285Z",
       "updatedAt": "2026-12-03T11:20:24.000Z"
+    },
+    "socratic-tutor": {
+      "source": "janestreet/agent_skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/janestreet/agent_skills.git",
+      "skillPath": "socratic-tutor/SKILL.md",
+      "skillFolderHash": "13f2666c7b404ce5a0a4b93a3613b99e415a48bc",
+      "installedAt": "2026-12-03T11:35:53.000Z",
+      "updatedAt": "2026-12-03T11:35:53.000Z"
     },
     "tdd": {
       "source": "mattpocock/skills",

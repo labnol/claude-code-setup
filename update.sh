@@ -24,7 +24,7 @@ for name, e in sorted(lock["skills"].items()):
         subprocess.run(["git", "clone", "-q", "--depth", "1", e["sourceUrl"], dest], check=True)
         clones[src] = dest
     up = os.path.join(clones[src], os.path.dirname(e["skillPath"]))
-    local = os.path.join(repo, name)
+    local = os.path.join(repo, "skills", name)
     if not os.path.isdir(up):
         print(f"GONE     {name}: {src} no longer has {e['skillPath']}. Check its changelog for a rename.")
         continue

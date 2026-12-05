@@ -21,7 +21,7 @@ for j in skill-lock.json settings/claude-settings.json; do
   jq empty "$j" 2>/dev/null || fail "$j is not valid JSON"
 done
 
-folders="$(for d in */; do [ -f "$d/SKILL.md" ] && echo "${d%/}"; done | sort)"
+folders="$(for d in skills/*/; do [ -f "$d/SKILL.md" ] && basename "$d"; done | sort)"
 section() { awk -v start="$1" '$0 ~ start {on=1; next} on && /^###? / {on=0} on' README.md | sed -n 's/^| `\([^`]*\)` |.*/\1/p' | sort; }
 
 d="$(diff <(echo "$folders") <(section '^### Skills in this repository'))" \
@@ -37,7 +37,7 @@ gone="$(comm -23 <(jq -r '.skills | keys[]' skill-lock.json | sort) <(echo "$fol
 [ -z "$gone" ] || fail "skill-lock.json lists skills that have no folder: $(echo "$gone" | tr '\n' ' ')"
 
 for d in $folders; do
-  name="$(sed -n '2,12s/^name:[[:space:]]*//p' "$d/SKILL.md" | head -1)"
+  name="$(sed -n '2,12s/^name:[[:space:]]*//p' "skills/$d/SKILL.md" | head -1)"
   [ -n "$name" ] || fail "$d/SKILL.md has no name in its front matter"
 done
 

@@ -71,7 +71,7 @@ Then type `/skills` in Claude Code. Each skill in "Skills in this repository" is
 Each rule has a reason. Read the reason before you break a rule.
 
 - **Put new skills in this repository, not in `~/.claude/skills`.** A skill that is only in `~/.claude/skills` is on one Mac only.
-- **Do not use `npx skills`.** It installs into `~/.agents/skills` and links from there, so the skill skips this repository. Ask Claude to install the skill, or copy the folder here yourself.
+- **Do not use `npx skills`.** It installs into `~/.agents/skills` and links from there, so the skill skips this repository. Ask Claude to install the skill, or copy the folder into `skills/` yourself.
 - **Edit a skill in this repository.** `~/.claude/skills/<name>` is only a link to the folder here. An edit through the link changes the file here, but you must still commit and push it.
 - **Keep one skill for each job.** If two skills do the same job, Claude picks one of them at random. Each extra skill also uses context in every session. For this reason, `settings/plugins-off.txt` turns off three plugins. `agent-skills` and `mattpocock-skills` duplicate the mattpocock skills here. `code-simplifier` does the job of the built-in `/simplify`. `frontend-design` comes from the official plugin, not from this repository.
 - **Do not use a name that a skill already has.** A custom command in `~/.claude/commands/` hides a skill with the same name.

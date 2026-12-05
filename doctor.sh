@@ -17,10 +17,10 @@ command -v jq >/dev/null || exit 1
 
 # Skills
 missing=""
-for dir in "$REPO"/*/; do
+for dir in "$REPO"/skills/*/; do
   [ -f "$dir/SKILL.md" ] || continue
   name="$(basename "$dir")"
-  [ "$(readlink "$CLAUDE/skills/$name" 2>/dev/null)" = "$REPO/$name" ] || missing="$missing $name"
+  [ "$(readlink "$CLAUDE/skills/$name" 2>/dev/null)" = "$REPO/skills/$name" ] || missing="$missing $name"
 done
 [ -z "$missing" ] && pass "each skill in this repository is linked" || fail "skills not linked:$missing" "./setup.sh"
 

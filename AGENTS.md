@@ -1,10 +1,10 @@
 # Agent instructions
 
-This repository holds Claude Code skills. Each top-level folder with a `SKILL.md` file is one skill. `link.sh` links each skill into `~/.claude/skills`.
+This repository holds Claude Code skills. Each folder in `skills/` with a `SKILL.md` file is one skill. `link.sh` links each skill into `~/.claude/skills`.
 
 ## When you add, update, rename or remove a skill
 
-1. Put the skill folder at the top level of this repository. Do not put it in `~/.claude/skills` or `~/.agents/skills`.
+1. Put the skill folder in `skills/`. Do not put it in `~/.claude/skills` or `~/.agents/skills`.
 2. Run `./link.sh`. A removed skill leaves a broken link in `~/.claude/skills`. Delete that link.
 3. Update the "Skills in this repository" table in `README.md`:
    - Keep one row for each skill folder. Keep the rows in alphabetical order.

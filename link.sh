@@ -6,7 +6,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")" && pwd)"
 DEST="$HOME/.claude/skills"
 mkdir -p "$DEST"
-for dir in "$REPO"/*/; do
+for dir in "$REPO"/skills/*/; do
   name="$(basename "$dir")"
   [ -f "$dir/SKILL.md" ] || continue
   target="$DEST/$name"
@@ -17,7 +17,7 @@ for dir in "$REPO"/*/; do
     mv "$target" "$DEST.bak/$name.$(date +%s)"
     echo "backed up existing $name to $DEST.bak/"
   fi
-  ln -s "$REPO/$name" "$target"
+  ln -s "$REPO/skills/$name" "$target"
   echo "linked $name"
 done
 for link in "$DEST"/*; do

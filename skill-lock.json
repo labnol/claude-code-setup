@@ -158,6 +158,15 @@
       "installedAt": "2026-12-03T11:21:22.000Z",
       "updatedAt": "2026-12-03T11:21:22.000Z"
     },
+    "gemini-frontend-design": {
+      "source": "google-gemini/demolab",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/google-gemini/demolab.git",
+      "skillPath": "skills/gemini-frontend-design/SKILL.md",
+      "skillFolderHash": "f7bc01bee43b2fc33251eb2dbf72d513e58cec70",
+      "installedAt": "2026-11-25T09:56:16.354Z",
+      "updatedAt": "2026-11-25T09:56:16.354Z"
+    },
     "gestures": {
       "source": "emilkowalski/skills",
       "sourceType": "github",

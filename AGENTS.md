@@ -33,4 +33,4 @@ Run `tests/check.sh`. It must pass. It checks the script syntax, the `SKILLS.md`
 
 ## Writing style
 
-Write `README.md` and `SKILLS.md` in plain English: short sentences, active voice, no semicolons and no dashes. The `ste80-humanizer` skill describes this style.
+Write `README.md` and `SKILLS.md` in plain English: short sentences, active voice, no semicolons and no dashes.

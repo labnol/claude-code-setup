@@ -194,9 +194,9 @@ Order for a bad pattern: first a lint rule, so no new copies appear. Then clean 
 - Don't let Claude write Markdown files you didn't ask for. Delete them in review.
 - A quick fix with a timer or a comment that explains a workaround is a warning sign. Ask for the real fix.
 
-## pstack: only these seven
+## pstack: only these eight
 
-pstack has about 60 skills. Use only the seven below. Don't use `/pstack:poteto-mode`: Matt Pocock's skills do the same jobs.
+pstack has about 60 skills. Use only the eight below. Don't use `/pstack:poteto-mode`: Matt Pocock's skills do the same jobs.
 
 | Command | When |
 |---|---|
@@ -207,6 +207,7 @@ pstack has about 60 skills. Use only the seven below. Don't use `/pstack:poteto-
 | `/pstack:create-verification-skill` | Once per repo. `/setup-repo` runs it. |
 | `/pstack:maintain-verification-skill` | You added or moved a page, or changed login. It may open a PR. |
 | `/pstack:no-comments` | A folder has too many comments. |
+| `/pstack:technical-writing` | You write or review docs, a README or a PR description. |
 
 To see how often you use them, run:
 

@@ -100,6 +100,23 @@ if command -v npm >/dev/null; then
   expect "jest runs with --findRelatedTests" 1 "$(grep -c '^jest --findRelatedTests' "$OLD/calls.log" | sed 's/[1-9][0-9]*/1/')"
   echo 'ok' > "$OLD/src/b.js"
   expect "it passes after the fix" 0 "$(stop)"
+
+  # A package whose tests use node's own runner, and one whose test script must not run.
+  NODE_PKG="$WORK/node-test"
+  mkdir -p "$NODE_PKG/src" "$NODE_PKG/node_modules"
+  echo '{"type":"module","scripts":{"test":"node --test"}}' > "$NODE_PKG/package.json"
+  printf '%s\n' "import { readFileSync } from 'node:fs';" "import { test } from 'node:test';" \
+    "test('d', () => { if (readFileSync('src/d.js', 'utf8').includes('TEST_BAD')) throw new Error('TEST_BAD'); });" \
+    > "$NODE_PKG/src/d.test.js"
+  echo 'TEST_BAD' > "$NODE_PKG/src/d.js"; edit "$NODE_PKG/src/d.js"
+  expect "a failing node --test suite blocks" 2 "$(stop)"
+  echo 'ok' > "$NODE_PKG/src/d.js"
+  expect "it passes after the fix" 0 "$(stop)"
+  CRA="$WORK/cra"
+  mkdir -p "$CRA/src" "$CRA/node_modules"
+  echo '{"scripts":{"test":"react-scripts test"}}' > "$CRA/package.json"
+  echo 'x' > "$CRA/src/e.js"; edit "$CRA/src/e.js"
+  expect "a test script that is not node --test is not run" 0 "$(stop)"
 else
   echo "skip  typecheck script tests: npm is not installed"
 fi

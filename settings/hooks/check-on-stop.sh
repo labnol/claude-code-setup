@@ -7,7 +7,8 @@
 #   types   `npm run typecheck` if package.json has that script,
 #           else `tsc --noEmit` if there is typescript and a tsconfig.json
 #   lint    eslint on the edited files
-#   tests   `vitest related`, else `jest --findRelatedTests`
+#   tests   `vitest related`, else `jest --findRelatedTests`, else `npm test`
+#           when that script runs `node --test` (the whole suite: node has no related mode)
 # If a check fails, it exits 2. Claude Code then shows the errors to Claude,
 # and Claude must fix them before it can stop. A package without node_modules
 # is skipped. Commits do not matter: a committed file is still checked.
@@ -65,6 +66,9 @@ while IFS= read -r pkg; do
   elif [ -x "$bin/jest" ]; then
     # Jest loads ES module tests only with this flag, as `npm test` passes it in those packages
     out="$(NODE_OPTIONS="$NODE_OPTIONS --experimental-vm-modules" "$bin/jest" --findRelatedTests --passWithNoTests "${mine[@]}" 2>&1)" || add "jest --findRelatedTests" "$pkg" "$(printf '%s' "$out" | tail -40)"
+  elif jq -r '.scripts.test // ""' package.json | grep -Eq 'node( [^ ]+)* --test( |$)'; then
+    # Only node's own runner: other test scripts may watch (react-scripts) or always fail (npm init's default)
+    out="$(npm test --silent 2>&1)" || add "npm test" "$pkg" "$(printf '%s' "$out" | tail -40)"
   fi
 done <<< "$pkgs"
 

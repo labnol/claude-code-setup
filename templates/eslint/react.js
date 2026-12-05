@@ -13,6 +13,8 @@ export default [
       'import-x/no-restricted-paths': [
         'warn',
         {
+          // Paths are relative to this file, not to the folder ESLint runs from
+          basePath: import.meta.dirname,
           zones: [
             {
               target: '.',

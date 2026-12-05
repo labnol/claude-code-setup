@@ -15,10 +15,15 @@ Find what you want to do. Type the commands in order. That's it.
 | Review a big change | [7. Review a big change](#7-review-a-big-change) |
 | Learn from a big piece of work | [8. Look back with retro](#8-look-back-with-retro) |
 | Stop for the day | [9. Stop for the day](#9-stop-for-the-day) |
+| Get Claude unstuck | [10. Claude is stuck](#10-claude-is-stuck) |
 
 ## Start each session
 
 Start each task in a fresh session: open a new terminal, or type `/clear`.
+
+Run `git status` first. It must be clean. Start each feature or fix on a new branch, so you can throw the work away if it goes wrong.
+
+Continuing yesterday's work? `/handoff` showed you the path of its notes file. Paste that path in your first message.
 
 Optional: type `/i-have-adhd` if you like short, step-by-step answers. Claude then answers with the next action first, in numbered steps, and tells you which step you are on. Say "stop adhd mode" to turn it off.
 
@@ -32,6 +37,7 @@ You don't type anything for these. `setup.sh` turned them on.
 - **Before Claude says "done"**, it must pass the project's lint and tests for the files it edited. If a check fails, Claude keeps fixing. Subagents get the same check, so `/implement-spec` is covered.
 - **Claude can't read or edit `.env` files.** It can read `.env.example`. It must ask you before it edits `tsconfig`, ESLint, Prettier, Biome, Vitest, Jest or Playwright config.
 - **Claude must ask before it edits a one-way door:** `firestore.rules`, `storage.rules`, `appsscript.json` or a GitHub workflow.
+- **Claude must ask before it runs** `git push --force`, `git reset --hard`, `git clean`, `firebase deploy`, `clasp push`, `clasp deploy` or `npm publish`.
 - **Security problems get flagged** while Claude writes code.
 
 Checks run only when the project has the tool installed. Run `npm install` in a repo first, or nothing gets checked. A project with a `typecheck` script gets a type check too.
@@ -54,7 +60,7 @@ Claude can only be as good as the checks it can run. Don't skip lint and tests.
 
 The workflow rules start as warnings, so old code doesn't block you. When the old code has no warnings for a rule, change `'warn'` to `'error'` in `eslint.config.js`.
 
-Once a week: `/pstack:maintain-verification-skill`, so the skill stays in step with the app.
+Added or moved a page, or changed how login works? Run `/pstack:maintain-verification-skill`, so the skill stays in step with the app.
 
 ## 2. Build something new
 
@@ -77,11 +83,11 @@ First, pick by size:
    - ask "why this design and not another? What are the tradeoffs?"
 4. `/compact`: the talk is now in the spec, so this is safe.
 5. `/to-tickets`: Claude splits the spec into small tickets. Check that the first ticket goes through every layer and shows something you can see, for example "award points and show them on the dashboard". Reject "build the database first".
-6. `/implement-spec`: Claude builds all tickets, many at once. It takes about an hour. Go do something else. First time in a repo? Run `/implement` on one ticket and watch it, before you trust `/implement-spec`.
-7. Claude runs `code-review` at the end. It checks `CODING_STANDARDS.md` and looks for work the spec didn't ask for.
-8. Review it: see [7. Review a big change](#7-review-a-big-change).
-9. Test it yourself. Write each problem down as an issue. Small issues: just ask Claude to fix them, no grilling. You can test while Claude still builds.
-10. `/retro`: see [8. Look back with retro](#8-look-back-with-retro).
+6. `/implement` on the first ticket. Check it before you go on. Every other ticket builds on it, so a mistake here repeats in all of them.
+7. `/implement-spec`: Claude builds the other tickets, many at once. It takes about an hour. Go do something else.
+8. Claude runs `code-review` at the end. It checks `CODING_STANDARDS.md` and looks for work the spec didn't ask for.
+9. Test it yourself. Write each problem down as an issue. Small issues: just ask Claude to fix them, no grilling.
+10. Review it: see [7. Review a big change](#7-review-a-big-change). It ends with merge and `/retro`.
 11. Close or delete the spec when the work is done. An old spec misleads the next session.
 
 For a new add-on, start from the team's starter template, `apps-script-starter`. Ask a teammate where it is. For one small ticket, use `/implement` instead of `/implement-spec`.
@@ -93,7 +99,7 @@ For a new add-on, start from the team's starter template, `apps-script-starter`.
 3. Say "show me proof: a screenshot or the output". Passing tests alone are not proof.
 4. If the fix touched shared code: `/pstack:blast-radius` shows what else could break.
 
-Stuck, or code you didn't write? Type `/effort high` first. Still stuck after three tries? Press `Esc`, type `/clear`, and describe the bug again with what you learned. Or ask a teammate.
+Stuck? See [10. Claude is stuck](#10-claude-is-stuck).
 
 ## 4. Make slow code fast
 
@@ -135,9 +141,11 @@ You don't need to read every line. Automated review already checked the code aga
 
 1. Say "split this into stacked PRs: two-way doors first, the one-way door last". Optional: "put it behind a feature flag".
 2. Read the **one-way doors** carefully: changes that are hard to undo, such as `firestore.rules`, Apps Script scopes or data migrations.
-3. Skim the rest. Look at the proof first: screenshots and videos. Now and then, say "walk me through this code". Code you keep is what the next agent copies.
-4. When you see a pattern you don't like, write a PR comment like "find a lint rule we can ratchet for this".
-5. Merge. Then run [8. Look back with retro](#8-look-back-with-retro). It turns your comments into fixes.
+3. Check `package.json`. Claude sometimes adds a package to solve a 10-line problem. Ask why for each new package.
+4. Read the test assertions, not only the pass count. Delete a test that mocks the code it should test, or that checks how the code works instead of what it does.
+5. Skim the rest. Look at the proof first: screenshots and videos. Now and then, say "walk me through this code". Code you keep is what the next agent copies.
+6. When you see a pattern you don't like, write a PR comment like "find a lint rule we can ratchet for this".
+7. Merge. Then run [8. Look back with retro](#8-look-back-with-retro). It turns your comments into fixes.
 
 ## 8. Look back with retro
 
@@ -154,6 +162,12 @@ Do this after a big feature, or after a session where Claude made many mistakes.
 ## 9. Stop for the day
 
 - Work not finished? `/handoff`: Claude writes notes, so the next session can continue.
+
+## 10. Claude is stuck
+
+- Hard problem, or code you didn't write? Type `/effort high`.
+- Same fix failed three times? Press `Esc`, type `/clear`, and describe the problem again with what you learned.
+- Still stuck? Ask a teammate.
 
 ## When you correct Claude
 
@@ -188,7 +202,7 @@ Order for a bad pattern: first a lint rule, so no new copies appear. Then clean 
 | `/pstack:blast-radius` | You changed shared code. |
 | `/pstack:benchmark-checklist` | You measured a speedup. |
 | `/pstack:create-verification-skill` | Once per repo. `/setup-repo` runs it. |
-| `/pstack:maintain-verification-skill` | Once a week, in each repo you work on. |
+| `/pstack:maintain-verification-skill` | You added or moved a page, or changed login. |
 | `/pstack:no-comments` | A folder has too many comments. |
 
 If you haven't used any of these for a month, uninstall pstack: remove its line from `settings/plugins.txt` and run `claude plugin uninstall pstack@cursor-plugins`.

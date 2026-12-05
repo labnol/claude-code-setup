@@ -21,21 +21,21 @@ Copy these commands exactly. The folder must be `~/code/oss/claude-skills`, beca
 
 ```sh
 gh repo clone labnol/claude-skills ~/code/oss/claude-skills
-~/code/oss/claude-skills/setup.sh
+~/code/oss/claude-skills/scripts/setup.sh
 ```
 
 The script prints what it does. It is safe to run again at any time.
 
 Then:
 
-1. Run `~/code/oss/claude-skills/doctor.sh`. Each line must say `PASS`.
+1. Run `~/code/oss/claude-skills/scripts/doctor.sh`. Each line must say `PASS`.
 2. Quit Claude Code if it is open, and start it again.
 3. Type `/pstack:setup-pstack` once, and accept the suggested choices.
 
 To get updates later, run this every week or so:
 
 ```sh
-cd ~/code/oss/claude-skills && git pull && ./setup.sh
+cd ~/code/oss/claude-skills && git pull && ./scripts/setup.sh
 ```
 
 ## 3. Our conventions
@@ -96,4 +96,5 @@ After that, use [WORKFLOW.md](WORKFLOW.md) for every task.
 ## Where to go next
 
 - [WORKFLOW.md](WORKFLOW.md): which commands to use for each task. Use this every day.
-- [README.md](README.md): how this repository works, all skills, and troubleshooting.
+- [SKILLS.md](SKILLS.md): every skill, plugin and MCP server, and when to use each.
+- [README.md](README.md): how this repository works, its rules and troubleshooting.

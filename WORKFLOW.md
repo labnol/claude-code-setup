@@ -44,9 +44,7 @@ Checks run only when the project has the tool installed. Run `npm install` in a 
 
 ## 1. First time in a repo
 
-Do this once per repo.
-
-1. Type `/setup-repo`. Claude looks at the repo, shows you a plan, then does the work. Answer its questions.
+Do this once per repo. Type `/setup-repo`. Claude looks at the repo, shows you a plan, then does the work. Answer its questions.
 
 What it sets up:
 
@@ -60,7 +58,7 @@ Claude can only be as good as the checks it can run. Don't skip lint and tests.
 
 The workflow rules start as warnings, so old code doesn't block you. When the old code has no warnings for a rule, change `'warn'` to `'error'` in `eslint.config.js`.
 
-Added or moved a page, or changed how login works? Run `/pstack:maintain-verification-skill`, so the skill stays in step with the app.
+Added or moved a page, or changed how login works? Run `/pstack:maintain-verification-skill`, so the skill stays in step with the app. It clicks through every feature, so it takes a while. If it finds problems, it opens one pull request with the fixes. Review it like any other PR.
 
 ## 2. Build something new
 
@@ -90,7 +88,9 @@ First, pick by size:
 10. Review it: see [7. Review a big change](#7-review-a-big-change). It ends with merge and `/retro`.
 11. Close or delete the spec when the work is done. An old spec misleads the next session.
 
-For a new add-on, start from the team's starter template, `apps-script-starter`. Ask a teammate where it is. For one small ticket, use `/implement` instead of `/implement-spec`.
+Only one ticket? Skip step 7.
+
+For a new add-on, start from the team's starter template, `apps-script-starter`. Ask a teammate where it is.
 
 ## 3. Fix a bug
 
@@ -107,8 +107,9 @@ Stuck? See [10. Claude is stuck](#10-claude-is-stuck).
    - Web page or UI: "record a performance trace in Chrome".
    - Node code: "profile it with `node --cpu-prof`".
    - React: `react-doctor`.
-2. Claude fixes the slowest part.
-3. `/pstack:benchmark-checklist`: check that the speedup is real.
+2. `/pstack:benchmark-checklist`: check that the first measurement is sound. A bad baseline sends the fix the wrong way.
+3. Claude fixes the slowest part.
+4. `/pstack:benchmark-checklist` again: check that the speedup is real.
 
 Apps Script: ask Claude to find `SpreadsheetApp`, `GmailApp` and other service calls inside loops, and batch them.
 
@@ -118,7 +119,7 @@ Apps Script: ask Claude to find `SpreadsheetApp`, `GmailApp` and other service c
 2. `/to-tickets`, then `/implement`: change it in small steps.
 3. `/pstack:blast-radius`: before you merge.
 
-Don't understand a part of the code? `/pstack:how`.
+Don't understand a part of the code? `/pstack:how`. Before you remove a workaround or code that looks odd, ask `/pstack:why`. It finds the reason in the commits and decisions.
 
 A React component has too many props? Say "use composition patterns".
 
@@ -161,7 +162,7 @@ Do this after a big feature, or after a session where Claude made many mistakes.
 
 ## 9. Stop for the day
 
-- Work not finished? `/handoff`: Claude writes notes, so the next session can continue.
+Work not finished? Type `/handoff`. Claude writes notes and shows you the path of the file. Tomorrow, paste that path in your first message.
 
 ## 10. Claude is stuck
 
@@ -192,17 +193,25 @@ Order for a bad pattern: first a lint rule, so no new copies appear. Then clean 
 - Keep `CLAUDE.md` short. Everything in it costs tokens in every session. Rules for reviews go in `CODING_STANDARDS.md`: the reviewer reads them, the builder doesn't need them.
 - Don't let Claude write Markdown files you didn't ask for. Delete them in review.
 - A quick fix with a timer or a comment that explains a workaround is a warning sign. Ask for the real fix.
-- Don't use `/pstack:poteto-mode`. Matt Pocock's skills do the same jobs.
 
-## pstack: only these six
+## pstack: only these seven
+
+pstack has about 60 skills. Use only the seven below. Don't use `/pstack:poteto-mode`: Matt Pocock's skills do the same jobs.
 
 | Command | When |
 |---|---|
 | `/pstack:how` | You don't understand some code. |
+| `/pstack:why` | You want to know why code is the way it is, before you change it. |
 | `/pstack:blast-radius` | You changed shared code. |
-| `/pstack:benchmark-checklist` | You measured a speedup. |
+| `/pstack:benchmark-checklist` | You measured something: the first measurement and the speedup. |
 | `/pstack:create-verification-skill` | Once per repo. `/setup-repo` runs it. |
-| `/pstack:maintain-verification-skill` | You added or moved a page, or changed login. |
+| `/pstack:maintain-verification-skill` | You added or moved a page, or changed login. It may open a PR. |
 | `/pstack:no-comments` | A folder has too many comments. |
 
-If you haven't used any of these for a month, uninstall pstack: remove its line from `settings/plugins.txt` and run `claude plugin uninstall pstack@cursor-plugins`.
+To see how often you use them, run:
+
+```sh
+grep -rho --include='*.jsonl' '<command-name>/pstack:[a-z-]*' ~/.claude/projects | sort | uniq -c
+```
+
+Claude Code deletes old session logs after about 30 days, so this shows the last month. If the team hasn't used any of these for a month, uninstall pstack: remove its line from `settings/plugins.txt` and run `claude plugin uninstall pstack@cursor-plugins`.

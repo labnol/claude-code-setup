@@ -9,7 +9,7 @@
 #   7. Add the MCP servers in settings/mcp.txt.
 # Other settings in ~/.claude/settings.json stay as they are.
 set -euo pipefail
-REPO="$(cd "$(dirname "$0")" && pwd)"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
 CLAUDE="$HOME/.claude"
 
 for tool in claude jq python3; do
@@ -17,7 +17,7 @@ for tool in claude jq python3; do
 done
 
 echo "== Skills"
-"$REPO/link.sh" | grep -v '^linked' || true
+"$REPO/scripts/link.sh" | grep -v '^linked' || true
 
 echo "== Status line"
 target="$CLAUDE/statusline-command.sh"

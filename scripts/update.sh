@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Compare each skill in skill-lock.json with its upstream repository.
-#   ./update.sh          show what changed, change nothing
-#   ./update.sh --apply  copy the changed skills and update skill-lock.json
+#   ./scripts/update.sh          show what changed, change nothing
+#   ./scripts/update.sh --apply  copy the changed skills and update skill-lock.json
 # Review the diff before you commit. An update can rename skills or make
 # them call new skills.
 set -euo pipefail
-REPO="$(cd "$(dirname "$0")" && pwd)"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
 APPLY="${1:-}"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -46,5 +46,5 @@ if apply and changed:
     open(lock_path, "a").write("\n")
     print(f"\nUpdated {changed} skill(s). Check the new SKILL.md files for skills they call that are not installed.")
 elif changed:
-    print(f"\n{changed} skill(s) changed. Run ./update.sh --apply to copy them.")
+    print(f"\n{changed} skill(s) changed. Run ./scripts/update.sh --apply to copy them.")
 PY

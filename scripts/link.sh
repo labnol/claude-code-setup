@@ -3,7 +3,7 @@
 # Safe to re-run. An existing real folder with the same name is moved to a backup first.
 # Links into this repo whose skill was deleted are removed.
 set -euo pipefail
-REPO="$(cd "$(dirname "$0")" && pwd)"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$HOME/.claude/skills"
 mkdir -p "$DEST"
 for dir in "$REPO"/skills/*/; do

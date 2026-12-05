@@ -349,15 +349,6 @@
       "installedAt": "2026-04-29T08:14:18.285Z",
       "updatedAt": "2026-12-03T17:49:52.000Z"
     },
-    "simplified-technical-english": {
-      "source": "0xpili/simplified-technical-english",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/0xpili/simplified-technical-english.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "1c29b42d05641dddb1f96a278a6c8be232127e7b",
-      "installedAt": "2026-12-03T17:48:26.000Z",
-      "updatedAt": "2026-12-03T17:48:26.000Z"
-    },
     "socratic-tutor": {
       "source": "janestreet/agent_skills",
       "sourceType": "github",

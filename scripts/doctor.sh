@@ -49,6 +49,9 @@ if [ -f "$SETTINGS" ]; then
                      <(jq -r ".permissions.$key // [] | .[]" "$SETTINGS" | sort -u))"
     [ -z "$lost" ] && pass "permission rules are set ($key)" || fail "$key rules not set: $(echo "$lost" | tr '\n' ' ')" "./scripts/setup.sh"
   done
+  lost="$(comm -23 <(jq -r '.skillOverrides | to_entries[] | "\(.key)=\(.value)"' "$REPO/settings/claude-settings.json" | sort) \
+                   <(jq -r '.skillOverrides // {} | to_entries[] | "\(.key)=\(.value)"' "$SETTINGS" | sort))"
+  [ -z "$lost" ] && pass "skill visibility is set" || fail "skill visibility not set: $(echo "$lost" | tr '\n' ' ')" "./scripts/setup.sh"
   stale="$(comm -12 <(jq -r '.retired.permissions // {} | .[] | .[]' "$REPO/settings/claude-settings.json" | sort -u) \
                     <(jq -r '.permissions // {} | .[] | arrays | .[]' "$SETTINGS" | sort -u))"
   [ -z "$stale" ] && pass "no retired permission rules" || fail "retired rules still set: $(echo "$stale" | tr '\n' ' ')" "./scripts/setup.sh"

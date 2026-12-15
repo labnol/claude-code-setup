@@ -2,7 +2,7 @@
 # Set up Claude Code on this Mac from this repository. Safe to re-run.
 #   1. Link the skills (link.sh).
 #   2. Link the status line script and set it in ~/.claude/settings.json.
-#   3. Add the hooks and permission rules in settings/claude-settings.json.
+#   3. Add the hooks, permission rules and skill visibility in settings/claude-settings.json.
 #   4. Install the TypeScript language server for the typescript-lsp plugin.
 #   5. Install the plugins in settings/plugins.txt.
 #   6. Turn off the plugins in settings/plugins-off.txt.
@@ -36,7 +36,7 @@ open(path, "a").write("\n")
 PY
 echo "status line set"
 
-echo "== Hooks and permissions"
+echo "== Hooks, permissions and skill visibility"
 python3 - "$CLAUDE/settings.json" "$REPO/settings/claude-settings.json" <<'PY'
 import json, os, sys
 path, ours_path = sys.argv[1], sys.argv[2]
@@ -61,10 +61,12 @@ for key, rules in ours.get("retired", {}).get("permissions", {}).items():
 for key, rules in ours.get("permissions", {}).items():
     current = perms.setdefault(key, [])
     current.extend(r for r in rules if r not in current)
+# Skills: set the visibility of the skills that we list, keep the other overrides.
+settings["skillOverrides"] = {**settings.get("skillOverrides", {}), **ours.get("skillOverrides", {})}
 json.dump(settings, open(path, "w"), indent=2)
 open(path, "a").write("\n")
 PY
-echo "hooks and permission rules set"
+echo "hooks, permission rules and skill visibility set"
 
 echo "== TypeScript language server"
 if command -v typescript-language-server >/dev/null && command -v tsc >/dev/null; then

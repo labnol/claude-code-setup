@@ -90,6 +90,24 @@
       "Bash(npm publish*)"
     ]
   },
+  "skillOverrides": {
+    "animate": "user-invocable-only",
+    "animation-performance": "user-invocable-only",
+    "animation-vocabulary": "user-invocable-only",
+    "ask-sonner": "user-invocable-only",
+    "be-delusional": "user-invocable-only",
+    "break-ui": "user-invocable-only",
+    "choreograph": "user-invocable-only",
+    "find-animation-opportunities": "user-invocable-only",
+    "fix-layout-shift": "user-invocable-only",
+    "gestures": "user-invocable-only",
+    "improve-animations": "user-invocable-only",
+    "mobile-native": "user-invocable-only",
+    "remove-animations": "user-invocable-only",
+    "socratic-tutor": "user-invocable-only",
+    "vercel-react-best-practices": "user-invocable-only",
+    "webapp-testing": "user-invocable-only"
+  },
   "retired": {
     "permissions": {
       "deny": [

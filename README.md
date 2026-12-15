@@ -38,11 +38,11 @@ The repository has these files:
 |---|---|
 | `skills/<name>/` | One folder for each skill. `link.sh` links each one into `~/.claude/skills`. |
 | `skill-lock.json` | Records the upstream repository, path and version of each skill that came from GitHub. |
-| `scripts/setup.sh` | Runs `link.sh`, links the status line script, adds the hooks and permission rules, installs the TypeScript language server, installs and turns off plugins, and adds the MCP servers. It changes no other setting. |
+| `scripts/setup.sh` | Runs `link.sh`, links the status line script, adds the hooks and permission rules, hides some skills from Claude, installs the TypeScript language server, installs and turns off plugins, and adds the MCP servers. It changes no other setting. |
 | `scripts/link.sh` | Links each skill folder into `~/.claude/skills`. It removes links to skills that you deleted. It moves a real folder with the same name to `~/.claude/skills.bak/`. |
 | `scripts/doctor.sh` | Checks that a Mac has the correct setup. It changes nothing. |
 | `scripts/update.sh` | Compares each skill in `skill-lock.json` with its upstream repository. With `--apply`, it copies the changes. |
-| `settings/claude-settings.json` | The hooks and permission rules that `setup.sh` adds to `~/.claude/settings.json`. |
+| `settings/claude-settings.json` | The hooks, the permission rules and the skill visibility that `setup.sh` adds to `~/.claude/settings.json`. `skillOverrides` lists the skills that we rarely use. Claude does not see them, so they take no room in a session. You can still type their names. To show one to Claude again, change its value to `on` and run `./scripts/setup.sh`. |
 | `settings/hooks/changed-files.sh` | Lists the files that one tool call changed. For a shell command, these are the files that git shows as changed and that were written while the command ran. The two hooks below call it. |
 | `settings/hooks/format-on-edit.sh` | Formats each changed file with the project's Prettier or Biome. |
 | `settings/hooks/track-edit.sh` | Records each JavaScript or TypeScript file that Claude or a subagent changes, with an edit tool or a shell command. |
@@ -71,7 +71,7 @@ Each rule has a reason. Read the reason before you break a rule.
 - **Claude must ask before it edits a one-way door:** `firestore.rules`, `storage.rules`, `appsscript.json` and GitHub workflow files. A mistake there is hard to undo.
 - **Claude must ask before it runs a command that is hard to undo:** `git push --force`, `git reset --hard`, `git clean`, `firebase deploy`, `clasp push`, `clasp deploy`, `npm run deploy` and `npm publish`. The `npx` forms count too. A long unattended run must not lose work or ship it by mistake.
 - **Change the shared setup through a pull request.** Everyone gets what is in this repository. GitHub runs `tests/check.sh` on each pull request. Ask a teammate to review a change to a hook, a rule or a plugin list before you merge it.
-- **Do not copy all of `~/.claude/settings.json` here.** It holds paths and choices for one Mac. `setup.sh` sets only the status line, the hooks, the permission rules, the plugins and the MCP servers.
+- **Do not copy all of `~/.claude/settings.json` here.** It holds paths and choices for one Mac. `setup.sh` sets only the status line, the hooks, the permission rules, the skill visibility, the plugins and the MCP servers.
 - **Read an update before you commit it.** Upstream repositories rename skills and make skills call other skills. For example, `grill-with-docs` now calls `grilling` and `domain-modeling`. If a skill calls a skill that is not installed, install that skill too.
 
 ## Troubleshooting

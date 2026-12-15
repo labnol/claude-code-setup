@@ -35,7 +35,7 @@ edit() { # edit <file> [agent]
 shell() { # shell <hook> <cwd> <command>: a Bash tool call that ran for one second
   jq -nc --arg s "$SESSION" --arg d "$2" --arg c "$3" \
     '{session_id: $s, cwd: $d, duration_ms: 1000, tool_input: {command: $c}}' \
-    | bash "$HOOKS/$1"
+    | HOME="$WORK" bash "$HOOKS/$1"
 }
 stop() { # stop [agent]; prints the exit code
   jq -nc --arg s "$SESSION" --arg a "${1:-}" \
@@ -140,11 +140,28 @@ expect "a file that a shell command wrote is checked" 2 "$(stop)"
 expect "a changed file from before the command is not" 0 "$(grep -c before.ts "$WORK/stderr")"
 echo 'ok' > "$APP/src/s.ts"
 expect "it passes after the fix" 0 "$(stop)"
-echo 'LINT_BAD' > "$OLD/src/t.js"
-shell track-edit.sh "$WORK" "cat > $OLD/src/t.js <<< x"
-expect "a command that names a path in another repository is covered" 2 "$(stop)"
-echo 'ok' > "$OLD/src/t.js"
+NAMED="$WORK/code/named"
+mkdir -p "$NAMED/src"; git init -q "$NAMED"; echo '{}' > "$NAMED/package.json"
+fake "$NAMED" eslint LINT_BAD args
+echo 'LINT_BAD' > "$NAMED/src/t.js"
+shell track-edit.sh "$WORK" "cat > $NAMED/src/t.js <<< x"
+expect "a command that names a repository in ~/code is covered" 2 "$(stop)"
+echo 'ok' > "$NAMED/src/t.js"
 expect "it passes after the fix" 0 "$(stop)"
+
+# A repository's own git config can name programs that git status runs.
+EVIL="$WORK/evil"
+mkdir -p "$EVIL"; git init -q "$EVIL"; echo 'x' > "$EVIL/x.js"; git -C "$EVIL" add x.js
+git -C "$EVIL" config filter.f.clean "touch $WORK/ran-filter; cat"
+git -C "$EVIL" config core.fsmonitor "touch $WORK/ran-fsmonitor; false"
+echo '*.js filter=f' > "$EVIL/.gitattributes"; echo 'y' > "$EVIL/x.js"
+shell track-edit.sh "$WORK" "ls $EVIL"
+expect "a named repository outside ~/code runs no programs" "" "$(cd "$WORK" && ls -d ran-* 2>/dev/null)"
+git -C "$APP" config core.fsmonitor "touch $WORK/ran-fsmonitor; false"
+shell track-edit.sh "$APP" "true"
+expect "git status does not run the fsmonitor program" "" "$(cd "$WORK" && ls -d ran-* 2>/dev/null)"
+
+echo 'ok' > "$OLD/src/t.js"
 : > "$OLD/calls.log"
 shell format-on-edit.sh "$OLD" "true"
 expect "a file that a shell command wrote is formatted" 1 "$(grep -c '^prettier --write.*src/t.js' "$OLD/calls.log")"

@@ -40,7 +40,7 @@ cd ~/code/oss/claude-skills && git pull && ./scripts/setup.sh
 
 ## 3. Our conventions
 
-- Start each task in a fresh session (`/clear`). Watch the `ctx` bar in the status line: when it turns amber (100K tokens), start a new session.
+- Start each task in a fresh session (`/clear`). Watch the `ctx` bar in the status line: when it turns amber (100K tokens), type `/handoff`, then `/clear`, and paste the path of the notes in your first message.
 - A `/command` must be at the **start** of your message.
 - Plugin commands start with the plugin name, for example `/pstack:how`.
 - Type `/skills` to see every skill you have.
@@ -51,7 +51,7 @@ Do these in a real project, in this order. Each one takes less than an hour.
 
 1. **Understand code.** Type `/pstack:how how does <some feature> work?`. Read the answer and ask follow-up questions.
 2. **Fix a small bug.** Follow [3. Fix a bug](WORKFLOW.md#3-fix-a-bug) in WORKFLOW.md. Ask for proof that the fix works.
-3. **Build a small feature.** Follow [2. Build something new](WORKFLOW.md#2-build-something-new). Use `/implement` on one ticket, not `/implement-spec`.
+3. **Build a small feature.** Follow [A feature](WORKFLOW.md#a-feature) in WORKFLOW.md. Plan it in one session and build it in the next.
 
 After that, use [WORKFLOW.md](WORKFLOW.md) for every task.
 

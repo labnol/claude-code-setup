@@ -67,8 +67,13 @@ First, pick by size:
 | Size | Do this |
 |---|---|
 | Small: one file, clear change | Just ask. Type `/code-review main` before you merge. |
-| Feature: a few days of work | The steps below. |
+| Feature: up to a day or two | [A feature](#a-feature). This is the normal way to work. |
+| Big feature: several days, or many parts | [A big feature](#a-big-feature). |
 | Huge: many unknowns | `/wayfinder` first. |
+
+### A feature
+
+Plan in one session. Build in the next one.
 
 1. `/grill-with-docs`: tell Claude **why** you want the feature, not only what. Paste the client email or meeting notes if you have them. Claude writes the terms in `GLOSSARY.md` and the decisions in ADRs, so later sessions don't undo them. While grilling:
    - **You** lead. Stop when you notice you just say "yes" to everything.
@@ -76,19 +81,29 @@ First, pick by size:
    - Not sure about a name? Say "scenario test these names". Claude tries each name in sample sentences.
    - You decide when an ADR gets written. Say no if Claude writes one without asking.
 2. Look or feel unclear? Say "build 3 prototypes behind a switcher, and show me screenshots". Pick one, then improve only that one.
-3. `/to-spec`: Claude writes the spec. Don't polish it. Check two things:
+3. `/handoff build this feature`, then `/clear`. Claude writes the plan to a file and shows you the path. Do this even when the `ctx` bar is still green: the build then starts with a clean session.
+4. `/implement` and the path of that file. Claude builds the feature with tests, commits it, then runs `code-review` and fixes what it finds.
+5. Test it yourself. Ask Claude to fix what is wrong. Did the fixes change a lot? Type `/code-review main` again.
+6. Ship it: say "open a PR, wait for the checks, then merge". Does the change touch a one-way door, such as `firestore.rules`? Read [7. Review a big change](#7-review-a-big-change) before you merge.
+
+### A big feature
+
+Use a spec and tickets only when the work takes several days, or when you want many agents to build parts of it at once.
+
+1. Do steps 1 and 2 of [A feature](#a-feature).
+2. `/to-spec`: Claude writes the spec. Don't polish it. Check two things:
    - the list of modules it will change. You design each module's interface. Claude fills in the inside.
    - ask "why this design and not another? What are the tradeoffs?"
-4. `/compact`: the talk is now in the spec, so this is safe.
-5. `/to-tickets`: Claude splits the spec into small tickets. Check that the first ticket goes through every layer and shows something you can see, for example "award points and show them on the dashboard". Reject "build the database first".
-6. `/implement` on the first ticket. Check it before you go on. Every other ticket builds on it, so a mistake here repeats in all of them.
-7. `/implement-spec`: Claude builds the other tickets, many at once. It takes about an hour. Go do something else.
-8. Claude runs `code-review` at the end. It checks `CODING_STANDARDS.md` and looks for work the spec didn't ask for.
-9. Test it yourself. Write each problem down as an issue. Small issues: just ask Claude to fix them, no grilling.
-10. Review it: see [7. Review a big change](#7-review-a-big-change). It ends with merge and `/retro`.
-11. Close or delete the spec when the work is done. An old spec misleads the next session.
+3. `/compact`: the talk is now in the spec, so this is safe.
+4. `/to-tickets`: Claude splits the spec into small tickets. Check that the first ticket goes through every layer and shows something you can see, for example "award points and show them on the dashboard". Reject "build the database first".
+5. `/clear`, then `/implement` and the number or path of the first ticket. Check it before you go on. Every other ticket builds on it, so a mistake here repeats in all of them.
+6. `/clear`, then `/implement-spec` and the number or path of the spec: Claude builds the other tickets, many at once. It takes about an hour. Go do something else.
+7. Claude runs `code-review` at the end. It checks `CODING_STANDARDS.md` and looks for work the spec didn't ask for.
+8. Test it yourself. Write each problem down as an issue. Small issues: just ask Claude to fix them, no grilling.
+9. Review it: see [7. Review a big change](#7-review-a-big-change). It ends with merge and `/retro`.
+10. Close or delete the spec when the work is done. An old spec misleads the next session.
 
-Only one ticket? Skip step 7.
+Only one ticket? Skip step 6.
 
 For a new add-on, start from the team's starter template, `apps-script-starter`. Ask a teammate where it is.
 
@@ -189,6 +204,7 @@ Order for a bad pattern: first a lint rule, so no new copies appear. Then clean 
 - Tests passing is not proof. Ask for a screenshot or the output.
 - Review each branch before you merge it: type `/code-review main`. Skip it when `/implement` or `/implement-spec` already ran it on the latest code, or when the change is minor, such as a typo, a dependency bump or a small config edit.
 - One task per session. For a new problem, start a fresh session or a fresh subagent. Claude gets worse and costs more after about 100K tokens. Watch the `ctx` bar in the status line.
+- Stop at two moments: when the plan is done, and when the `ctx` bar turns amber. Type `/handoff`, then `/clear`, and paste the path of the notes in your first message.
 - Prefer `/clear` to `/compact`. Compact only right after the talk became a document, such as a spec.
 - Plan with prototypes, not long documents. Don't ask Claude to attack an abstract plan: it invents risks that will never happen.
 - If Claude makes the same mistake twice, run `/retro`. Prefer a lint rule over a line of text. Start a new lint rule as a warning, and make it an error once the old code is fixed.

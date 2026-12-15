@@ -66,7 +66,7 @@ First, pick by size:
 
 | Size | Do this |
 |---|---|
-| Small: one file, clear change | Just ask. No skills needed. |
+| Small: one file, clear change | Just ask. Type `/code-review main` before you merge. |
 | Feature: a few days of work | The steps below. |
 | Huge: many unknowns | `/wayfinder` first. |
 
@@ -98,6 +98,7 @@ For a new add-on, start from the team's starter template, `apps-script-starter`.
 2. `diagnosing-bugs` starts on its own. It reproduces the bug, fixes it and adds a test.
 3. Say "show me proof: a screenshot or the output". Passing tests alone are not proof.
 4. If the fix touched shared code: `/pstack:blast-radius` shows what else could break.
+5. Type `/code-review main` before you merge.
 
 Stuck? See [10. Claude is stuck](#10-claude-is-stuck).
 
@@ -186,6 +187,7 @@ Order for a bad pattern: first a lint rule, so no new copies appear. Then clean 
 
 - Measure or reproduce first. Fix second. Prove it third.
 - Tests passing is not proof. Ask for a screenshot or the output.
+- Review each branch before you merge it: type `/code-review main`. Skip it when `/implement` or `/implement-spec` already ran it on the latest code, or when the change is minor, such as a typo, a dependency bump or a small config edit.
 - One task per session. For a new problem, start a fresh session or a fresh subagent. Claude gets worse and costs more after about 100K tokens. Watch the `ctx` bar in the status line.
 - Prefer `/clear` to `/compact`. Compact only right after the talk became a document, such as a spec.
 - Plan with prototypes, not long documents. Don't ask Claude to attack an abstract plan: it invents risks that will never happen.

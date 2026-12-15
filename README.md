@@ -43,9 +43,10 @@ The repository has these files:
 | `scripts/doctor.sh` | Checks that a Mac has the correct setup. It changes nothing. |
 | `scripts/update.sh` | Compares each skill in `skill-lock.json` with its upstream repository. With `--apply`, it copies the changes. |
 | `settings/claude-settings.json` | The hooks and permission rules that `setup.sh` adds to `~/.claude/settings.json`. |
-| `settings/hooks/format-on-edit.sh` | Formats each edited file with the project's Prettier or Biome. |
-| `settings/hooks/track-edit.sh` | Records each JavaScript or TypeScript file that Claude or a subagent edits. |
-| `settings/hooks/check-on-stop.sh` | Before Claude or a subagent ends its turn, checks the files that it edited: the type check, ESLint and the related tests (Vitest or Jest). If a check fails, Claude must fix it. A commit does not skip the check. |
+| `settings/hooks/changed-files.sh` | Lists the files that one tool call changed. For a shell command, these are the files that git shows as changed and that were written while the command ran. The two hooks below call it. |
+| `settings/hooks/format-on-edit.sh` | Formats each changed file with the project's Prettier or Biome. |
+| `settings/hooks/track-edit.sh` | Records each JavaScript or TypeScript file that Claude or a subagent changes, with an edit tool or a shell command. |
+| `settings/hooks/check-on-stop.sh` | Before Claude or a subagent ends its turn, checks the files that it edited: the type check, ESLint and the related tests (Vitest or Jest). If a check fails, Claude must fix it. A commit does not skip the check. A `tsc` error in a file that Claude did not edit does not block. |
 | `settings/statusline-command.sh` | The status line script. `~/.claude/statusline-command.sh` links to it. |
 | `settings/plugins.txt` | The plugins to install on each Mac. |
 | `settings/plugins-off.txt` | The plugins to turn off on each Mac. |
@@ -68,7 +69,7 @@ Each rule has a reason. Read the reason before you break a rule.
 - **Hooks enforce what skills only suggest.** A skill can tell Claude to run the tests. A hook makes sure that the tests pass before Claude stops. Keep the hooks few and fast.
 - **Claude cannot read or edit `.env` files, and it must ask before it edits lint, format, type or test config.** Agents sometimes turn off a rule instead of fixing the code. The rule covers `.env`, `.env.local`, `.env.development`, `.env.production`, `.env.staging`, `.env.test` and `.env.*.local`. Claude can read `.env.example`.
 - **Claude must ask before it edits a one-way door:** `firestore.rules`, `storage.rules`, `appsscript.json` and GitHub workflow files. A mistake there is hard to undo.
-- **Claude must ask before it runs a command that is hard to undo:** `git push --force`, `git reset --hard`, `git clean`, `firebase deploy`, `clasp push`, `clasp deploy` and `npm publish`. A long unattended run must not lose work or ship it by mistake.
+- **Claude must ask before it runs a command that is hard to undo:** `git push --force`, `git reset --hard`, `git clean`, `firebase deploy`, `clasp push`, `clasp deploy`, `npm run deploy` and `npm publish`. The `npx` forms count too. A long unattended run must not lose work or ship it by mistake.
 - **Change the shared setup through a pull request.** Everyone gets what is in this repository. GitHub runs `tests/check.sh` on each pull request. Ask a teammate to review a change to a hook, a rule or a plugin list before you merge it.
 - **Do not copy all of `~/.claude/settings.json` here.** It holds paths and choices for one Mac. `setup.sh` sets only the status line, the hooks, the permission rules, the plugins and the MCP servers.
 - **Read an update before you commit it.** Upstream repositories rename skills and make skills call other skills. For example, `grill-with-docs` now calls `grilling` and `domain-modeling`. If a skill calls a skill that is not installed, install that skill too.
@@ -85,6 +86,6 @@ Each rule has a reason. Read the reason before you break a rule.
 | Claude cannot install a plugin. | The auto mode permission check can block `claude plugin` commands. Run `./scripts/setup.sh` yourself, or type `! ./scripts/setup.sh` in Claude Code. |
 | `setup.sh` prints `already installed or failed` for a plugin. | Run `claude plugin list` to see its state. |
 | Claude keeps failing the check before it stops. | Read the errors in the session. Claude Code stops the hook after 8 blocks in a row. To turn the check off for a while, remove the `Stop` entry from `~/.claude/settings.json`. `./scripts/setup.sh` adds it again. |
-| The checks do nothing in a repository. | The hook skips a package that has no `node_modules`. Run `npm install` in each package folder, and in each new worktree. The hook checks only files that Claude edited with its edit tools, not files changed with shell commands. |
+| The checks do nothing in a repository. | The hook skips a package that has no `node_modules`. Run `npm install` in each package folder, and in each new worktree. The hook checks only files that Claude changed. It finds a file that a shell command changed through git, so it misses a file outside a git repository and a file that the same command also committed. |
 | The type check is wrong for a project. | Add a `typecheck` script to `package.json`. The hook runs it instead of `tsc --noEmit`. |
 | Claude needs a value from a `.env` file. | Claude cannot read `.env` files. Give it the value, or use a `.env.example` file with fake values. |

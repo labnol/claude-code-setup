@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Tests for settings/hooks/track-edit.sh and check-on-stop.sh.
-# It uses fake tsc, eslint, vitest and jest programs, so it needs only bash and jq.
+# Tests for the hooks in settings/hooks.
+# It uses fake tsc, eslint, vitest, jest and prettier programs, so it needs only bash, jq and git.
 # A fake tool fails when one of its files holds its marker word:
 #   tsc: TYPE_BAD in any src file. eslint: LINT_BAD. vitest and jest: TEST_BAD.
 set -u
@@ -19,7 +19,7 @@ fake() { # fake <package> <tool> <marker> <all|args>
     echo '#!/usr/bin/env bash'
     echo "echo \"$2 \$*\" >> \"$1/calls.log\""
     if [ "$4" = all ]; then
-      echo "grep -rq $3 src && { echo '$2 found $3'; exit 1; }"
+      echo "grep -rl $3 src | sed 's/\$/(1,1): error TS1: $3/' | grep . && exit 1"
     else
       echo "for f in \"\$@\"; do [ -f \"\$f\" ] && grep -q $3 \"\$f\" && { echo \"$2 found $3 in \$f\"; exit 1; }; done"
     fi
@@ -31,6 +31,11 @@ edit() { # edit <file> [agent]
   jq -nc --arg s "$SESSION" --arg f "$1" --arg a "${2:-}" \
     '{session_id: $s, tool_input: {file_path: $f}} + (if $a == "" then {} else {agent_id: $a} end)' \
     | bash "$HOOKS/track-edit.sh"
+}
+shell() { # shell <hook> <cwd> <command>: a Bash tool call that ran for one second
+  jq -nc --arg s "$SESSION" --arg d "$2" --arg c "$3" \
+    '{session_id: $s, cwd: $d, duration_ms: 1000, tool_input: {command: $c}}' \
+    | bash "$HOOKS/$1"
 }
 stop() { # stop [agent]; prints the exit code
   jq -nc --arg s "$SESSION" --arg a "${1:-}" \
@@ -79,6 +84,10 @@ expect "a subagent's edit blocks that subagent" 2 "$(stop agent-1)"
 rm "$APP/src/sub.ts"
 expect "a deleted file is not checked" 0 "$(stop agent-1)"
 
+echo 'TYPE_BAD' > "$APP/src/legacy.ts"; edit "$APP/src/a.ts"
+expect "a type error in a file that Claude did not edit does not block" 0 "$(stop)"
+rm "$APP/src/legacy.ts"
+
 edit "$APP/README.md"; edit "$APP/node_modules/x/index.js"
 expect "other file types and node_modules are not recorded" 0 "$(ls "$TMPDIR/claude-skills-edits" 2>/dev/null | wc -l | tr -d ' ')"
 
@@ -120,6 +129,25 @@ if command -v npm >/dev/null; then
 else
   echo "skip  typecheck script tests: npm is not installed"
 fi
+
+# Files that a shell command changed. Each package is its own git repository.
+git init -q "$APP"; git init -q "$OLD"
+fake "$OLD" prettier NEVER args
+echo 'LINT_BAD' > "$APP/src/s.ts"
+echo 'LINT_BAD' > "$APP/src/before.ts"; touch -t 202001010000 "$APP/src/before.ts"
+shell track-edit.sh "$APP" "sed -i '' s/a/b/ src/s.ts"
+expect "a file that a shell command wrote is checked" 2 "$(stop)"
+expect "a changed file from before the command is not" 0 "$(grep -c before.ts "$WORK/stderr")"
+echo 'ok' > "$APP/src/s.ts"
+expect "it passes after the fix" 0 "$(stop)"
+echo 'LINT_BAD' > "$OLD/src/t.js"
+shell track-edit.sh "$WORK" "cat > $OLD/src/t.js <<< x"
+expect "a command that names a path in another repository is covered" 2 "$(stop)"
+echo 'ok' > "$OLD/src/t.js"
+expect "it passes after the fix" 0 "$(stop)"
+: > "$OLD/calls.log"
+shell format-on-edit.sh "$OLD" "true"
+expect "a file that a shell command wrote is formatted" 1 "$(grep -c '^prettier --write.*src/t.js' "$OLD/calls.log")"
 
 # A package without node_modules is skipped.
 BARE="$WORK/bare"

@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Stop and SubagentStop hook. Before Claude or a subagent ends its turn, check
 # the JavaScript and TypeScript files that it edited since the last check that
-# passed. track-edit.sh records those files. Files that you changed yourself,
-# and files changed with shell commands, are not checked.
+# passed. track-edit.sh records those files. Files that you changed yourself
+# are not checked.
 # For each package that holds an edited file, it runs what the package has:
 #   types   `npm run typecheck` if package.json has that script,
-#           else `tsc --noEmit` if there is typescript and a tsconfig.json
+#           else `tsc --noEmit` if there is typescript and a tsconfig.json.
+#           tsc checks the whole project, so only its errors in the edited
+#           files count.
 #   lint    eslint on the edited files
 #   tests   `vitest related`, else `jest --findRelatedTests`, else `npm test`
 #           when that script runs `node --test` (the whole suite: node has no related mode)
@@ -37,6 +39,13 @@ pkgs="$(printf '%s\n' "$files" | while IFS= read -r f; do pkg_of "$f"; done | so
 fail=0
 report=""
 add() { fail=1; report+=$'\n'"== $1 in $2"$'\n'"$3"; }
+# Keeps the tsc errors that start with the path of an edited file, with their indented detail lines.
+own_errors() {
+  REL="$(printf '%s\n' "${mine[@]#"$pkg"/}")" awk '
+    BEGIN { n = split(ENVIRON["REL"], rel, "\n") }
+    !/^[[:space:]]/ { keep = 0; for (i = 1; i <= n; i++) if (index($0, rel[i] "(") == 1) keep = 1 }
+    keep'
+}
 
 while IFS= read -r pkg; do
   [ -n "$pkg" ] && [ -d "$pkg/node_modules" ] || continue
@@ -51,7 +60,9 @@ while IFS= read -r pkg; do
   if jq -e '.scripts.typecheck' package.json >/dev/null 2>&1; then
     out="$(npm run --silent typecheck 2>&1)" || add "npm run typecheck" "$pkg" "$(printf '%s' "$out" | head -40)"
   elif [ -x "$bin/tsc" ] && [ -f tsconfig.json ]; then
-    out="$("$bin/tsc" --noEmit -p tsconfig.json 2>&1)" || add "tsc --noEmit" "$pkg" "$(printf '%s' "$out" | head -40)"
+    # --pretty false: one error per line, each starting with path(line,col)
+    out="$("$bin/tsc" --noEmit --pretty false -p tsconfig.json 2>&1 | own_errors)"
+    [ -z "$out" ] || add "tsc --noEmit" "$pkg" "$(printf '%s' "$out" | head -40)"
   fi
 
   if [ -x "$bin/eslint" ]; then

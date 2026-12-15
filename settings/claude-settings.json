@@ -2,7 +2,7 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Edit|Write|MultiEdit",
+        "matcher": "Edit|Write|MultiEdit|Bash",
         "hooks": [
           {
             "type": "command",
@@ -82,6 +82,11 @@
       "Bash(firebase deploy*)",
       "Bash(clasp push*)",
       "Bash(clasp deploy*)",
+      "Bash(npm run deploy*)",
+      "Bash(npx clasp push*)",
+      "Bash(npx clasp deploy)",
+      "Bash(npx clasp deploy *)",
+      "Bash(npx firebase deploy*)",
       "Bash(npm publish*)"
     ]
   },

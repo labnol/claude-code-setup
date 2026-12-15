@@ -33,11 +33,11 @@ A command like `/to-spec` must be at the **start** of your message. Claude Code 
 
 You don't type anything for these. `setup.sh` turned them on.
 
-- **After each edit**, Claude formats the file with the project's Prettier or Biome.
+- **After each edit**, Claude formats the file with the project's Prettier or Biome. An edit with a shell command counts too.
 - **Before Claude says "done"**, it must pass the project's lint and tests for the files it edited. If a check fails, Claude keeps fixing. Subagents get the same check, so `/implement-spec` is covered.
 - **Claude can't read or edit `.env` files.** It can read `.env.example`. It must ask you before it edits `tsconfig`, ESLint, Prettier, Biome, Vitest, Jest or Playwright config.
 - **Claude must ask before it edits a one-way door:** `firestore.rules`, `storage.rules`, `appsscript.json` or a GitHub workflow.
-- **Claude must ask before it runs** `git push --force`, `git reset --hard`, `git clean`, `firebase deploy`, `clasp push`, `clasp deploy` or `npm publish`.
+- **Claude must ask before it runs** `git push --force`, `git reset --hard`, `git clean`, `firebase deploy`, `clasp push`, `clasp deploy`, `npm run deploy` or `npm publish`. The `npx` forms count too.
 - **Security problems get flagged** while Claude writes code.
 
 Checks run only when the project has the tool installed. Run `npm install` in a repo first, or nothing gets checked. A project with a `typecheck` script gets a type check too.

@@ -28,7 +28,8 @@ broken="$(find "$CLAUDE/skills" -maxdepth 1 -type l ! -exec test -e {} \; -print
 [ -z "$broken" ] && pass "no broken skill links" || fail "broken links: $(echo "$broken" | tr '\n' ' ')" "delete them, then run ./scripts/setup.sh"
 
 old=""
-[ -e "$HOME/.agents/skills" ] && old="$old ~/.agents/skills"
+# A link to ~/.claude/skills is fine: other agents read the same skills through it.
+[ -e "$HOME/.agents/skills" ] && [ ! "$HOME/.agents/skills" -ef "$CLAUDE/skills" ] && old="$old ~/.agents/skills"
 [ -e "$CLAUDE/commands/code-review.md" ] && old="$old ~/.claude/commands/code-review.md"
 [ -n "$(find "$CLAUDE/skills" -maxdepth 1 -type l -lname '*/.agents/*' 2>/dev/null)" ] && old="$old links-to-.agents"
 [ -z "$old" ] && pass "no leftover files from npx skills" || fail "leftover files:$old" "add each skill that you want to keep to this repository, then delete these files"

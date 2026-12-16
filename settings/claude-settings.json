@@ -83,6 +83,7 @@
       "Bash(clasp push*)",
       "Bash(clasp deploy*)",
       "Bash(npm run deploy*)",
+      "Bash(npm run upload*)",
       "Bash(npx clasp push*)",
       "Bash(npx clasp deploy)",
       "Bash(npx clasp deploy *)",

@@ -1,8 +1,12 @@
 # Claude Code plugins to install on each Mac. setup.sh reads this file.
 # Format: plugin@marketplace   marketplace-source
 # The marketplace source is a GitHub owner/repo. Leave it out for claude-plugins-official.
+# Design rules for pages and UI components that look finished and not generic.
 frontend-design@claude-plugins-official
+# Recommends Claude Code hooks, subagents, skills, plugins and MCP servers for a codebase.
 claude-code-setup@claude-plugins-official
+# About 60 engineering skills. We use only the ones that WORKFLOW.md names. Run /pstack:setup-pstack once per Mac.
+# It does not update on its own: claude plugin update pstack@cursor-plugins
 pstack@cursor-plugins   cursor/plugins
 # Type errors after each edit, and symbol lookup. Needs typescript-language-server (setup.sh installs it).
 typescript-lsp@claude-plugins-official

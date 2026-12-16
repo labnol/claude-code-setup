@@ -1,36 +1,46 @@
 # Agent instructions
 
-This repository holds Claude Code skills. Each folder in `skills/` with a `SKILL.md` file is one skill. `link.sh` links each skill into `~/.claude/skills`.
+This repository holds the team's Claude Code setup. Each folder in `skills/` is one skill. `scripts/setup.sh` applies everything to a Mac, and `scripts/doctor.sh` checks a Mac. Each script and hook says what it does in its header comment.
+
+People read two files: `README.md` and `WORKFLOW.md`. Keep them short. Write them in plain English: short sentences, active voice, no semicolons and no dashes.
 
 ## When you add, update, rename or remove a skill
 
-1. Put the skill folder in `skills/`. Do not put it in `~/.claude/skills` or `~/.agents/skills`.
-2. Run `./scripts/link.sh`. A removed skill leaves a broken link in `~/.claude/skills`. Delete that link.
-3. Update the "Skills in this repository" table in `SKILLS.md`:
-   - Keep one row for each skill folder. Keep the rows in alphabetical order.
-   - **Source**: link to the upstream repository. If you do not know the source, write "Unknown".
-   - **What it does**: one or two short sentences, based on the `description` in `SKILL.md`.
-   - **When to use it**: the situations or phrases that start the skill. If the skill sets `disable-model-invocation: true`, or `skillOverrides` in `settings/claude-settings.json` hides it from Claude, say that only the user can start it. When you rename or remove a skill, change its `skillOverrides` entry too.
-4. If the skill came from a GitHub repository, add or update its entry in `skill-lock.json`: `source`, `sourceUrl`, `skillPath`, `skillFolderHash` (the git tree hash of the skill folder) and `updatedAt`. `update.sh` reads these entries. Do not install with `npx skills`. It writes to `~/.agents/skills`, not to this repository.
-5. If the change affects a step in `WORKFLOW.md`, update that file too. For example, a renamed skill must be renamed there.
-6. Commit the skill and the `SKILLS.md` change together. Then push.
-
-## When you install or remove a plugin
-
-Plugins are not in this repository. Add the plugin to `settings/plugins.txt`, or move it to `settings/plugins-off.txt` to turn it off. Add MCP servers to `settings/mcp.txt`. Update the "Plugins" table in `SKILLS.md`. Commit and push the change.
-
-## Settings
-
-`setup.sh` links `settings/statusline-command.sh`, sets the status line, and adds the hooks, permission rules and `skillOverrides` in `settings/claude-settings.json`. It changes no other setting. To change a hook or a rule, edit `settings/claude-settings.json` or the scripts in `settings/hooks/`, then run `./scripts/setup.sh`. Test a hook script with sample JSON on stdin before you commit it. To remove a permission rule from every Mac, delete it from the list and add it to `retired` in `settings/claude-settings.json`. Do not copy all of `~/.claude/settings.json` into this repository: it holds paths and choices for one Mac.
+1. Put the skill folder in `skills/`, then run `./scripts/link.sh`. Installing with `npx skills` writes to `~/.agents/skills` and skips this repository, so copy the folder here instead.
+2. If the skill came from a GitHub repository, add or update its entry in `skill-lock.json`: `source`, `sourceUrl`, `skillPath`, `skillFolderHash` (the git tree hash of the skill folder) and `updatedAt`. `update.sh` reads these entries.
+3. Keep one skill for each job. When two skills do the same job, Claude picks one at random.
+4. If people should type the skill and Claude should not start it, add it to `skillOverrides` in `settings/claude-settings.json` as `user-invocable-only`. When you rename or remove a skill, change its entry there.
+5. If `WORKFLOW.md` names the skill, or the skill belongs in a recipe, update that file.
+6. Commit, then push.
 
 ## When you update skills
 
-Run `./scripts/update.sh` to see which skills changed upstream. Run `./scripts/update.sh --apply` to copy them. Then read each changed `SKILL.md`. If a skill now calls another skill that is not installed, add that skill too. If a skill is gone upstream, look in the upstream changelog for a rename.
+Run `./scripts/update.sh` to see which skills changed upstream, and `./scripts/update.sh --apply` to copy them. Then read each changed `SKILL.md`. If a skill now calls another skill that is not installed, add that skill too. `GONE` means that upstream renamed or removed the skill: look in the upstream changelog.
+
+## Plugins and MCP servers
+
+They install from outside this repository. Add a plugin to `settings/plugins.txt` with a comment that says what it is for, or move it to `settings/plugins-off.txt` to turn it off. Add MCP servers to `settings/mcp.txt`. Then run `./scripts/setup.sh`.
+
+## Settings and hooks
+
+`setup.sh` sets only what `settings/claude-settings.json` lists, plus the status line. Leave the rest of `~/.claude/settings.json` out of this repository: it holds paths and choices for one Mac.
+
+- To change a hook or a rule, edit `settings/claude-settings.json` or the scripts in `settings/hooks/`, then run `./scripts/setup.sh`.
+- To remove a permission rule from every Mac, delete it from the list and add it to `retired`.
+- When you change a hook, add a case to `tests/hooks-test.sh`.
 
 ## Before you commit
 
-Run `tests/check.sh`. It must pass. It checks the script syntax, the `SKILLS.md` tables against the folders and lists, and the hooks. If you change a hook, add a case to `tests/hooks-test.sh`.
+Run `tests/check.sh`. It must pass.
 
-## Writing style
+## When someone reports a problem
 
-Write `README.md` and `SKILLS.md` in plain English: short sentences, active voice, no semicolons and no dashes.
+Run `./scripts/doctor.sh` first. It does not cover these:
+
+- **A new skill does not appear.** Restart Claude Code. A command in `~/.claude/commands/` with the same name hides a skill.
+- **`setup.sh` cannot install a plugin from inside Claude Code.** The auto mode check can block `claude plugin` commands. The user runs `! ./scripts/setup.sh`.
+- **The stop hook checks nothing.** It skips a package that has no `node_modules`, and that includes each new worktree.
+- **The type check is wrong for a project.** A `typecheck` script in `package.json` replaces `tsc --noEmit`, and it blocks on any failure.
+- **The stop hook keeps blocking.** Claude Code stops it after 8 blocks in a row. To turn it off for a while, remove the `Stop` entry from `~/.claude/settings.json`. `setup.sh` adds it again.
+- **The status line is empty.** Check that `jq` is installed, then run `bash -n settings/statusline-command.sh`.
+- **A skill appears that is not in this repository.** Claude Code syncs skills from each person's claude.ai account into `~/.claude/skills/synced/`. Only claude.ai settings can turn those off.

@@ -28,6 +28,7 @@ Plan in one session. Build in the next one.
 4. `/implement` and that path. Claude builds the feature with tests, commits it, runs `code-review` and fixes what it finds.
 5. Test it yourself. Ask Claude to fix what is wrong. Were the fixes large? Type `/code-review main` again.
 6. Say "open a PR, wait for the checks, then merge".
+7. Did you start with `claude -w`? Type `/done`. Claude checks that everything is merged, deletes the worktree and its branches, and closes the session.
 
 For a new add-on, start from the team's starter template, `apps-script-starter`.
 

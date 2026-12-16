@@ -30,6 +30,7 @@ Put a command at the start of your message.
 | Fix a bug | Paste the bug report |
 | Review my branch | `/code-review main` |
 | Stop, or start a fresh session | `/handoff`, then `/clear` |
+| Close a `claude -w` session after the merge | `/done` |
 | Anything else | `/guide` and what you want to do |
 
 `/guide` reads [WORKFLOW.md](WORKFLOW.md) and tells you the next step. That file has a short recipe for each kind of task. Type `/skills` to see every skill you have.

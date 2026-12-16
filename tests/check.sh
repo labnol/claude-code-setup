@@ -8,7 +8,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1
 fails=0
 fail() { echo "FAIL  $1"; fails=$((fails + 1)); }
-scripts=(scripts/*.sh settings/*.sh settings/hooks/*.sh tests/*.sh)
+scripts=(scripts/*.sh settings/*.sh settings/hooks/*.sh skills/done/*.sh tests/*.sh)
 
 for s in "${scripts[@]}"; do bash -n "$s" || fail "syntax error in $s"; done
 if command -v shellcheck >/dev/null; then

@@ -9,17 +9,17 @@ Free up storage in the user's Google Cloud projects. Steps 1 and 2 only read. De
 
 Four words sort everything you find:
 
-- **Live**: a revision in a service's traffic list, the service's latest ready or latest created revision, every image digest those revisions use (including the child platform digests of a live multi-arch manifest list), and every image a Cloud Run job, function or App Engine version uses.
+- **Live**: a revision in a service's traffic list (even at 0 percent, such as a tagged revision), the service's latest ready or latest created revision, every image digest those revisions use (including the child platform digests of a live multi-arch manifest list), and every image a Cloud Run job, function or App Engine version uses.
 - **Idle**: a revision that is not live. Its image becomes unused once the revision is deleted, unless a live revision uses the same digest or the revision is kept as a rollback.
 - **Unused**: an image or bucket that nothing live uses, including images used only by idle revisions you will delete.
 - **Quiet**: a service with no request in the last 30 days.
 
-Run every command under `bash`, because zsh does not split `$var` into words. Add `</dev/null` to each `gcloud` call so a prompt fails fast. Never answer yes to enabling an API. Pass `--account=<acct> --project=<proj>` on every project-scoped command, and use `--format=json` or `--format=value(...)` for every read. A project can appear under several accounts: when a read or a delete is refused, retry it once with another account that lists the project.
+Run every command under `bash`, because zsh does not split `$var` into words. Add `</dev/null` to each `gcloud` call so a prompt fails fast. Never answer yes to enabling an API. Pass `--account=<acct> --project=<proj>` on every project-scoped command, and use `--format=json` or `--format=value(...)` for every read. A project can appear under several accounts: when a read or a delete is refused, retry it once with another account that lists the project. Write long JSON lists to a temporary file and query them with `jq` instead of reading them whole: one busy repository can list megabytes.
 
 ## 1. Find
 
 1. List the accounts with `gcloud auth list` and the projects of each with `gcloud projects list --account=...`. If a login has expired, note it for the report and continue with the rest. If the user named projects, check only those.
-2. Keep the projects that have `artifactregistry`, `containerregistry`, `run`, `cloudfunctions` or `appengine` enabled (`gcloud services list --enabled`). Note whether `container` (GKE) or `compute` (Compute Engine) is enabled. Run up to 12 projects at a time.
+2. Keep the projects that have `artifactregistry`, `containerregistry`, `run`, `cloudfunctions` or `appengine` enabled (`gcloud services list --enabled`). Note whether `container` (GKE), `compute` (Compute Engine), `aiplatform` (Vertex AI) or `dataflow` is enabled. Run up to 12 projects at a time.
 3. In each project, collect:
    - Cloud Run services, then the revisions of each service with `--region` set to that service's region. Without `--region` the list fails. One name can exist in several regions, so key each service by region and name. Record the live revisions and their image digests. A revision with no digest uses an image by tag: count that tag's digest live.
    - Cloud Run jobs (`gcloud run jobs list`) and the image digests they use.
@@ -36,9 +36,9 @@ Done when every project is either checked or listed as one you could not read, w
 
 Show one table per project: what is unused, the count, the size, the date range, and what stays. Number every item you offer, so the user can answer with numbers, and link each project, service, function, repository and bucket to its page using [`CONSOLE-LINKS.md`](CONSOLE-LINKS.md). If the user named projects, warn that images used from unscanned projects were not checked. Then sort the findings into three groups.
 
-- **Clearly unused**: idle revisions, and images that nothing live uses, in projects without GKE or Compute Engine.
+- **Clearly unused**: idle revisions, and images that nothing live uses, in projects without GKE, Compute Engine, Vertex AI or Dataflow.
 - **Check first**:
-  - Any image in a project with GKE or Compute Engine enabled. Clusters, VMs and instance templates can run images, and they are not inspected.
+  - Any image in a project with GKE, Compute Engine, Vertex AI or Dataflow enabled. Clusters, VMs, instance templates, Vertex AI jobs and endpoints, and Flex Templates can run images, and they are not inspected.
   - Any repository or bucket that a 1st gen function in the same project may use, such as `gcf-artifacts` or a `gcr.io` path with `gcf` in it.
   - Any image whose path or tag turned up in the code search, with the file that names it.
   - Every old registry or build bucket, above all in a project that still runs a service, function or App Engine version deployed from a `gcr.io` image. The live image may sit in that bucket.
@@ -64,5 +64,5 @@ Run many deletes at once with a small helper script that takes one line of accou
 
 1. List every repository and bucket you touched again. Each must hold only its live images and kept rollbacks. Rerun step 3 for anything left over.
 2. Confirm each live revision still exists and is ready. Then read each live service's request logs since the deletes, and compare its `5xx` count with the same span before them.
-3. Tell the user what was deleted per project and roughly how much space was freed. Say what can still be recovered: images, revisions and services never, and each bucket until its soft delete duration ends. A restored bucket comes back empty, so give two commands for each: `gcloud storage restore gs://<bucket>#<generation>`, then `gcloud storage restore 'gs://<bucket>/**' --async`. Read the generation from `https://storage.googleapis.com/storage/v1/b?project=<proj>&softDeleted=true` with the header `Authorization: Bearer $(gcloud auth print-access-token)`. Then list what you left and why, including failed deletes and projects you could not read.
+3. Tell the user what was deleted per project and roughly how much space was freed. Say what can still be recovered: images, revisions and services never, and each bucket until its soft delete duration ends. A restored bucket comes back empty, so give two commands for each: `gcloud storage restore gs://<bucket>#<generation>`, then `gcloud storage restore 'gs://<bucket>/**' --async`. Read the generation from `https://storage.googleapis.com/storage/v1/b?project=<proj>&softDeleted=true` with the header `Authorization: Bearer $(gcloud auth print-access-token)`. Then list what you left and why, including failed deletes and projects you could not read. Move `ok.log` to the working folder as `gcloud-cleanup-<YYYYMMDD>.log` and give its path: it is the only record of each deleted item.
 4. Offer an Artifact Registry cleanup policy for the repositories the user deploys to often: `gcloud artifacts repositories set-cleanup-policies <repo> --location=<location> --policy=<this skill's folder>/cleanup-policy.json --no-dry-run`. It deletes versions older than 30 days and keeps the 5 newest of each package. First check that no live digest is older than 30 days and outside the 5 newest of its package. If one is, add a Keep rule with `packageNamePrefixes` for that package to the policy.

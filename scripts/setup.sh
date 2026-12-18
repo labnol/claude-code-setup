@@ -42,13 +42,14 @@ import json, os, sys
 path, ours_path = sys.argv[1], sys.argv[2]
 settings = json.load(open(path)) if os.path.exists(path) else {}
 ours = json.load(open(ours_path))
-MARK = "claude-skills/settings/hooks/"
+# The old folder name too, so a Mac set up before the rename loses its old hooks.
+MARKS = ("claude-code-setup/settings/hooks/", "claude-skills/settings/hooks/")
 # Hooks: drop the old copies of our hooks, keep any other hooks, then add ours.
 hooks = settings.setdefault("hooks", {})
 for event, groups in ours.get("hooks", {}).items():
     kept = []
     for group in hooks.get(event, []):
-        handlers = [h for h in group.get("hooks", []) if MARK not in h.get("command", "")]
+        handlers = [h for h in group.get("hooks", []) if not any(m in h.get("command", "") for m in MARKS)]
         if handlers:
             kept.append({**group, "hooks": handlers})
     hooks[event] = kept + groups

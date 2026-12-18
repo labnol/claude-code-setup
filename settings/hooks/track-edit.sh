@@ -11,7 +11,7 @@ agent="$(printf '%s' "$input" | jq -r '.agent_id // empty' | tr -cd 'A-Za-z0-9_-
 files="$(printf '%s' "$input" | bash "$(dirname "$0")/changed-files.sh" \
   | grep -E '\.(js|jsx|ts|tsx|mjs|cjs|mts|cts)$' | grep -vE '/(node_modules|dist|build)/')"
 [ -n "$files" ] || exit 0
-state="${TMPDIR:-/tmp}/claude-skills-edits"
+state="${TMPDIR:-/tmp}/claude-code-setup-edits"
 mkdir -p "$state" 2>/dev/null || exit 0
 printf '%s\n' "$files" >> "$state/$session.${agent:-main}"
 exit 0

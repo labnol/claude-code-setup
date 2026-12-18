@@ -89,7 +89,7 @@ expect "a type error in a file that Claude did not edit does not block" 0 "$(sto
 rm "$APP/src/legacy.ts"
 
 edit "$APP/README.md"; edit "$APP/node_modules/x/index.js"
-expect "other file types and node_modules are not recorded" 0 "$(ls "$TMPDIR/claude-skills-edits" 2>/dev/null | wc -l | tr -d ' ')"
+expect "other file types and node_modules are not recorded" 0 "$(ls "$TMPDIR/claude-code-setup-edits" 2>/dev/null | wc -l | tr -d ' ')"
 
 # A package with a typecheck script, an old ESLint config and Jest.
 OLD="$WORK/old"

@@ -18,7 +18,7 @@ input="$(cat)"
 session="$(printf '%s' "$input" | jq -r '.session_id // empty' | tr -cd 'A-Za-z0-9_-')"
 agent="$(printf '%s' "$input" | jq -r '.agent_id // empty' | tr -cd 'A-Za-z0-9_-')"
 [ -n "$session" ] || exit 0
-state="${TMPDIR:-/tmp}/claude-skills-edits"
+state="${TMPDIR:-/tmp}/claude-code-setup-edits"
 list="$state/$session.${agent:-main}"
 find "$state" -type f -mtime +7 -delete 2>/dev/null
 [ -s "$list" ] || exit 0

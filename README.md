@@ -1,4 +1,4 @@
-# claude-skills
+# claude-code-setup
 
 This repository gives everyone on the team the same Claude Code setup: skills, checks that run on their own, and safety rules.
 
@@ -7,9 +7,9 @@ This repository gives everyone on the team the same Claude Code setup: skills, c
 You need Claude Code, Git, Node, `jq` and the GitHub CLI (`gh`). The repository is private, so ask the owner for access first.
 
 ```sh
-gh repo clone labnol/claude-skills ~/code/oss/claude-skills
-~/code/oss/claude-skills/scripts/setup.sh
-~/code/oss/claude-skills/scripts/doctor.sh
+gh repo clone labnol/claude-code-setup ~/code/oss/claude-code-setup
+~/code/oss/claude-code-setup/scripts/setup.sh
+~/code/oss/claude-code-setup/scripts/doctor.sh
 ```
 
 Use exactly this folder: the checks look for their scripts there. Each line from `doctor.sh` must say `PASS`. Then restart Claude Code and type `/pstack:setup-pstack` once.
@@ -17,7 +17,7 @@ Use exactly this folder: the checks look for their scripts there. Each line from
 To get updates, run this every week or so:
 
 ```sh
-cd ~/code/oss/claude-skills && git pull && ./scripts/setup.sh
+cd ~/code/oss/claude-code-setup && git pull && ./scripts/setup.sh
 ```
 
 ## Every day

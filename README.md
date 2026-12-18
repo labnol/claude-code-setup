@@ -29,7 +29,7 @@ git pull && ./scripts/setup.sh
 
 ## What you get
 
-- **Skills for every step.** More than 50 Claude Code skills to plan, build, review and ship features, fix bugs, speed up slow code and clean up messy code. Six are our own. The rest come from Matt Pocock, Emil Kowalski, Vercel, Google, Jane Street and Anthropic.
+- **Skills for every step.** More than 50 Claude Code skills to plan, build, review and ship features, fix bugs, speed up slow code and clean up messy code. Six are my own. The rest come from Matt Pocock, Emil Kowalski, Vercel, Google, Jane Street and Anthropic.
 - **Checks before Claude says "done".** Hooks format each file that Claude edits. Before Claude ends its turn, they run the type check, ESLint and the related tests on those files. If a check fails, Claude must fix the code.
 - **Safety rules.** Claude cannot read `.env` files. It must ask before it deploys, publishes, force pushes, or edits lint, test or security rules config.
 - **A workflow you can follow.** [WORKFLOW.md](WORKFLOW.md) has a short recipe for each kind of task. Type `/guide` and what you want to do, and Claude tells you the next command.
@@ -49,13 +49,13 @@ Put a command at the start of your message.
 | Close a `claude -w` session after the merge | `/done` |
 | Anything else | `/guide` and what you want to do |
 
-[SKILLS.md](SKILLS.md) lists the skills that we wrote. Type `/skills` in Claude Code to see every skill you have.
+[SKILLS.md](SKILLS.md) lists the skills that I wrote. Type `/skills` in Claude Code to see every skill you have.
 
 ## What is inside
 
 | Folder or file | What it holds |
 |---|---|
-| `skills/` | The skills that we wrote |
+| `skills/` | The skills that I wrote |
 | `vendor/` | Skills copied from other repositories, as their authors wrote them. `update.sh` keeps them current. |
 | `settings/` | The hooks, permission rules, plugin list and MCP server list |
 | `scripts/` | `setup.sh`, `doctor.sh`, `update.sh` and `link.sh` |
@@ -91,4 +91,4 @@ Run `./scripts/doctor.sh`. It changes nothing. It prints `PASS` or `FAIL` for ea
 
 ## Credits and licence
 
-Our own files use the MIT licence in [LICENSE](LICENSE). The skills in `vendor/` keep the licences of their authors. [CREDITS.md](CREDITS.md) lists each source and its licence.
+My own files use the MIT licence in [LICENSE](LICENSE). The skills in `vendor/` keep the licences of their authors. [CREDITS.md](CREDITS.md) lists each source and its licence.

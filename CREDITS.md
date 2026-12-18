@@ -1,6 +1,6 @@
 # Credits
 
-The skills in `vendor/` are copied from other repositories. Each one keeps the licence of its source. The rest of the repository, including our own skills in `skills/`, uses the MIT licence in [LICENSE](LICENSE).
+The skills in `vendor/` are copied from other repositories. Each one keeps the licence of its source. The rest of the repository, including my own skills in `skills/`, uses the MIT licence in [LICENSE](LICENSE).
 
 `vendor/skill-lock.json` records the source path and version of each copied skill. The licence texts below were copied from each source on 2026-12-18. None of the copied skills has been changed.
 

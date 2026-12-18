@@ -1,6 +1,6 @@
-# Our skills
+# My skills
 
-These are the skills we wrote. Each one starts only when you type its command at the start of a message.
+These are the skills I wrote. Each one starts only when you type its command at the start of a message.
 
 | Command | What it does | When to use it |
 |---|---|---|

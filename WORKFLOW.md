@@ -1,4 +1,4 @@
-# How we work with Claude Code
+# How I work with Claude Code
 
 Find your task below and type the commands in order. Or type `/guide` and what you want to do, in any project. Claude reads this file and tells you the next step.
 
@@ -12,7 +12,7 @@ Before each task:
 
 Type `/setup-repo` once per repo. Claude shows you a plan. Then it sets up lint and format, tests, `CLAUDE.md`, `CODING_STANDARDS.md` and a verification skill, so that it can open your app and prove that a fix works. Claude can only be as good as the checks it can run.
 
-Our lint rules start as warnings. When the old code has no warnings for a rule, change `'warn'` to `'error'` in `eslint.config.js`.
+My lint rules start as warnings. When the old code has no warnings for a rule, change `'warn'` to `'error'` in `eslint.config.js`.
 
 Added or moved a page, or changed how login works? Run `/pstack:maintain-verification-skill`. It may open a PR with fixes.
 
@@ -30,7 +30,7 @@ Plan in one session. Build in the next one.
 6. Say "open a PR, wait for the checks, then merge".
 7. Did you start with `claude -w`? Type `/done`. Claude checks that everything is merged, deletes the worktree and its branches, and closes the session.
 
-For a new add-on, start from the team's starter template, `apps-script-starter`.
+For a new add-on, start from my [Apps Script starter template](https://github.com/labnol/apps-script-starter).
 
 ## Build a big feature
 
@@ -94,7 +94,7 @@ After a big feature, or a session with many mistakes, type `/retro`. Claude turn
 
 - Hard problem, or code you didn't write? Type `/effort high`.
 - Same fix failed three times? Press `Esc`, type `/clear`, and describe the problem again with what you learned.
-- Still stuck? Ask a teammate.
+- Still stuck? Ask another developer to look at it with you.
 
 ## What happens on its own
 

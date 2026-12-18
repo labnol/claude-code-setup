@@ -7,7 +7,7 @@ People read two files: `README.md` and `WORKFLOW.md`. Keep them short. Write the
 ## When you add, update, rename or remove a skill
 
 1. Put the skill folder in `skills/`, then run `./scripts/link.sh`. Installing with `npx skills` writes to `~/.agents/skills` and skips this repository, so copy the folder here instead.
-2. If the skill came from a GitHub repository, add or update its entry in `skill-lock.json`: `source`, `sourceUrl`, `skillPath`, `skillFolderHash` (the git tree hash of the skill folder) and `updatedAt`. `update.sh` reads these entries.
+2. If the skill came from a GitHub repository, add or update its entry in `skill-lock.json`: `source`, `sourceUrl`, `skillPath`, `skillFolderHash` (the git tree hash of the skill folder) and `updatedAt`. `update.sh` reads these entries. Add the skill to its source's row in `THIRD-PARTY-NOTICES.md`. For a new source, check that its licence allows copies, then add a row and the full licence text.
 3. Keep one skill for each job. When two skills do the same job, Claude picks one at random.
 4. If people should type the skill and Claude should not start it, add it to `skillOverrides` in `settings/claude-settings.json` as `user-invocable-only`. When you rename or remove a skill, change its entry there.
 5. If `WORKFLOW.md` names the skill, or the skill belongs in a recipe, update that file.

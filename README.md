@@ -52,3 +52,7 @@ Put new skills here, not in `~/.claude/skills`. A skill that is only there is on
 ## Something is wrong
 
 Run `./scripts/doctor.sh`. It changes nothing. It prints `PASS` or `FAIL` for each check and says how to fix a failure. If that doesn't help, open Claude Code in this folder and describe the problem.
+
+## Licence
+
+Our own files use the MIT licence in [LICENSE](LICENSE). The skills copied from other repositories keep their own licences. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists each source and its licence.

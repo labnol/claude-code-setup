@@ -24,6 +24,9 @@ done
 folders="$(for d in skills/*/; do [ -f "$d/SKILL.md" ] && basename "$d"; done | sort)"
 gone="$(comm -23 <(jq -r '.skills | keys[]' skill-lock.json | sort) <(echo "$folders"))"
 [ -z "$gone" ] || fail "skill-lock.json lists skills that have no folder: $(echo "$gone" | tr '\n' ' ')"
+for src in $(jq -r '.skills[].source' skill-lock.json | sort -u); do
+  grep -q "^| \[$src\]" THIRD-PARTY-NOTICES.md || fail "THIRD-PARTY-NOTICES.md has no row for $src, a source in skill-lock.json"
+done
 gone="$(comm -23 <(jq -r '.skillOverrides | keys[]' settings/claude-settings.json | sort) <(echo "$folders"))"
 [ -z "$gone" ] || fail "skillOverrides in settings/claude-settings.json lists skills that have no folder: $(echo "$gone" | tr '\n' ' ')"
 

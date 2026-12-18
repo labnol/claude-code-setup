@@ -33,9 +33,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/ask-emil/SKILL.md",
-      "skillFolderHash": "9c296e275fa3e737727b218fe58bae7fe35eff62",
+      "skillFolderHash": "224607f8abc3c5e44c844e71fa2f36112895ec65",
       "installedAt": "2026-11-27T10:03:08.000Z",
-      "updatedAt": "2026-12-15T19:34:39.000Z"
+      "updatedAt": "2026-12-18T07:15:23.000Z"
     },
     "ask-sonner": {
       "source": "emilkowalski/skills",
@@ -60,9 +60,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/break-ui/SKILL.md",
-      "skillFolderHash": "3791eb2be45d61b865244bba0991d4a0275ed9ce",
+      "skillFolderHash": "ca83e368b9f04d90409a3f01f341ffcd7f2f9a67",
       "installedAt": "2026-11-27T10:03:08.000Z",
-      "updatedAt": "2026-12-15T19:34:39.000Z"
+      "updatedAt": "2026-12-18T07:15:23.000Z"
     },
     "choreograph": {
       "source": "emilkowalski/skills",
@@ -222,9 +222,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
       "skillPath": "skills/improve-animations/SKILL.md",
-      "skillFolderHash": "f85410c8642b64e3d4d805c845e006a89f21eb9c",
+      "skillFolderHash": "bbde4a415c7f197726e5bf860b0ee25feb097e5a",
       "installedAt": "2026-11-27T10:03:08.000Z",
-      "updatedAt": "2026-12-15T19:34:39.000Z"
+      "updatedAt": "2026-12-18T07:15:23.000Z"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
@@ -344,10 +344,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "skillFolderHash": "c85acd4903824897834415e21a54643ca9b9c4c9",
+      "skillFolderHash": "0b4c5caae7759a359178e2958ee89643864ab5c1",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-04-29T08:14:18.285Z",
-      "updatedAt": "2026-12-15T19:34:39.000Z"
+      "updatedAt": "2026-12-18T07:15:23.000Z"
     },
     "socratic-tutor": {
       "source": "janestreet/agent_skills",
@@ -398,6 +398,15 @@
       "installedAt": "2026-04-29T08:14:18.288Z",
       "updatedAt": "2026-11-24T05:46:57.000Z"
     },
+    "ui-research": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/emilkowalski/skills.git",
+      "skillPath": "skills/ui-research/SKILL.md",
+      "skillFolderHash": "5075f4e42a3326773d7c147ac0fb5092351c7f80",
+      "installedAt": "2026-12-18T07:18:55.000Z",
+      "updatedAt": "2026-12-18T07:18:55.000Z"
+    },
     "vercel-react-best-practices": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
@@ -412,10 +421,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "skillFolderHash": "1ff04a2f61432554ac7cac676c0b01e682474dd6",
+      "skillFolderHash": "d1a09107256c675ba10ad0947ca14f348e68accd",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-24T05:52:51.000Z",
-      "updatedAt": "2026-12-12T17:29:05.000Z"
+      "updatedAt": "2026-12-18T07:15:23.000Z"
     },
     "webapp-testing": {
       "source": "anthropics/skills",

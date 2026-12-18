@@ -106,6 +106,7 @@
     "mobile-native": "user-invocable-only",
     "remove-animations": "user-invocable-only",
     "socratic-tutor": "user-invocable-only",
+    "ui-research": "user-invocable-only",
     "vercel-react-best-practices": "user-invocable-only",
     "webapp-testing": "user-invocable-only"
   },

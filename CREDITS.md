@@ -8,7 +8,7 @@ The skills in `vendor/` are copied from other repositories. Each one keeps the l
 |---|---|---|
 | [anthropics/skills](https://github.com/anthropics/skills) | `webapp-testing` | Apache 2.0 |
 | [DannyMac180/skills](https://github.com/DannyMac180/skills) | `be-delusional` | MIT |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animate`, `animation-performance`, `animation-vocabulary`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `remove-animations`, `review-animations` | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animate`, `animation-performance`, `animation-vocabulary`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `remove-animations`, `review-animations`, `ui-research` | MIT |
 | [firebase/agent-skills](https://github.com/firebase/agent-skills) | `firebase-security-rules-auditor` | Apache 2.0 |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | `modern-web-guidance` | Apache 2.0 |
 | [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | `socratic-tutor` | MIT |
@@ -74,7 +74,7 @@ SOFTWARE.
 
 ### emilkowalski/skills
 
-Skills: `animate`, `animation-performance`, `animation-vocabulary`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `remove-animations`, `review-animations`
+Skills: `animate`, `animation-performance`, `animation-vocabulary`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `remove-animations`, `review-animations`, `ui-research`
 
 ```text
 MIT License

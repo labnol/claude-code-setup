@@ -5,3 +5,5 @@ agent-skills@addy-agent-skills
 mattpocock-skills@claude-plugins-official
 # code-simplifier overlaps the built-in /simplify and brings its own style rules.
 code-simplifier@claude-plugins-official
+# form-creator (Jotform, synced from claude.ai) has the same create-form and edit-form skills as forms-studio.
+form-creator@synced

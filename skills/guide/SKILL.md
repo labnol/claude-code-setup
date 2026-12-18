@@ -9,7 +9,7 @@ The user wants to: $ARGUMENTS
 
 Read `~/code/oss/claude-skills/WORKFLOW.md` in full and match the task to one recipe. If the task is empty, or two recipes fit equally, ask one question to choose.
 
-Then run `grep '^description:' ~/code/oss/claude-skills/skills/*/SKILL.md`. The folder name in each path is the skill's name. Look for a specialist skill that fits the task better than the recipe's plain step, such as `gestures` for a swipe. Claude cannot see many of these, so the user must type them. When no recipe and no skill fits, say so plainly.
+Then run `grep '^description:' ~/code/oss/claude-skills/skills/*/SKILL.md ~/code/oss/claude-skills/vendor/*/SKILL.md`. The folder name in each path is the skill's name. Look for a specialist skill that fits the task better than the recipe's plain step, such as `gestures` for a swipe. Claude cannot see many of these, so the user must type them. When no recipe and no skill fits, say so plainly.
 
 Reply with:
 

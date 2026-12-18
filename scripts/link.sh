@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Link every skill in this repo into ~/.claude/skills.
+# Link every skill in skills/ and vendor/ into ~/.claude/skills.
 # Safe to re-run. An existing real folder with the same name is moved to a backup first.
 # Links into this repo whose skill was deleted are removed.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$HOME/.claude/skills"
 mkdir -p "$DEST"
-for dir in "$REPO"/skills/*/; do
+for dir in "$REPO"/skills/*/ "$REPO"/vendor/*/; do
   name="$(basename "$dir")"
   [ -f "$dir/SKILL.md" ] || continue
   target="$DEST/$name"
@@ -17,7 +17,7 @@ for dir in "$REPO"/skills/*/; do
     mv "$target" "$DEST.bak/$name.$(date +%s)"
     echo "backed up existing $name to $DEST.bak/"
   fi
-  ln -s "$REPO/skills/$name" "$target"
+  ln -s "${dir%/}" "$target"
   echo "linked $name"
 done
 for link in "$DEST"/*; do

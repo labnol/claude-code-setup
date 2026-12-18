@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Compare each skill in skill-lock.json with its upstream repository.
+# Compare each skill in vendor/skill-lock.json with its upstream repository.
 #   ./scripts/update.sh          show what changed, change nothing
-#   ./scripts/update.sh --apply  copy the changed skills and update skill-lock.json
+#   ./scripts/update.sh --apply  copy the changed skills into vendor/ and update vendor/skill-lock.json
 # Review the diff before you commit. An update can rename skills or make
 # them call new skills.
 set -euo pipefail
@@ -12,7 +12,7 @@ trap 'rm -rf "$TMP"' EXIT
 python3 - "$REPO" "$TMP" "$APPLY" <<'PY'
 import json, os, subprocess, sys, datetime
 repo, tmp, apply = sys.argv[1], sys.argv[2], sys.argv[3] == "--apply"
-lock_path = os.path.join(repo, "skill-lock.json")
+lock_path = os.path.join(repo, "vendor", "skill-lock.json")
 lock = json.load(open(lock_path))
 now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 clones = {}
@@ -24,7 +24,7 @@ for name, e in sorted(lock["skills"].items()):
         subprocess.run(["git", "clone", "-q", "--depth", "1", e["sourceUrl"], dest], check=True)
         clones[src] = dest
     up = os.path.join(clones[src], os.path.dirname(e["skillPath"]))
-    local = os.path.join(repo, "skills", name)
+    local = os.path.join(repo, "vendor", name)
     if not os.path.isdir(up):
         print(f"GONE     {name}: {src} no longer has {e['skillPath']}. Check its changelog for a rename.")
         continue

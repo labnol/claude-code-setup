@@ -33,7 +33,7 @@ Put a command at the start of your message.
 | Close a `claude -w` session after the merge | `/done` |
 | Anything else | `/guide` and what you want to do |
 
-`/guide` reads [WORKFLOW.md](WORKFLOW.md) and tells you the next step. That file has a short recipe for each kind of task. Type `/skills` to see every skill you have.
+`/guide` reads [WORKFLOW.md](WORKFLOW.md) and tells you the next step. That file has a short recipe for each kind of task. [SKILLS.md](SKILLS.md) lists the skills that we wrote. Type `/skills` to see every skill you have.
 
 ## Safety rules
 
@@ -55,4 +55,4 @@ Run `./scripts/doctor.sh`. It changes nothing. It prints `PASS` or `FAIL` for ea
 
 ## Licence
 
-Our own files use the MIT licence in [LICENSE](LICENSE). The skills copied from other repositories keep their own licences. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists each source and its licence.
+Our own files use the MIT licence in [LICENSE](LICENSE). The skills in `vendor/` come from other repositories and keep their own licences. [CREDITS.md](CREDITS.md) lists each source and its licence.

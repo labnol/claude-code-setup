@@ -1,8 +1,8 @@
-# Third-party notices
+# Credits
 
-This repository copies skills from other repositories. Each copied skill keeps the licence of its source. The rest of the repository uses the MIT licence in [LICENSE](LICENSE).
+The skills in `vendor/` are copied from other repositories. Each one keeps the licence of its source. The rest of the repository, including our own skills in `skills/`, uses the MIT licence in [LICENSE](LICENSE).
 
-`skill-lock.json` records the source path and version of each copied skill. The licence texts below were copied from each source on 2026-12-18. None of the copied skills has been changed.
+`vendor/skill-lock.json` records the source path and version of each copied skill. The licence texts below were copied from each source on 2026-12-18. None of the copied skills has been changed.
 
 | Source | Skills | Licence |
 |---|---|---|
@@ -213,7 +213,7 @@ These sources use the Apache License, Version 2.0. Their full text follows this 
 
 - **GoogleChrome/modern-web-guidance:** `modern-web-guidance`. Its licence file names no copyright owner.
 - **firebase/agent-skills:** `firebase-security-rules-auditor`. Its licence file names no copyright owner. The skill's front matter names Google LLC as its author.
-- **anthropics/skills:** `webapp-testing`. Copyright 2026 Anthropic, PBC. The skill folder keeps its own copy of the licence in `skills/webapp-testing/LICENSE.txt`.
+- **anthropics/skills:** `webapp-testing`. Copyright 2026 Anthropic, PBC. The skill folder keeps its own copy of the licence in `vendor/webapp-testing/LICENSE.txt`.
 
 ```text
 Apache License

@@ -1,13 +1,13 @@
 # Agent instructions
 
-This repository holds the team's Claude Code setup. Each folder in `skills/` is one skill. `scripts/setup.sh` applies everything to a Mac, and `scripts/doctor.sh` checks a Mac. Each script and hook says what it does in its header comment.
+This repository holds the team's Claude Code setup. Each folder in `skills/` or `vendor/` is one skill. `skills/` holds our own skills. `vendor/` holds the skills copied from other repositories, exactly as upstream has them. `scripts/setup.sh` applies everything to a Mac, and `scripts/doctor.sh` checks a Mac. Each script and hook says what it does in its header comment.
 
-People read two files: `README.md` and `WORKFLOW.md`. Keep them short. Write them in plain English: short sentences, active voice, no semicolons and no dashes.
+People read three files: `README.md`, `WORKFLOW.md` and `SKILLS.md`. Keep them short. Write them in plain English: short sentences, active voice, no semicolons and no dashes.
 
 ## When you add, update, rename or remove a skill
 
-1. Put the skill folder in `skills/`, then run `./scripts/link.sh`. Installing with `npx skills` writes to `~/.agents/skills` and skips this repository, so copy the folder here instead.
-2. If the skill came from a GitHub repository, add or update its entry in `skill-lock.json`: `source`, `sourceUrl`, `skillPath`, `skillFolderHash` (the git tree hash of the skill folder) and `updatedAt`. `update.sh` reads these entries. Add the skill to its source's row in `THIRD-PARTY-NOTICES.md`. For a new source, check that its licence allows copies, then add a row and the full licence text.
+1. Put our own skill in `skills/` and a copied skill in `vendor/`, then run `./scripts/link.sh`. For our own skill, add a row to the table in `SKILLS.md`. Installing with `npx skills` writes to `~/.agents/skills` and skips this repository, so copy the folder here instead.
+2. Keep the files in `vendor/` as upstream has them: `update.sh --apply` replaces the whole folder. For a copied skill, add or update its entry in `vendor/skill-lock.json`: `source`, `sourceUrl`, `skillPath`, `skillFolderHash` (the git tree hash of the skill folder) and `updatedAt`. `update.sh` reads these entries. Add the skill to its source's row in `CREDITS.md`. For a new source, check that its licence allows copies, then add a row and the full licence text.
 3. Keep one skill for each job. When two skills do the same job, Claude picks one at random.
 4. If people should type the skill and Claude should not start it, add it to `skillOverrides` in `settings/claude-settings.json` as `user-invocable-only`. When you rename or remove a skill, change its entry there.
 5. If `WORKFLOW.md` names the skill, or the skill belongs in a recipe, update that file.

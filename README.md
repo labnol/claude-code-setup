@@ -1,8 +1,8 @@
 # Claude Code Setup for JavaScript Developers
 
-A complete setup for [Claude Code](https://code.claude.com/docs), the AI coding agent from Anthropic. One script installs skills, hooks, safety rules and plugins on your Mac. A short workflow then tells you which command to type for each task.
+My Claude Code setup for JavaScript development (Node, React, and Google Apps Script). It includes my recommended skills, [custom commands](SKILLS.md), safety rules, and the [AI coding workflow](WORKFLOW.md) I use every day.
 
-It is built for JavaScript developers who work with Node, React and Google Apps Script. Fork it and make it your own.
+Run one script to install it on your Mac, or fork it and make it your own.
 
 ## Quick start
 

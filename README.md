@@ -4,15 +4,6 @@ A complete setup for [Claude Code](https://code.claude.com/docs), the AI coding 
 
 It is built for JavaScript developers who work with Node, React and Google Apps Script. Fork it and make it your own.
 
-## What you get
-
-- **Skills for every step.** More than 50 Claude Code skills to plan, build, review and ship features, fix bugs, speed up slow code and clean up messy code. Six are our own. The rest come from Matt Pocock, Emil Kowalski, Vercel, Google, Jane Street and Anthropic.
-- **Checks before Claude says "done".** Hooks format each file that Claude edits. Before Claude ends its turn, they run the type check, ESLint and the related tests on those files. If a check fails, Claude must fix the code.
-- **Safety rules.** Claude cannot read `.env` files. It must ask before it deploys, publishes, force pushes, or edits lint, test or security rules config.
-- **A workflow you can follow.** [WORKFLOW.md](WORKFLOW.md) has a short recipe for each kind of task. Type `/guide` and what you want to do, and Claude tells you the next command.
-- **Smaller sessions.** Skills you rarely use are hidden from Claude, so they take no room in its context. You can still type them.
-- **A health check.** `doctor.sh` checks your Mac and tells you how to fix each problem.
-
 ## Quick start
 
 You need macOS, Claude Code, Git, Node, Python 3, `jq` and the GitHub CLI (`gh`). Clone the repository into any folder, then run the setup:
@@ -35,6 +26,15 @@ To get updates, run this in the folder every week or so:
 ```sh
 git pull && ./scripts/setup.sh
 ```
+
+## What you get
+
+- **Skills for every step.** More than 50 Claude Code skills to plan, build, review and ship features, fix bugs, speed up slow code and clean up messy code. Six are our own. The rest come from Matt Pocock, Emil Kowalski, Vercel, Google, Jane Street and Anthropic.
+- **Checks before Claude says "done".** Hooks format each file that Claude edits. Before Claude ends its turn, they run the type check, ESLint and the related tests on those files. If a check fails, Claude must fix the code.
+- **Safety rules.** Claude cannot read `.env` files. It must ask before it deploys, publishes, force pushes, or edits lint, test or security rules config.
+- **A workflow you can follow.** [WORKFLOW.md](WORKFLOW.md) has a short recipe for each kind of task. Type `/guide` and what you want to do, and Claude tells you the next command.
+- **Smaller sessions.** Skills you rarely use are hidden from Claude, so they take no room in its context. You can still type them.
+- **A health check.** `doctor.sh` checks your Mac and tells you how to fix each problem.
 
 ## Everyday commands
 

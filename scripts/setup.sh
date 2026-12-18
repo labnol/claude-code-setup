@@ -37,19 +37,26 @@ PY
 echo "status line set"
 
 echo "== Hooks, permissions and skill visibility"
-python3 - "$CLAUDE/settings.json" "$REPO/settings/claude-settings.json" <<'PY'
+python3 - "$CLAUDE/settings.json" "$REPO/settings/claude-settings.json" "$REPO" <<'PY'
 import json, os, sys
-path, ours_path = sys.argv[1], sys.argv[2]
+path, ours_path, repo = sys.argv[1], sys.argv[2], sys.argv[3]
 settings = json.load(open(path)) if os.path.exists(path) else {}
 ours = json.load(open(ours_path))
-# The old folder name too, so a Mac set up before the rename loses its old hooks.
-MARKS = ("claude-code-setup/settings/hooks/", "claude-skills/settings/hooks/")
+# Our hooks run from wherever this repository is, so put its path into each command.
+# A hook that runs one of our scripts from any folder is an old copy of ours.
+scripts = set()
+for groups in ours.get("hooks", {}).values():
+    for group in groups:
+        for h in group["hooks"]:
+            h["command"] = h["command"].replace("{repo}", repo)
+            scripts.add(h["command"].split("/settings/hooks/")[1].strip('"'))
+is_ours = lambda cmd: any(f"/settings/hooks/{s}" in cmd for s in scripts)
 # Hooks: drop the old copies of our hooks, keep any other hooks, then add ours.
 hooks = settings.setdefault("hooks", {})
 for event, groups in ours.get("hooks", {}).items():
     kept = []
     for group in hooks.get(event, []):
-        handlers = [h for h in group.get("hooks", []) if not any(m in h.get("command", "") for m in MARKS)]
+        handlers = [h for h in group.get("hooks", []) if not is_ours(h.get("command", ""))]
         if handlers:
             kept.append({**group, "hooks": handlers})
     hooks[event] = kept + groups

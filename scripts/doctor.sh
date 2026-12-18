@@ -39,7 +39,7 @@ old=""
   && pass "status line links to this repository" || fail "status line does not link to this repository" "./scripts/setup.sh"
 
 if [ -f "$SETTINGS" ]; then
-  want="$(jq -r '.hooks | to_entries[] | .key as $e | .value[].hooks[].command | "\($e)\t\(.)"' "$REPO/settings/claude-settings.json")"
+  want="$(jq -r --arg repo "$REPO" '.hooks | to_entries[] | .key as $e | .value[].hooks[].command | gsub("\\{repo\\}"; $repo) | "\($e)\t\(.)"' "$REPO/settings/claude-settings.json")"
   have="$(jq -r '.hooks // {} | to_entries[] | .key as $e | .value[].hooks[].command | "\($e)\t\(.)"' "$SETTINGS")"
   lost="$(comm -23 <(echo "$want" | sort -u) <(echo "$have" | sort -u))"
   [ -z "$lost" ] && pass "hooks are set" || fail "hooks not set: $(echo "$lost" | tr '\t\n' ' ;')" "./scripts/setup.sh"
@@ -62,10 +62,6 @@ fi
 for script in "$REPO"/settings/hooks/*.sh; do
   [ -x "$script" ] || fail "$(basename "$script") is not executable" "chmod +x $script"
 done
-case "$REPO" in
-  "$HOME/code/oss/claude-code-setup") pass "repository is at ~/code/oss/claude-code-setup" ;;
-  *) fail "repository is at $REPO" "move it to ~/code/oss/claude-code-setup: the hooks look for their scripts there" ;;
-esac
 
 command -v typescript-language-server >/dev/null && pass "typescript-language-server is installed" \
   || fail "typescript-language-server is not installed" "npm install -g typescript-language-server typescript"

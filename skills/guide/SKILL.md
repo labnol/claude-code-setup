@@ -7,9 +7,13 @@ disable-model-invocation: true
 
 The user wants to: $ARGUMENTS
 
-Read `~/code/oss/claude-code-setup/WORKFLOW.md` in full and match the task to one recipe. If the task is empty, or two recipes fit equally, ask one question to choose.
+The workflow:
 
-Then run `grep '^description:' ~/code/oss/claude-code-setup/skills/*/SKILL.md ~/code/oss/claude-code-setup/vendor/*/SKILL.md`. The folder name in each path is the skill's name. Look for a specialist skill that fits the task better than the recipe's plain step, such as `gestures` for a swipe. Claude cannot see many of these, so the user must type them. When no recipe and no skill fits, say so plainly.
+!`cat "${CLAUDE_SKILL_DIR}/../../WORKFLOW.md"`
+
+Match the task to one recipe in the workflow above. If the task is empty, or two recipes fit equally, ask one question to choose.
+
+Then run `grep '^description:' ~/.claude/skills/*/SKILL.md`. The folder name in each path is the skill's name. Look for a specialist skill that fits the task better than the recipe's plain step, such as `gestures` for a swipe. Claude cannot see many of these, so the user must type them. When no recipe and no skill fits, say so plainly.
 
 Reply with:
 
@@ -19,4 +23,4 @@ Reply with:
 
 Explain a term from the recipe in one sentence when the user asks what it means.
 
-Done when the user can take the next step without opening the file.
+Done when the user can take the next step without opening the workflow.

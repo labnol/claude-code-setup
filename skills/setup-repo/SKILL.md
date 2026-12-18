@@ -28,7 +28,7 @@ Run `npm install` in each folder that has no `node_modules`. Done when each fold
 For each folder:
 
 1. Install `@labnol/js-config`. Then read `node_modules/@labnol/js-config/README.md` and follow it for this kind: the extra React packages, the `.npmrc` line, the Prettier line in `package.json`, and the packages to remove from `devDependencies`.
-2. Copy `~/code/oss/claude-code-setup/templates/eslint/<kind>.js` to `eslint.config.js`. In the `except` list, change the folder name to the name of this folder. Match the `files` and `ignores` globs to the real layout: where the feature code, the hooks and the API client live.
+2. Run `cp "${CLAUDE_SKILL_DIR}/../../templates/eslint/<kind>.js" eslint.config.js`. Copy with `cp`: the `..` in this path works only in the shell, because the skill folder is a link. In the `except` list, change the folder name to the name of this folder. Match the `files` and `ignores` globs to the real layout: where the feature code, the hooks and the API client live.
 3. If the folder had its own ESLint or Prettier config, show the user the rules that the old config had and the new one lacks. Keep the ones they want as overrides after the preset. Then delete the old config.
 4. Add the scripts `"lint": "eslint ."` and `"format": "prettier --write ."` if they are missing.
 5. Run `npx eslint .` and report the count of errors and warnings for each rule.
@@ -48,7 +48,7 @@ Done when `npm test` passes in each folder.
 ## 5. Project docs
 
 1. `CLAUDE.md`: if there is none, run the `init` skill. Keep it short: how to run, test and deploy, and what a new session cannot find by looking.
-2. `CODING_STANDARDS.md`: if there is none, copy `~/code/oss/claude-code-setup/templates/CODING_STANDARDS.md` to the repository root. Delete the sections that do not fit this repository.
+2. `CODING_STANDARDS.md`: if there is none, run `cp "${CLAUDE_SKILL_DIR}/../../templates/CODING_STANDARDS.md" .` in the repository root. Delete the sections that do not fit this repository.
 3. Run the `setup-matt-pocock-skills` skill. Recommend "local markdown" when the repository has an `issues.md`.
 
 Done when the three exist and `CLAUDE.md` names `CODING_STANDARDS.md`.

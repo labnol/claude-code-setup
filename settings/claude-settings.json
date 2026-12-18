@@ -6,12 +6,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/code/oss/claude-code-setup/settings/hooks/track-edit.sh",
+            "command": "bash \"{repo}/settings/hooks/track-edit.sh\"",
             "timeout": 10
           },
           {
             "type": "command",
-            "command": "bash ~/code/oss/claude-code-setup/settings/hooks/format-on-edit.sh",
+            "command": "bash \"{repo}/settings/hooks/format-on-edit.sh\"",
             "timeout": 30
           }
         ]
@@ -22,7 +22,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/code/oss/claude-code-setup/settings/hooks/check-on-stop.sh",
+            "command": "bash \"{repo}/settings/hooks/check-on-stop.sh\"",
             "timeout": 300
           }
         ]
@@ -33,7 +33,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/code/oss/claude-code-setup/settings/hooks/check-on-stop.sh",
+            "command": "bash \"{repo}/settings/hooks/check-on-stop.sh\"",
             "timeout": 300
           }
         ]

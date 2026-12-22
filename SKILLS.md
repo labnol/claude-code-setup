@@ -1,6 +1,6 @@
 # My skills
 
-These are the skills I wrote. Each one starts only when you type its command at the start of a message.
+These are the skills I wrote. Most start only when you type their command at the start of a message. `/writing-voice` also loads on its own when you write or edit blog posts, essays, tutorials and product guides.
 
 | Command | What it does | When to use it |
 |---|---|---|
@@ -10,5 +10,6 @@ These are the skills I wrote. Each one starts only when you type its command at 
 | `/open-pr` | Takes your uncommitted work to a pull request. It makes a branch, commits, runs the lint, test and build scripts, pushes and opens the PR. It does not merge. | You finished a change and want a PR to review before the merge. |
 | `/review-issues` | Reviews code for logic bugs, security problems, slow code and edge cases. It writes the findings to `issues.md`. | You want a list of problems to fix later. Add a folder name. |
 | `/setup-repo` | Prepares a JavaScript repository: lint and format with `@labnol/js-config`, Vitest, `CLAUDE.md`, `CODING_STANDARDS.md` and a verification skill. It asks first and skips what is already there. | Once per repository, before the first task. |
+| `/writing-voice` | Writes or edits blog posts, essays, tutorials and product guides in Amit's voice. Skips READMEs, ADRs, PRs and code comments. | You write or rewrite user-facing articles or help pages. |
 
 The skills in `vendor/` come from other repositories. `vendor/skill-lock.json` says where each one came from. Type `/skills` in Claude Code to see every skill you have.

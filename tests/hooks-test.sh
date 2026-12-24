@@ -88,7 +88,7 @@ echo 'TYPE_BAD' > "$APP/src/legacy.ts"; edit "$APP/src/a.ts"
 expect "a type error in a file that Claude did not edit does not block" 0 "$(stop)"
 rm "$APP/src/legacy.ts"
 
-edit "$APP/README.md"; edit "$APP/node_modules/x/index.js"
+edit "$APP/notes.txt"; edit "$APP/node_modules/x/index.js"
 expect "other file types and node_modules are not recorded" 0 "$(ls "$TMPDIR/claude-code-setup-edits" 2>/dev/null | wc -l | tr -d ' ')"
 
 # A package with a typecheck script, an old ESLint config and Jest.
@@ -165,6 +165,19 @@ echo 'ok' > "$OLD/src/t.js"
 : > "$OLD/calls.log"
 shell format-on-edit.sh "$OLD" "true"
 expect "a file that a shell command wrote is formatted" 1 "$(grep -c '^prettier --write.*src/t.js' "$OLD/calls.log")"
+
+# A package with a lint:docs script checks edited Markdown files without running JS tools.
+if command -v npm >/dev/null; then
+  DOCS="$WORK/docs-pkg"
+  mkdir -p "$DOCS/docs" "$DOCS/node_modules"
+  echo '{"scripts":{"lint:docs":"echo lint-docs >> calls.log; ! grep -rq DOC_BAD docs"}}' > "$DOCS/package.json"
+  fake "$DOCS" eslint NEVER args
+  echo 'DOC_BAD' > "$DOCS/docs/guide.mdx"; edit "$DOCS/docs/guide.mdx"
+  expect "a failing lint:docs script blocks on edited Markdown" 2 "$(stop)"
+  expect "editing Markdown does not run eslint" 0 "$(grep -c '^eslint' "$DOCS/calls.log")"
+  echo 'ok' > "$DOCS/docs/guide.mdx"
+  expect "lint:docs passes after the fix" 0 "$(stop)"
+fi
 
 # A package without node_modules is skipped.
 BARE="$WORK/bare"

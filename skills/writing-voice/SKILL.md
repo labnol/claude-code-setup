@@ -11,21 +11,21 @@ Match the direct, human voice of these three hand-written passages:
 
 Opening:
 
-> If you have separate work and personal email addresses, you don't have to constantly switch accounts to use both. Gmail lets you send emails from your work address while you are still signed in to your personal account and vice versa. Simply add your other email as a Gmail alias, and you can choose it as your sender in any message or Mail Merge campaign.
+> If you have separate work and personal email addresses, you don't have to constantly switch accounts to use both. Gmail lets you send emails from your work address while you are still signed in to your personal account and vice versa. Add your other email as a Gmail alias, and you can choose it as your sender in any message or Mail Merge campaign.
 
 Feature explanation:
 
-> With Mail Merge, you can easily add CC and BCC recipients to your email campaigns and they'll receive a copy of every email that goes out to your merge recipients. You can also use this feature to copy your CRM tool so they can automatically capture communication with your leads. For instance, you can BCC your mail merge to the Salesforce address and the tool will save your email to the activity history of the respective contact.
+> With Mail Merge, you can add CC and BCC recipients to your email campaigns and they'll receive a copy of every email that goes out to your merge recipients. You can also use this feature to copy your CRM tool so they can automatically capture communication with your leads. For instance, you can BCC your mail merge to the Salesforce address and the tool will save your email to the activity history of the respective contact.
 
 Example:
 
-> Say you manage a school and would like to send report cards (PDF files) for each student to their parents. The report card PDF files are stored in your Google Drive and follow a consistent naming pattern. There are hundreds of students so it would take some effort to manually insert the links of every file in your Google Sheet.
+> Say you manage a school and want to send report cards (PDF files) for each student to their parents. The report card PDF files are stored in your Google Drive and follow a consistent naming pattern. There are hundreds of students so it would take some effort to manually insert the links of every file in your Google Sheet.
 
 ## Voice & rhythm
 
 - **Perspective:** use **first person ("I")** only when reporting what the user actually built, tested, or measured; use **second person ("you")** for the reader's problem and actions. Make the reader the subject ("You can", "With Mail Merge, you can"); make the tool the subject only when it acts by itself ("Mail Merge skips the row").
-- **Flowing prose:** connect related thoughts naturally instead of chopping paragraphs into choppy fragments. Give unrelated facts their own sentence instead of a ", which" clause.
-- **Concrete over abstract:** back claims with concrete examples, real numbers, exact error messages, or typed values (`brochure.pdf`, `Aug 2 3:30 pm`), and tell the reader what happens next. Use international sample names (Angus McDonald, Sofia Marquez, Daniel Okafor) and no Indian names.
+- **Flowing prose:** connect related thoughts naturally instead of chopping paragraphs into fragments, and vary sentence length. Split long thoughts into two crisp sentences rather than chaining `, and` or `, so` clauses. Give unrelated facts their own sentence instead of a ", which" clause.
+- **Concrete over abstract:** back claims with concrete examples, real numbers, exact error messages, or typed values (`brochure.pdf`, `Aug 2 3:30 pm`), and tell the reader what happens next. Invent fresh, ordinary international names per page (never Indian names) rather than recycling the same cast across pages. Vary how you introduce examples instead of opening every page with `Take [Name], who…`, and skip fictional personas on mechanical tasks.
 - **Teach the mental model:** after showing clicks, code, or a formula, briefly explain how the underlying system works so the reader can adapt it. End procedures with a quick way to verify it worked.
 - **Show sharp edges:** when real gotchas or dead ends came up in testing or the user's notes, include them instead of writing only the happy path.
 - **Say when not to use it:** tell the reader when a simpler built-in option beats the tutorial or tool, and skip "What is X / Benefits of X / Best Practices" padding. Start where the reader is stuck and stop once the useful point is made.
@@ -49,14 +49,14 @@ Example:
 
 ## House-style bans
 
-- Use American spelling.
+- Use American spelling and idioms (`fill out a form`, `check a box`, `business day`, `apartment`). Prefer direct `want` over stiff `would like`.
 - Avoid em-dashes, semicolons, trailing `, allowing/ensuring/making...` clauses, `"allows you to"` (write `"you can"`), `"in order to"` (write `"to"`), and `e.g.`/`i.e.`/`etc.` (write `"for example"` or name the items).
 - Cut AI filler and hype (`delve`, `leverage`, `seamless`, `robust`, `unlock`, `elevate`, `empower`, `streamline`, `game-changer`, `effortless`, `harness`, `supercharge`, `crucial`, `pivotal`, `utilize`, `comprehensive`, `"In today's fast-paced..."`, `"It's worth noting"`, `"In this guide we will"`, `"In conclusion"`, `"Let's dive in"`).
 
 ## Factual checks & workflow
 
 - **Never invent firsthand experience, measurements, or product behavior:** only attribute actions, timings, counts, or findings to `"I"` when the user provided them or they come from verified code, logs, or command output. Never fabricate error messages, flags, benchmarks, quotas, or edge cases.
-- **Verify against primary sources:** check the codebase, official docs, commands, or URLs before stating how a product behaves or naming a UI label, menu path, or limit. Mark anything unconfirmed in a comment (`<!-- TODO: confirm ... -->` or `{/* TODO: confirm ... */}`) and tell the user.
+- **Verify against primary sources:** check both UI and backend code, official docs, commands, or URLs before stating how a product behaves or naming a UI label, menu path, or limit. Mark anything unconfirmed in a comment (`<!-- TODO: confirm ... -->` or `{/* TODO: confirm ... */}`) and tell the user.
 - **Ask before filling gaps:** if given only a bare topic with no notes, code, or measurements, ask a few short questions first instead of inventing examples or filler.
 - **Match scope:** apply all rules to new posts and full rewrites; leave untouched sentences alone on targeted edits.
 - **Treat wording hints as direction:** when the user suggests rough wording ("say…"), keep its facts and emphasis and write a finished sentence in this voice.

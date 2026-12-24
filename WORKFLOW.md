@@ -116,4 +116,4 @@ After a big feature, or a session with many mistakes, type `/retro`. Claude turn
 
 ## pstack
 
-pstack has about 60 skills. Use only the ones that this page names, plus `/pstack:technical-writing` when you write docs or a PR description. Leave `/pstack:poteto-mode` alone: the skills above do the same jobs.
+pstack has about 60 skills. Use only the ones that this page names. Use `/writing-voice` for user-facing docs and `/pr` for PR descriptions, and leave `/pstack:poteto-mode` alone because the skills above do the same jobs.

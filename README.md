@@ -73,7 +73,7 @@ Put a command at the start of your message.
 
 ## Make it your own
 
-Fork the repository, then clone your fork instead. To change it, open Claude Code in the folder and ask. For example, say "install the X skill", "turn off the Y plugin", "show the animate skill to Claude again" or "check for skill updates". Claude follows the rules in [AGENTS.md](AGENTS.md), runs the checks and commits the change.
+Fork the repository, then clone your fork instead. To change it, open Claude Code in the folder and ask. For example, say "install the X skill", "turn off the Y plugin", "show the gestures skill to Claude again" or "check for skill updates". Claude follows the rules in [AGENTS.md](AGENTS.md), runs the checks and commits the change.
 
 Put new skills in this repository, not in `~/.claude/skills`. A skill that lives only there is on one Mac only.
 

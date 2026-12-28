@@ -101,7 +101,6 @@
     "firebase-security-rules-auditor": "user-invocable-only",
     "fix-layout-shift": "user-invocable-only",
     "gestures": "user-invocable-only",
-    "improve-animations": "user-invocable-only",
     "mobile-native": "user-invocable-only",
     "socratic-tutor": "user-invocable-only",
     "ui-research": "user-invocable-only",

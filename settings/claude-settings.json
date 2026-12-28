@@ -93,6 +93,7 @@
   },
   "skillOverrides": {
     "animation-vocabulary": "user-invocable-only",
+    "apple-design": "user-invocable-only",
     "ask-sonner": "user-invocable-only",
     "be-delusional": "user-invocable-only",
     "break-ui": "user-invocable-only",

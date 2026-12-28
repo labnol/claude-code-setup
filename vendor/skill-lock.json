@@ -10,6 +10,15 @@
       "installedAt": "2026-11-27T10:03:08.000Z",
       "updatedAt": "2026-12-28T08:27:26.000Z"
     },
+    "apple-design": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/emilkowalski/skills.git",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "skillFolderHash": "1827ebcbc388c42c40c532af39907bf4cfa70b34",
+      "installedAt": "2026-12-28T11:57:15.000Z",
+      "updatedAt": "2026-12-28T11:57:15.000Z"
+    },
     "ask-emil": {
       "source": "emilkowalski/skills",
       "sourceType": "github",

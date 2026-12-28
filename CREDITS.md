@@ -8,7 +8,7 @@ The skills in `vendor/` are copied from other repositories. Each one keeps the l
 |---|---|---|
 | [anthropics/skills](https://github.com/anthropics/skills) | `webapp-testing` | Apache 2.0 |
 | [DannyMac180/skills](https://github.com/DannyMac180/skills) | `be-delusional` | MIT |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animation-vocabulary`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `ui-research` | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animation-vocabulary`, `apple-design`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `ui-research` | MIT |
 | [firebase/agent-skills](https://github.com/firebase/agent-skills) | `firebase-security-rules-auditor` | Apache 2.0 |
 | [google-gemini/demolab](https://github.com/google-gemini/demolab) | `gemini-frontend-design` | Apache 2.0 |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | `modern-web-guidance` | Apache 2.0 |
@@ -75,7 +75,7 @@ SOFTWARE.
 
 ### emilkowalski/skills
 
-Skills: `animation-vocabulary`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `ui-research`
+Skills: `animation-vocabulary`, `apple-design`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `ui-research`
 
 ```text
 MIT License

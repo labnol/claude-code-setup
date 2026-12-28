@@ -100,6 +100,7 @@
     "composition-patterns": "user-invocable-only",
     "firebase-security-rules-auditor": "user-invocable-only",
     "fix-layout-shift": "user-invocable-only",
+    "gemini-frontend-design": "user-invocable-only",
     "gestures": "user-invocable-only",
     "mobile-native": "user-invocable-only",
     "socratic-tutor": "user-invocable-only",

@@ -10,6 +10,7 @@ The skills in `vendor/` are copied from other repositories. Each one keeps the l
 | [DannyMac180/skills](https://github.com/DannyMac180/skills) | `be-delusional` | MIT |
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animation-vocabulary`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `fix-layout-shift`, `gestures`, `improve-animations`, `learn-taste`, `mobile-native`, `pick-ui-library`, `ui-research` | MIT |
 | [firebase/agent-skills](https://github.com/firebase/agent-skills) | `firebase-security-rules-auditor` | Apache 2.0 |
+| [google-gemini/demolab](https://github.com/google-gemini/demolab) | `gemini-frontend-design` | Apache 2.0 |
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | `modern-web-guidance` | Apache 2.0 |
 | [janestreet/agent_skills](https://github.com/janestreet/agent_skills) | `socratic-tutor` | MIT |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `handoff`, `implement`, `implement-spec`, `improve-codebase-architecture`, `pr`, `prototype`, `research`, `retro`, `setup-matt-pocock-skills`, `tdd`, `to-spec`, `to-tickets`, `triage`, `wayfinder`, `writing-for-agents` | MIT |
@@ -213,6 +214,7 @@ These sources use the Apache License, Version 2.0. Their full text follows this 
 
 - **GoogleChrome/modern-web-guidance:** `modern-web-guidance`. Its licence file names no copyright owner.
 - **firebase/agent-skills:** `firebase-security-rules-auditor`. Its licence file names no copyright owner. The skill's front matter names Google LLC as its author.
+- **google-gemini/demolab:** `gemini-frontend-design`. Its licence file names no copyright owner. The skill's front matter names Google Gemini as its author. Checked on 2026-12-28.
 - **anthropics/skills:** `webapp-testing`. Copyright 2026 Anthropic, PBC. The skill folder keeps its own copy of the licence in `vendor/webapp-testing/LICENSE.txt`.
 
 ```text

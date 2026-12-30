@@ -2,11 +2,12 @@
 # Set up Claude Code on this Mac from this repository. Safe to re-run.
 #   1. Link the skills (link.sh).
 #   2. Link the status line script and set it in ~/.claude/settings.json.
-#   3. Add the hooks, permission rules and skill visibility in settings/claude-settings.json.
-#   4. Install the TypeScript language server for the typescript-lsp plugin.
-#   5. Install the plugins in settings/plugins.txt.
-#   6. Turn off the plugins in settings/plugins-off.txt.
-#   7. Add the MCP servers in settings/mcp.txt.
+#   3. Link settings/CLAUDE.md and settings/rules/ into ~/.claude. An existing file is moved to a backup first.
+#   4. Add the hooks, permission rules and skill visibility in settings/claude-settings.json.
+#   5. Install the TypeScript language server for the typescript-lsp plugin.
+#   6. Install the plugins in settings/plugins.txt.
+#   7. Turn off the plugins in settings/plugins-off.txt.
+#   8. Add the MCP servers in settings/mcp.txt.
 # Other settings in ~/.claude/settings.json stay as they are.
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -35,6 +36,20 @@ json.dump(settings, open(path, "w"), indent=2)
 open(path, "a").write("\n")
 PY
 echo "status line set"
+
+echo "== Global instructions and rules"
+mkdir -p "$CLAUDE/rules"
+for src in "$REPO/settings/CLAUDE.md" "$REPO"/settings/rules/*.md; do
+  [ -e "$src" ] || continue
+  rel="${src#"$REPO/settings/"}"
+  target="$CLAUDE/$rel"
+  if [ -e "$target" ] && [ ! -L "$target" ]; then
+    mv "$target" "$target.bak.$(date +%s)"
+    echo "backed up the old $rel"
+  fi
+  ln -sfn "$src" "$target"
+done
+echo "CLAUDE.md and rules linked"
 
 echo "== Hooks, permissions and skill visibility"
 python3 - "$CLAUDE/settings.json" "$REPO/settings/claude-settings.json" "$REPO" <<'PY'

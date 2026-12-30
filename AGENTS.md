@@ -25,9 +25,10 @@ They install from outside this repository. Add a plugin to `settings/plugins.txt
 
 `setup.sh` sets only what `settings/claude-settings.json` lists, plus the status line. Leave the rest of `~/.claude/settings.json` out of this repository: it holds paths and choices for one Mac.
 
-- To change a hook or a rule, edit `settings/claude-settings.json` or the scripts in `settings/hooks/`, then run `./scripts/setup.sh`.
+- To change a hook or a permission rule, edit `settings/claude-settings.json` or the scripts in `settings/hooks/`, then run `./scripts/setup.sh`.
 - To remove a permission rule from every Mac, delete it from the list and add it to `retired`.
 - When you change a hook, add a case to `tests/hooks-test.sh`.
+- `settings/CLAUDE.md` and `settings/rules/` hold the global instructions and rules. `setup.sh` links them into `~/.claude`, so an edit on any Mac is an edit in this repository: commit and push it. `~/.claude/rules/pstack-models.md` stays out, because `/pstack:setup-pstack` writes it on each Mac. When you change the Git workflow in `settings/CLAUDE.md`, change `WORKFLOW.md` and `skills/open-pr/SKILL.md` to match.
 
 ## Before you commit
 

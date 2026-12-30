@@ -34,9 +34,16 @@ old=""
 [ -n "$(find "$CLAUDE/skills" -maxdepth 1 -type l -lname '*/.agents/*' 2>/dev/null)" ] && old="$old links-to-.agents"
 [ -z "$old" ] && pass "no leftover files from npx skills" || fail "leftover files:$old" "add each skill that you want to keep to this repository, then delete these files"
 
-# Status line, hooks and permission rules
+# Status line, global instructions, hooks and permission rules
 [ "$(readlink "$CLAUDE/statusline-command.sh" 2>/dev/null)" = "$REPO/settings/statusline-command.sh" ] \
   && pass "status line links to this repository" || fail "status line does not link to this repository" "./scripts/setup.sh"
+unlinked=""
+for src in "$REPO/settings/CLAUDE.md" "$REPO"/settings/rules/*.md; do
+  [ -e "$src" ] || continue
+  rel="${src#"$REPO/settings/"}"
+  [ "$(readlink "$CLAUDE/$rel" 2>/dev/null)" = "$src" ] || unlinked="$unlinked $rel"
+done
+[ -z "$unlinked" ] && pass "CLAUDE.md and the rules link to this repository" || fail "not linked to this repository:$unlinked" "./scripts/setup.sh"
 
 if [ -f "$SETTINGS" ]; then
   want="$(jq -r --arg repo "$REPO" '.hooks | to_entries[] | .key as $e | .value[].hooks[].command | gsub("\\{repo\\}"; $repo) | "\($e)\t\(.)"' "$REPO/settings/claude-settings.json")"

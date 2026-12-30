@@ -117,4 +117,4 @@ After a big feature, or a session with many mistakes, type `/retro`. Claude turn
 
 ## pstack
 
-pstack has about 60 skills. Use only the ones that this page names. Use `/writing-voice` for product docs and blog posts. It picks the style based on where the article will appear. Use `/pr` for PR descriptions. Leave `/pstack:poteto-mode` alone because the skills above do the same jobs.
+pstack has about 60 skills. Use only the ones that this page names. Use `/writing-voice` for product docs and blog posts. It picks the style based on where the article will appear. When editing a guide, compare each section with the original and keep useful explanations. Use `/pr` for PR descriptions. Leave `/pstack:poteto-mode` alone because the skills above do the same jobs.

@@ -9,14 +9,35 @@ Choose the style by where the piece will appear. A tutorial in the help center o
 
 ## Product documentation
 
-Assume the reader already has a reason to be here.
+Assume the reader knows what they want to do. They may still need you to explain how the feature works. Write as you would explain it to someone sitting beside you.
 
-- Open a guide with what the reader will accomplish. Explain what the product does, when it runs, and which conditions change the result. Show the result early when readers can use it to check their work. Include setup time only when verified.
-- For a short task, go straight to the action. Mention any important consequence before the reader acts. For reference pages, FAQs, and pricing, lead with the answer. For troubleshooting, lead with the fix or the first useful check.
-- Use the smallest example that makes the instructions easier to follow. A file name, column heading, or sample value often suffices. Keep it consistent across the steps and screenshots.
-- Include a person's situation only when it changes a choice, a step, or the expected result. Skip invented backstories, hypothetical mishaps, and sales pitches. Similar pages can open the same way.
+- Open a feature guide with a familiar task and explain what the product does for the reader. Give the idea room to develop before introducing a sample name, address, file or formula. Skip invented backstories and sales pitches.
+- Explain the choice before the clicks. If the steps depend on where someone wrote their email, explain which method works in each editor. Say what happens automatically, when it happens and what the reader still needs to do.
+- Use examples to illustrate the explanation. A reader with different data should still understand the rule. Keep sample values consistent across the steps, screenshots and expected result. Include setup time only when verified.
+- For a straightforward task, FAQ, reference or pricing question, give the answer first. In a procedure, put important consequences before the action and tell the reader how to check the result.
+- In troubleshooting, explain what happened, where the reader can see the message and how to interpret it. Then give the fix or explain how to choose one from the table. A single example of a possible cause can come after the general explanation.
 
-Use this opening as a guide to tone and detail. Choose the wording and length that fit the task.
+### Editing existing documentation
+
+Keep a clear passage as written, even during a full rewrite. Cut repetition, sales copy and filler. Keep sentences that explain why a step matters, how two options differ or what happens if the reader skips a step. A shorter version is only an improvement if it is at least as easy to understand.
+
+Compare each revised section with the original, including the text around steps, tables and error messages. Could a first-time reader still tell what happened, why it matters and what to do next? If a useful explanation disappeared, restore it. Vary repeated openings by following the subject of each page. Avoid replacing them all with commands or sample names.
+
+### Examples of tone and detail
+
+The Gmail alias opening under **Blog posts and essays** also works for a product guide. It explains why someone with two email addresses might use an alias before giving sample addresses.
+
+For a guide about common attachments, introduce the task before naming the files.
+
+> When everyone you invite to a workshop should get the same two files, a PDF with directions and a workbook, you only need to attach them once. Mail Merge adds them to every email in your campaign.
+>
+> How you attach the files depends on where you write your email. If you use a Gmail draft as your template, you can attach the files to the draft. If you use the visual editor, you can add the files to the **File Attachments** column of your Google Sheet or name them in the email body.
+
+Before a table of attachment errors, explain how to read the status.
+
+> When Mail Merge can't attach a file, the row's status cell shows `Invalid attachment` followed by the reason. You can look up the reason and follow its fix.
+
+For an automated task, explain when it runs and what changes the outcome.
 
 > In this guide, you’ll set up automatic daily backups for a Google Sheet called `Budget 2027`.
 >

@@ -18,7 +18,7 @@ Added or moved a page, or changed how login works? Run `/pstack:maintain-verific
 
 ## Build a feature
 
-Small change in one file? Just ask, then type `/code-review main` before you merge. Many unknowns? Type `/wayfinder` first.
+Small change in one file? Just ask, then say "ship". Claude checks a small diff itself and runs `code-review` on a larger one. Many unknowns? Type `/wayfinder` first.
 
 Plan in one session. Build in the next one.
 
@@ -27,7 +27,7 @@ Plan in one session. Build in the next one.
 3. `/handoff build this feature`, then `/clear`. Claude writes the plan to a file and shows you the path.
 4. `/implement` and that path. Claude builds the feature with tests, commits it, runs `code-review` and fixes what it finds.
 5. Test it yourself. Ask Claude to fix what is wrong. Were the fixes large? Type `/code-review main` again.
-6. Say "open a PR, wait for the checks, then merge".
+6. Say "ship". Claude opens a PR, waits for the checks and merges it. If the code changed after the last review, it reviews the branch first.
 7. Did you start with `claude -w`? Type `/done`. Claude checks that everything is merged, deletes the worktree and its branches, and closes the session.
 
 For a new add-on, start from my [Apps Script starter template](https://github.com/labnol/apps-script-starter).
@@ -50,7 +50,7 @@ Use a spec and tickets when the work takes several days, or when many agents sho
 2. Claude reproduces the bug, fixes it and adds a test.
 3. Say "show me proof: a screenshot or the output". Passing tests are not proof.
 4. Did the fix touch shared code? `/pstack:blast-radius` shows what else could break.
-5. Type `/code-review main`, then merge.
+5. Say "ship". Claude reviews the fix, opens a PR, waits for the checks and merges it.
 
 ## Make slow code fast
 
@@ -108,7 +108,8 @@ After a big feature, or a session with many mistakes, type `/retro`. Claude turn
 
 - Measure or reproduce first. Fix second. Prove it third.
 - One task per session. Claude gets worse after about 100K tokens. When the plan is done, or when the `ctx` bar turns amber, type `/handoff`, then `/clear`, and paste the path of the notes.
-- Review each branch before you merge it. Skip the review for a typo, a dependency bump or a small config edit.
+- Review each branch before you merge it. Skip the review for a typo, a dependency bump, a small config edit or an image swap.
+- "ship" runs the review for you. A diff under about 50 changed lines in one package, with no new files, gets a quick check in place of the full `code-review`. The rules are in `settings/CLAUDE.md`.
 - Did Claude make the same mistake twice? Fix it as high in this list as you can: change the code so the mistake can't be written, add a lint rule or a test, add a line to `CODING_STANDARDS.md`. Review by hand costs the most.
 - Keep `CLAUDE.md` short. It costs tokens in every session.
 - Delete Markdown files that you didn't ask for.

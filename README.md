@@ -17,7 +17,7 @@ cd claude-code-setup
 
 Each line from `doctor.sh` must say `PASS`. Then restart Claude Code and type `/pstack:setup-pstack` once.
 
-`setup.sh` links the skills into `~/.claude/skills`. It adds the hooks, permission rules and skill visibility to `~/.claude/settings.json`, and leaves your other settings alone. It also installs eight plugins, one MCP server and the TypeScript language server. You can run it again at any time.
+`setup.sh` links the skills into `~/.claude/skills`. It adds the hooks, permission rules and skill visibility to `~/.claude/settings.json`, and leaves your other settings alone. It links my global instructions and rules, `settings/CLAUDE.md` and `settings/rules/`, into `~/.claude`, and moves a file that is already there to a backup. It also installs eight plugins, one MCP server and the TypeScript language server. You can run it again at any time.
 
 The hooks run from the folder that you cloned. If you move or rename that folder, run `./scripts/setup.sh` again from its new place.
 
@@ -57,7 +57,7 @@ Put a command at the start of your message.
 |---|---|
 | `skills/` | The skills that I wrote |
 | `vendor/` | Skills copied from other repositories, as their authors wrote them. `update.sh` keeps them current. |
-| `settings/` | The hooks, permission rules, plugin list and MCP server list |
+| `settings/` | The hooks, permission rules, plugin list, MCP server list, the global `CLAUDE.md` and its rules |
 | `scripts/` | `setup.sh`, `doctor.sh`, `update.sh` and `link.sh` |
 | `templates/` | Starter ESLint configs and a `CODING_STANDARDS.md` for your projects |
 | `WORKFLOW.md` | One short recipe for each kind of task |
@@ -87,7 +87,7 @@ Run `./scripts/doctor.sh`. It changes nothing. It prints `PASS` or `FAIL` for ea
 
 **Does it work on Linux or Windows?** It is built and tested on macOS only.
 
-**Will it overwrite my Claude Code settings?** No. `setup.sh` adds its own hooks, rules and skill visibility, and keeps everything else in `~/.claude/settings.json`.
+**Will it overwrite my Claude Code settings?** No. `setup.sh` adds its own hooks, permission rules and skill visibility, and keeps everything else in `~/.claude/settings.json`. It does replace `~/.claude/CLAUDE.md`, and each file in `~/.claude/rules` that has the same name as one of mine, with a link into `settings/`. Each old file stays next to its link as a `.bak` copy. Read `settings/CLAUDE.md` before you run the setup. It lets Claude commit small changes to `main`, and merge a PR when you say "ship".
 
 ## Credits and licence
 

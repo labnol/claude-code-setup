@@ -11,7 +11,7 @@ Take the current uncommitted work to an open pull request. $ARGUMENTS
 - Current branch: !`git branch --show-current`
 - Changes: !`git status --short`
 
-A Git workflow in `CLAUDE.md` wins where it differs from these steps.
+Treat this as a "PR only" request: do not merge. For the other steps, a Git workflow in `CLAUDE.md` wins where it differs.
 
 1. **Branch.** On `main`: run `git pull --autostash`, then `git switch -c feat/<short-name>` or `fix/<short-name>`, which carries the changes along. Take the name from the user's words above, or from the diff. Already on a feature branch: stay on it.
 2. **Commit.** Read the full diff first. Group the files into logical commits, each with a message that says what changed and why. Leave out secrets, `.env` files and files unrelated to the change, and tell the user which ones you left out.

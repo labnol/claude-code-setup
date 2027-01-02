@@ -83,7 +83,7 @@ Drop straight into `"You have a Google Drive folder…"` instead of scene-settin
 
 ## Shared voice & rhythm
 
-- **Perspective:** use **first person ("I")** only when reporting what the user actually built, tested, or measured; use **second person ("you")** for the reader's problem and actions. In explanatory prose, frame options calmly with `"You can …"` or `"With Mail Merge, you can …"`, and reserve bare imperatives (`Click`, `Type`, `Select`) for numbered steps. Make the tool the subject only when it acts by itself (`"Mail Merge skips the row"`).
+- **Perspective:** use **first person ("I")** only when reporting what the user actually built, tested, or measured; use **second person ("you")** for the reader's problem and actions. In explanatory prose, frame options calmly with `"You can …"` or `"With Mail Merge, you can …"`, and reserve bare imperatives (`Click`, `Type`, `Select`) for direct instructions and steps. Make the tool the subject only when it acts by itself (`"Mail Merge skips the row"`).
 - **Flowing prose:** connect related thoughts naturally instead of chopping paragraphs into fragments, and vary sentence length. Split long thoughts into two crisp sentences rather than chaining `, and` or `, so` clauses. Give unrelated facts their own sentence instead of a ", which" clause.
 - **Concrete over abstract:** back claims with concrete examples, real numbers, exact error messages, or typed values (`brochure.pdf`, `Aug 2 3:30 pm`), and tell the reader what happens next.
 - **Teach the mental model:** after showing clicks, code, or a formula, briefly explain how the underlying system works so the reader can adapt it. End procedures with a quick way to verify it worked.
